@@ -1,6 +1,8 @@
 package com.fast.taqseem
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -12,6 +14,7 @@ class MyDrivesActivity : AppCompatActivity() {
 
         var upcomingCard = findViewById<RelativeLayout>(R.id.upcomingCard)
         var completedCard = findViewById<RelativeLayout>(R.id.completedCard)
+        var newDriveBtn = findViewById<LinearLayout>(R.id.newDriveBtn)
 
         upcomingCard.setOnClickListener {
             Toast.makeText(this, getString(R.string.toast_upcoming), Toast.LENGTH_SHORT).show()
@@ -19,6 +22,11 @@ class MyDrivesActivity : AppCompatActivity() {
 
         completedCard.setOnClickListener {
             Toast.makeText(this, getString(R.string.toast_completed), Toast.LENGTH_SHORT).show()
+        }
+
+        newDriveBtn.setOnClickListener {
+            var intent = Intent(this, NewDriveActivity::class.java)
+            startActivity(intent)
         }
     }
 }

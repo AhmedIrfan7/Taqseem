@@ -34,6 +34,13 @@
             android:name=".JoinDriveActivity"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".MyDrivesActivity" />
+        <activity
+            android:name=".NewDriveActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".NewDriveItemsActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".DriveReadyActivity" />
 
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

@@ -2,8 +2,10 @@ package com.fast.taqseem
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -14,6 +16,33 @@ class FamiliesActivity : AppCompatActivity() {
     var shown = ArrayList<Family>()
     lateinit var adapter: FamilyAdapter
     lateinit var chips: Array<TextView>
+    lateinit var sortLabel: TextView
+
+    var filterLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (it.resultCode == RESULT_OK) {
+            var tokens = it.data?.getStringArrayListExtra("tokens")
+            var sortName = it.data?.getStringExtra("sortName")
+
+            for (chip in chips) {
+                chip.setBackgroundResource(R.drawable.bg_chip)
+                chip.setTextColor(getColor(R.color.text_dark))
+                chip.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0)
+            }
+
+            shown.clear()
+            if (tokens != null) {
+                for (token in tokens) {
+                    for (family in all) {
+                        if (family.token == token) {
+                            shown.add(family)
+                        }
+                    }
+                }
+            }
+            adapter.notifyDataSetChanged()
+            sortLabel.text = sortName
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -21,7 +50,9 @@ class FamiliesActivity : AppCompatActivity() {
 
         var rv = findViewById<RecyclerView>(R.id.rv)
         var sortBtn = findViewById<LinearLayout>(R.id.sortBtn)
-        var sortLabel = findViewById<TextView>(R.id.sortLabel)
+        var searchBar = findViewById<LinearLayout>(R.id.searchBar)
+        var filterBtn = findViewById<ImageView>(R.id.filterBtn)
+        sortLabel = findViewById(R.id.sortLabel)
         var navHome = findViewById<LinearLayout>(R.id.navHome)
         var navMore = findViewById<LinearLayout>(R.id.navMore)
 
@@ -32,17 +63,7 @@ class FamiliesActivity : AppCompatActivity() {
             findViewById<TextView>(R.id.chipPartly)
         )
 
-        all.add(Family("042", "Zubaida Bibi", "35302-1234567-4", "Basti Malana", 7, "critical", "waiting", false))
-        all.add(Family("041", "Muhammad Aslam", "35302-1234567-1", "Basti Malana", 6, "high", "partly", true))
-        all.add(Family("040", "Ghulam Rasool", "35302-7654321-8", "Basti Jhok", 4, "normal", "waiting", false))
-        all.add(Family("039", "Nasreen Akhtar", "35302-4455667-2", "Basti Jhok", 5, "high", "waiting", true))
-        all.add(Family("038", "Allah Ditta", "35302-9988776-5", "Kot Addu city", 9, "normal", "served", true))
-        all.add(Family("037", "Rukhsana Parveen", "35302-1122334-6", "Basti Malana", 3, "normal", "partly", true))
-        all.add(Family("036", "Muhammad Riaz", "35302-5566778-3", "Basti Jhok", 6, "critical", "partly", true))
-        all.add(Family("035", "Kaneez Fatima", "35302-6677889-0", "Kot Addu city", 5, "normal", "served", true))
-        all.add(Family("034", "Ghulam Fareed", "35302-3344556-7", "Basti Malana", 8, "high", "waiting", true))
-        all.add(Family("029", "Shazia Bibi", "35302-2233445-9", "Basti Jhok", 5, "high", "waiting", true))
-        all.add(Family("017", "Sakina Bibi", "35302-8899001-5", "Basti Malana", 8, "critical", "waiting", true))
+        all = getSampleFamilies()
 
         for (family in all) {
             shown.add(family)
@@ -65,17 +86,19 @@ class FamiliesActivity : AppCompatActivity() {
             selectChip(3)
         }
 
-        var newestFirst = true
+        searchBar.setOnClickListener {
+            var intent = Intent(this, SearchActivity::class.java)
+            startActivity(intent)
+        }
+
+        filterBtn.setOnClickListener {
+            var intent = Intent(this, FiltersActivity::class.java)
+            filterLauncher.launch(intent)
+        }
+
         sortBtn.setOnClickListener {
-            shown.reverse()
-            adapter.notifyDataSetChanged()
-            if (newestFirst) {
-                sortLabel.text = getString(R.string.oldest_first)
-                newestFirst = false
-            } else {
-                sortLabel.text = getString(R.string.newest_first)
-                newestFirst = true
-            }
+            var intent = Intent(this, FiltersActivity::class.java)
+            filterLauncher.launch(intent)
         }
 
         navHome.setOnClickListener {

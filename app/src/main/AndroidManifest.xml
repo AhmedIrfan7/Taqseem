@@ -49,6 +49,12 @@
             android:theme="@style/Theme.Taqseem.Header" />
         <activity android:name=".FamiliesActivity" />
         <activity android:name=".SettingsActivity" />
+        <activity
+            android:name=".SearchActivity"
+            android:windowSoftInputMode="stateVisible|adjustResize" />
+        <activity
+            android:name=".FiltersActivity"
+            android:theme="@style/Theme.Taqseem.Sheet" />
 
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

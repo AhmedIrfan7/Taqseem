@@ -211,7 +211,6 @@
     <string name="chip_not_served">Not served 54</string>
     <string name="chip_partly_served">Partly served 20</string>
     <string name="newest_first">Newest first</string>
-    <string name="oldest_first">Oldest first</string>
     <string name="sort">Sort</string>
     <string name="register">Register</string>
     <string name="token_caps">TOKEN</string>
@@ -241,4 +240,26 @@
     <string name="phone_storage_sub">48 MB · kept until uploaded</string>
     <string name="log_out">Log out</string>
     <string name="log_out_warning">3 records are not uploaded yet</string>
+    <string name="clear_search">Clear search</string>
+    <string name="urgent_plain">Urgent</string>
+    <string name="not_served">Not served</string>
+    <string name="basti_malana">Basti Malana</string>
+    <string name="basti_jhok">Basti Jhok</string>
+    <string name="kot_addu_city">Kot Addu city</string>
+    <string name="families_match">%1$d families match</string>
+    <string name="one_family_match">1 family matches</string>
+    <string name="clear_filters">Clear filters</string>
+    <string name="searched_on_phone">Searched 128 families saved on this phone.</string>
+    <string name="filter_families">Filter families</string>
+    <string name="reset">Reset</string>
+    <string name="urgency">Urgency</string>
+    <string name="aid_status">Aid status</string>
+    <string name="upload_status">Upload status</string>
+    <string name="waiting_to_upload">Waiting to upload</string>
+    <string name="uploaded">Uploaded</string>
+    <string name="sort_by">Sort by</string>
+    <string name="most_urgent_first">Most urgent first</string>
+    <string name="token_number">Token number</string>
+    <string name="show_families">Show %1$d families</string>
+    <string name="show_one_family">Show 1 family</string>
 </resources>

@@ -15,9 +15,15 @@ class SplashActivity : AppCompatActivity() {
             if (!isFinishing) {
                 var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
                 var seenIntro = prefs.getBoolean("seenIntro", false)
+                var loggedIn = prefs.getBoolean("loggedIn", false)
+                var role = prefs.getString("role", "volunteer")
 
                 var intent = Intent(this, LanguageActivity::class.java)
-                if (seenIntro) {
+                if (loggedIn && role == "coordinator") {
+                    intent = Intent(this, MyDrivesActivity::class.java)
+                } else if (loggedIn) {
+                    intent = Intent(this, JoinDriveActivity::class.java)
+                } else if (seenIntro) {
                     intent = Intent(this, LoginActivity::class.java)
                 }
                 startActivity(intent)

@@ -63,4 +63,41 @@
     <string name="link_sent">Link sent</string>
     <string name="link_sent_body">Check your inbox and spam folder. The link works for one hour.</string>
     <string name="back_to_login">Back to log in</string>
+    <string name="join_drive">Join a drive</string>
+    <string name="enter_drive_code">Enter the drive code</string>
+    <string name="drive_code_body">Ask your coordinator for the 6-character code.</string>
+    <string name="code_dash" translatable="false">–</string>
+    <string name="drive_found">Drive found</string>
+    <string name="drive_name">Monsoon Flood Relief 2026</string>
+    <string name="drive_place">Kot Addu, Muzaffargarh</string>
+    <string name="drive_place_dates">Kot Addu, Muzaffargarh · 10 to 20 Nov</string>
+    <string name="coordinator_name">Ahmed Irfan</string>
+    <string name="volunteers">Volunteers</string>
+    <string name="volunteers_joined">12 joined</string>
+    <string name="aid_items">Aid items</string>
+    <string name="aid_items_list">Ration bag, Tent, Medicine kit, Hygiene kit</string>
+    <string name="join_internet_note">Joining needs internet once. After that you can work fully offline.</string>
+    <string name="join_this_drive">Join this drive</string>
+    <string name="error_code">Enter all 6 characters of the code.</string>
+    <string name="my_drives">My drives</string>
+    <string name="notifications">Notifications</string>
+    <string name="active">Active</string>
+    <string name="day_3_of_11">Day 3 of 11</string>
+    <string name="families_served_74">74 of 128 families served</string>
+    <string name="percent_58" translatable="false">58%</string>
+    <string name="volunteers_12">12 volunteers</string>
+    <string name="upcoming">Upcoming</string>
+    <string name="starts_1_dec">Starts 1 Dec</string>
+    <string name="winter_drive">Winter Ration Drive</string>
+    <string name="winter_drive_info">G-7, Islamabad · 5 volunteers · not started</string>
+    <string name="completed">Completed</string>
+    <string name="ramadan_drive">Ramadan Ration Drive 2026</string>
+    <string name="ramadan_drive_info">312 families served · 18 volunteers</string>
+    <string name="new_drive">New drive</string>
+    <string name="initials_ba" translatable="false">BA</string>
+    <string name="initials_sa" translatable="false">SA</string>
+    <string name="initials_ak" translatable="false">AK</string>
+    <string name="initials_hm" translatable="false">HM</string>
+    <string name="toast_upcoming">This drive starts on 1 Dec.</string>
+    <string name="toast_completed">This drive is finished. Its records are kept for donors.</string>
 </resources>

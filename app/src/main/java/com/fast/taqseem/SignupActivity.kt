@@ -1,5 +1,6 @@
 package com.fast.taqseem
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.method.PasswordTransformationMethod
 import android.view.View
@@ -128,8 +129,15 @@ class SignupActivity : AppCompatActivity() {
                 editor.putString("name", nameText)
                 editor.putString("email", emailText)
                 editor.putString("role", role)
+                editor.putBoolean("loggedIn", true)
                 editor.commit()
-                finish()
+
+                var intent = Intent(this, JoinDriveActivity::class.java)
+                if (role == "coordinator") {
+                    intent = Intent(this, MyDrivesActivity::class.java)
+                }
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
             }
         }
 

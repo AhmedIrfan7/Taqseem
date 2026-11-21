@@ -93,6 +93,14 @@ class LoginActivity : AppCompatActivity() {
                 editor.putBoolean("loggedIn", true)
                 editor.putString("email", emailText)
                 editor.commit()
+
+                var role = prefs.getString("role", "volunteer")
+                var intent = Intent(this, JoinDriveActivity::class.java)
+                if (role == "coordinator") {
+                    intent = Intent(this, MyDrivesActivity::class.java)
+                }
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
             }
         }
 

@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Taqseem</string>
+    <string name="app_name_urdu" translatable="false">تقسیم</string>
+    <string name="splash_tagline">Every family reached once.</string>
+    <string name="works_offline">Works without internet</string>
+    <string name="version">Version 1.0</string>
+</resources>

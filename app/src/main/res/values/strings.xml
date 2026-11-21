@@ -304,4 +304,36 @@
     <string name="digit_7" translatable="false">7</string>
     <string name="digit_8" translatable="false">8</string>
     <string name="digit_9" translatable="false">9</string>
+    <string name="register_step1">Step 1 of 2 · Head of family</string>
+    <string name="register_step2">Step 2 of 2 · Needs &amp; photo</string>
+    <string name="offline_family_note">Offline. This family will be saved on your phone.</string>
+    <string name="head_name">Name of head of family</string>
+    <string name="head_name_hint">Full name as on CNIC</string>
+    <string name="error_head_name">Enter the name of the head of family.</string>
+    <string name="cnic_number">CNIC number</string>
+    <string name="cnic_ok">No family with this CNIC on this phone.</string>
+    <string name="cnic_duplicate">A family with this CNIC is already on this phone (token %1$s).</string>
+    <string name="error_cnic">Enter the 13 digits of the CNIC.</string>
+    <string name="phone_number">Phone number</string>
+    <string name="phone_hint">301 2345678</string>
+    <string name="country_code" translatable="false">+92</string>
+    <string name="family_members">Family members</string>
+    <string name="members_note">Count everyone who lives and eats together.</string>
+    <string name="next_needs_photo">Next: needs &amp; photo</string>
+    <string name="area_village">Area or village</string>
+    <string name="area_village_hint">Basti, mohalla or landmark</string>
+    <string name="error_area_village">Enter the area or village.</string>
+    <string name="need_most">What do they need most?</string>
+    <string name="food">Food</string>
+    <string name="shelter">Shelter</string>
+    <string name="medicine">Medicine</string>
+    <string name="baby_care">Baby care</string>
+    <string name="how_urgent">How urgent is this case?</string>
+    <string name="critical_note">Critical: pregnant, elderly, disabled, injured or no shelter.</string>
+    <string name="house_photo">Photo of the house or damage</string>
+    <string name="take_house_photo">Take a photo of the house</string>
+    <string name="photo_saved">Photo saved</string>
+    <string name="save_issue_token">Save &amp; issue token</string>
+    <string name="error_photo">Take a photo to save this family.</string>
+    <string name="family_saved">Family saved on this phone</string>
 </resources>

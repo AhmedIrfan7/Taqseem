@@ -59,6 +59,12 @@
             android:name=".HandoutActivity"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ChooseItemsActivity" />
+        <activity
+            android:name=".RegisterFamilyActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".RegisterNeedsActivity"
+            android:windowSoftInputMode="adjustResize" />
 
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

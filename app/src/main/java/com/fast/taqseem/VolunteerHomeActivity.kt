@@ -19,6 +19,7 @@ class VolunteerHomeActivity : AppCompatActivity() {
         var seeAll = findViewById<TextView>(R.id.seeAll)
         var statsCard = findViewById<LinearLayout>(R.id.statsCard)
         var handoutCard = findViewById<LinearLayout>(R.id.handoutCard)
+        var registerCard = findViewById<LinearLayout>(R.id.registerCard)
 
         var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
         var name = prefs.getString("name", "")
@@ -58,6 +59,11 @@ class VolunteerHomeActivity : AppCompatActivity() {
 
         handoutCard.setOnClickListener {
             var intent = Intent(this, HandoutActivity::class.java)
+            startActivity(intent)
+        }
+
+        registerCard.setOnClickListener {
+            var intent = Intent(this, RegisterFamilyActivity::class.java)
             startActivity(intent)
         }
     }

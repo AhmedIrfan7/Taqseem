@@ -48,28 +48,17 @@ class HandoverSavedActivity : AppCompatActivity() {
 
         nextFamilyBtn.setOnClickListener {
             var intent = Intent(this, HandoutActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-            startActivity(intent)
-            finish()
+            openTab(this, intent)
         }
 
         doneBtn.setOnClickListener {
-            goHome()
+            goHome(this)
+            finish()
         }
 
         close.setOnClickListener {
-            goHome()
+            goHome(this)
+            finish()
         }
-    }
-
-    fun goHome() {
-        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
-        var intent = Intent(this, VolunteerHomeActivity::class.java)
-        if (prefs.getString("role", "volunteer") == "coordinator") {
-            intent = Intent(this, DashboardActivity::class.java)
-        }
-        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-        startActivity(intent)
-        finish()
     }
 }

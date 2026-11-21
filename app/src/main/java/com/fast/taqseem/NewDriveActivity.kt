@@ -16,6 +16,8 @@ class NewDriveActivity : AppCompatActivity() {
             var intent = Intent(this, DriveReadyActivity::class.java)
             startActivity(intent)
             finish()
+        } else if (it.data?.getBooleanExtra("closed", false) == true) {
+            finish()
         }
     }
 

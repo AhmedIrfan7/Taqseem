@@ -93,6 +93,9 @@ class NewDriveItemsActivity : AppCompatActivity() {
         }
 
         close.setOnClickListener {
+            var intent = Intent()
+            intent.putExtra("closed", true)
+            setResult(RESULT_CANCELED, intent)
             finish()
         }
     }

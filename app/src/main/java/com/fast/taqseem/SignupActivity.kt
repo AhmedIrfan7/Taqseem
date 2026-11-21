@@ -129,15 +129,21 @@ class SignupActivity : AppCompatActivity() {
                 editor.putString("name", nameText)
                 editor.putString("email", emailText)
                 editor.putString("role", role)
-                editor.putBoolean("loggedIn", true)
+                editor.putBoolean("driveJoined", false)
                 editor.commit()
 
-                var intent = Intent(this, JoinDriveActivity::class.java)
                 if (role == "coordinator") {
-                    intent = Intent(this, MyDrivesActivity::class.java)
+                    editor.putBoolean("loggedIn", true)
+                    editor.commit()
+
+                    var intent = Intent(this, MyDrivesActivity::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    startActivity(intent)
+                } else {
+                    var intent = Intent(this, JoinDriveActivity::class.java)
+                    startActivity(intent)
+                    finish()
                 }
-                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                startActivity(intent)
             }
         }
 

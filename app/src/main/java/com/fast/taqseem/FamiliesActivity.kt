@@ -121,24 +121,17 @@ class FamiliesActivity : AppCompatActivity() {
 
         navHandover.setOnClickListener {
             var intent = Intent(this, HandoutActivity::class.java)
-            startActivity(intent)
+            openTab(this, intent)
         }
 
         navHome.setOnClickListener {
-            var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
-            var intent = Intent(this, VolunteerHomeActivity::class.java)
-            if (prefs.getString("role", "volunteer") == "coordinator") {
-                intent = Intent(this, DashboardActivity::class.java)
-            }
-            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-            startActivity(intent)
+            goHome(this)
             finish()
         }
 
         navMore.setOnClickListener {
             var intent = Intent(this, SettingsActivity::class.java)
-            startActivity(intent)
-            finish()
+            openTab(this, intent)
         }
     }
 

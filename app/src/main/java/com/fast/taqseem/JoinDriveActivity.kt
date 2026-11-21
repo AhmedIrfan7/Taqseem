@@ -64,6 +64,7 @@ class JoinDriveActivity : AppCompatActivity() {
                 var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
                 var editor = prefs.edit()
                 editor.putBoolean("driveJoined", true)
+                editor.putBoolean("loggedIn", true)
                 editor.commit()
 
                 var intent = Intent(this, VolunteerHomeActivity::class.java)

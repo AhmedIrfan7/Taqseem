@@ -81,7 +81,6 @@ class SettingsActivity : AppCompatActivity() {
             var intent = Intent(this, JoinDriveActivity::class.java)
             if (role == "coordinator") {
                 intent = Intent(this, MyDrivesActivity::class.java)
-                intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
             }
             startActivity(intent)
         }
@@ -144,23 +143,17 @@ class SettingsActivity : AppCompatActivity() {
 
         navHandover.setOnClickListener {
             var intent = Intent(this, HandoutActivity::class.java)
-            startActivity(intent)
+            openTab(this, intent)
         }
 
         navHome.setOnClickListener {
-            var intent = Intent(this, VolunteerHomeActivity::class.java)
-            if (role == "coordinator") {
-                intent = Intent(this, DashboardActivity::class.java)
-            }
-            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-            startActivity(intent)
+            goHome(this)
             finish()
         }
 
         navFamilies.setOnClickListener {
             var intent = Intent(this, FamiliesActivity::class.java)
-            startActivity(intent)
-            finish()
+            openTab(this, intent)
         }
     }
 }

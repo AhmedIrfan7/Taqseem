@@ -3,6 +3,7 @@ package com.fast.taqseem
 import android.content.Intent
 import android.os.Bundle
 import android.widget.LinearLayout
+import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
@@ -13,6 +14,7 @@ class VolunteerHomeActivity : AppCompatActivity() {
 
         var userName = findViewById<TextView>(R.id.userName)
         var driveSwitch = findViewById<LinearLayout>(R.id.driveSwitch)
+        var bell = findViewById<RelativeLayout>(R.id.bell)
         var navFamilies = findViewById<LinearLayout>(R.id.navFamilies)
         var navMore = findViewById<LinearLayout>(R.id.navMore)
         var navHandover = findViewById<LinearLayout>(R.id.navHandover)
@@ -84,6 +86,11 @@ class VolunteerHomeActivity : AppCompatActivity() {
 
         offlineBanner.setOnClickListener {
             var intent = Intent(this, SyncActivity::class.java)
+            startActivity(intent)
+        }
+
+        bell.setOnClickListener {
+            var intent = Intent(this, NotificationsActivity::class.java)
             startActivity(intent)
         }
     }

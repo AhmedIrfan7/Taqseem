@@ -50,6 +50,7 @@
         <activity android:name=".FamiliesActivity" />
         <activity android:name=".SettingsActivity" />
         <activity android:name=".VolunteersActivity" />
+        <activity android:name=".NotificationsActivity" />
         <activity
             android:name=".AnnouncementActivity"
             android:windowSoftInputMode="adjustResize" />

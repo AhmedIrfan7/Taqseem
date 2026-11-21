@@ -3,6 +3,7 @@ package com.fast.taqseem
 import android.content.Intent
 import android.os.Bundle
 import android.widget.LinearLayout
+import android.widget.RelativeLayout
 import androidx.appcompat.app.AppCompatActivity
 
 class DashboardActivity : AppCompatActivity() {
@@ -11,6 +12,7 @@ class DashboardActivity : AppCompatActivity() {
         setContentView(R.layout.activity_dashboard)
 
         var navFamilies = findViewById<LinearLayout>(R.id.navFamilies)
+        var bell = findViewById<RelativeLayout>(R.id.bell)
         var navMore = findViewById<LinearLayout>(R.id.navMore)
         var navHandover = findViewById<LinearLayout>(R.id.navHandover)
         var liveChip = findViewById<LinearLayout>(R.id.liveChip)
@@ -52,6 +54,11 @@ class DashboardActivity : AppCompatActivity() {
 
         duplicatesRow.setOnClickListener {
             var intent = Intent(this, DuplicateActivity::class.java)
+            startActivity(intent)
+        }
+
+        bell.setOnClickListener {
+            var intent = Intent(this, NotificationsActivity::class.java)
             startActivity(intent)
         }
     }

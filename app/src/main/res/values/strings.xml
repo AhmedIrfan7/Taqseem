@@ -453,4 +453,22 @@
     <string name="sent_toast">Announcement sent</string>
     <string name="send_announcement">Send announcement</string>
     <string name="send_announcement_sub">Push a message to every volunteer</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="chip_all_plain">All</string>
+    <string name="duplicates">Duplicates</string>
+    <string name="announcements">Announcements</string>
+    <string name="notif_dup_title">Possible duplicate</string>
+    <string name="notif_dup_body">CNIC 35302-•••••••-1 is on tokens 041 and 077. Review before the next handover.</string>
+    <string name="notif_urgent_title">Urgent case registered</string>
+    <string name="notif_urgent_body">Zubaida Bibi, 7 members, no shelter. Registered by Hamza in Basti Malana.</string>
+    <string name="notif_ann_title">Announcement sent</string>
+    <string name="notif_ann_body">Distribution at the Government Boys School, 10 am tomorrow.</string>
+    <string name="notif_sync_title">Sync complete</string>
+    <string name="notif_sync_body">Bilal uploaded 18 records and 21 photos.</string>
+    <string name="time_1046" translatable="false">10:46</string>
+    <string name="time_1031" translatable="false">10:31</string>
+    <string name="time_0915" translatable="false">09:15</string>
+    <string name="time_1802" translatable="false">18:02</string>
+    <string name="marked_read">All notifications marked as read</string>
 </resources>

@@ -1,11 +1,34 @@
 package com.fast.taqseem
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 
 class DashboardActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_dashboard)
+
+        var navFamilies = findViewById<LinearLayout>(R.id.navFamilies)
+        var cards = arrayOf(
+            findViewById<LinearLayout>(R.id.registeredCard),
+            findViewById<LinearLayout>(R.id.servedCard),
+            findViewById<LinearLayout>(R.id.waitingCard),
+            findViewById<LinearLayout>(R.id.urgentCard),
+            findViewById<LinearLayout>(R.id.urgentRow)
+        )
+
+        navFamilies.setOnClickListener {
+            var intent = Intent(this, FamiliesActivity::class.java)
+            startActivity(intent)
+        }
+
+        for (card in cards) {
+            card.setOnClickListener {
+                var intent = Intent(this, FamiliesActivity::class.java)
+                startActivity(intent)
+            }
+        }
     }
 }

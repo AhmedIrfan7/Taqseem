@@ -76,6 +76,11 @@ class FamiliesActivity : AppCompatActivity() {
         rv.layoutManager = LinearLayoutManager(this)
         rv.adapter = adapter
 
+        var filter = intent.getIntExtra("filter", 0)
+        if (filter > 0) {
+            selectChip(filter)
+        }
+
         chips[0].setOnClickListener {
             selectChip(0)
         }

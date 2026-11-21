@@ -24,15 +24,17 @@ class DashboardActivity : AppCompatActivity() {
             findViewById<LinearLayout>(R.id.urgentCard),
             findViewById<LinearLayout>(R.id.urgentRow)
         )
+        var filters = arrayOf(0, 0, 2, 1, 1)
 
         navFamilies.setOnClickListener {
             var intent = Intent(this, FamiliesActivity::class.java)
             startActivity(intent)
         }
 
-        for (card in cards) {
-            card.setOnClickListener {
+        for (i in 0..4) {
+            cards[i].setOnClickListener {
                 var intent = Intent(this, FamiliesActivity::class.java)
+                intent.putExtra("filter", filters[i])
                 startActivity(intent)
             }
         }

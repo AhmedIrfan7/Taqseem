@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">Taqseem</string>
+    <string name="brand_name" translatable="false">Taqseem</string>
     <string name="app_name_urdu" translatable="false">تقسیم</string>
     <string name="splash_tagline">Every family reached once.</string>
     <string name="works_offline">Works without internet</string>
@@ -33,7 +34,7 @@
     <string name="welcome_back">Welcome back</string>
     <string name="login_subtitle">Log in to continue your relief work.</string>
     <string name="email">Email</string>
-    <string name="email_hint">you@example.com</string>
+    <string name="email_hint" translatable="false">you@example.com</string>
     <string name="password">Password</string>
     <string name="password_hint">Your password</string>
     <string name="show_password">Show password</string>
@@ -222,7 +223,7 @@
     <string name="area_members">%1$s · %2$d members</string>
     <string name="settings">Settings</string>
     <string name="sample_full_name">Ahmed Irfan</string>
-    <string name="sample_email">ahmed.irfan@gmail.com</string>
+    <string name="sample_email" translatable="false">ahmed.irfan@gmail.com</string>
     <string name="initials_ai" translatable="false">AI</string>
     <string name="edit_profile">Edit profile</string>
     <string name="profile_note">Your name and email come from your account.</string>
@@ -267,7 +268,7 @@
     <string name="name_tab">Name</string>
     <string name="token_number_label">Token number</string>
     <string name="token_placeholder" translatable="false">000</string>
-    <string name="cnic_hint">35302-1234567-1</string>
+    <string name="cnic_hint" translatable="false">35302-1234567-1</string>
     <string name="name_hint">Name of head of family</string>
     <string name="no_family_found">No family found. Check the number and try again.</string>
     <string name="members_area">%1$d members · %2$s</string>
@@ -315,7 +316,7 @@
     <string name="cnic_duplicate">A family with this CNIC is already on this phone (token %1$s).</string>
     <string name="error_cnic">Enter the 13 digits of the CNIC.</string>
     <string name="phone_number">Phone number</string>
-    <string name="phone_hint">301 2345678</string>
+    <string name="phone_hint" translatable="false">301 2345678</string>
     <string name="country_code" translatable="false">+92</string>
     <string name="family_members">Family members</string>
     <string name="members_note">Count everyone who lives and eats together.</string>
@@ -396,7 +397,7 @@
     <string name="queue1_title">Family · Zubaida Bibi</string>
     <string name="queue1_sub">Token 042 · with photo</string>
     <string name="queue2_title">Photo · Ration bag handover</string>
-    <string name="queue2_sub">1.2 MB</string>
+    <string name="queue2_sub" translatable="false">1.2 MB</string>
     <string name="queue3_title">Handover · Muhammad Aslam</string>
     <string name="queue3_sub">Tent, Hygiene kit</string>
     <string name="queue4_title">Family · Ghulam Rasool</string>

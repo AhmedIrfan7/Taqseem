@@ -358,4 +358,14 @@
     <string name="waiting_upload_auto">Waiting to upload · sends automatically</string>
     <string name="next_family">Next family</string>
     <string name="done">Done</string>
+    <string name="volunteers_in_drive">12 in Monsoon Flood Relief 2026</string>
+    <string name="search_volunteers">Search volunteers</string>
+    <string name="volunteer_search_hint">Search by name</string>
+    <string name="drive_code_label">Drive code</string>
+    <string name="chip_all_12">All 12</string>
+    <string name="chip_active_today">Active today 8</string>
+    <string name="chip_not_uploaded_2">Not uploaded 2</string>
+    <string name="families_handovers">%1$d families · %2$d handovers</string>
+    <string name="synced_at">Synced %1$s</string>
+    <string name="not_uploaded_count">%1$d not uploaded</string>
 </resources>

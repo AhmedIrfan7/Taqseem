@@ -49,6 +49,7 @@
             android:theme="@style/Theme.Taqseem.Header" />
         <activity android:name=".FamiliesActivity" />
         <activity android:name=".SettingsActivity" />
+        <activity android:name=".VolunteersActivity" />
         <activity
             android:name=".SearchActivity"
             android:windowSoftInputMode="stateVisible|adjustResize" />

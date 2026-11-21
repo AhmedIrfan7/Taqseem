@@ -26,6 +26,7 @@ class SettingsActivity : AppCompatActivity() {
         var roleTag = findViewById<TextView>(R.id.roleTag)
         var editProfile = findViewById<ImageView>(R.id.editProfile)
         var currentDrive = findViewById<LinearLayout>(R.id.currentDrive)
+        var volunteersRow = findViewById<LinearLayout>(R.id.volunteersRow)
         var langEn = findViewById<TextView>(R.id.langEn)
         var langUr = findViewById<TextView>(R.id.langUr)
         var photosSwitch = findViewById<Switch>(R.id.photosSwitch)
@@ -75,6 +76,11 @@ class SettingsActivity : AppCompatActivity() {
             if (role == "coordinator") {
                 intent = Intent(this, MyDrivesActivity::class.java)
             }
+            startActivity(intent)
+        }
+
+        volunteersRow.setOnClickListener {
+            var intent = Intent(this, VolunteersActivity::class.java)
             startActivity(intent)
         }
 

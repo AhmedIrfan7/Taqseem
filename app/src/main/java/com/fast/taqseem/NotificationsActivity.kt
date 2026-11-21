@@ -75,6 +75,8 @@ class NotificationsActivity : AppCompatActivity() {
             if (prefs.getString("role", "volunteer") == "coordinator") {
                 var intent = Intent(this, AnnouncementActivity::class.java)
                 startActivity(intent)
+            } else {
+                Toast.makeText(this, getString(R.string.notif_ann_body), Toast.LENGTH_LONG).show()
             }
         }
 

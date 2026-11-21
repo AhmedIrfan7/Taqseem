@@ -3,7 +3,9 @@
     <string name="splash_tagline">ہر خاندان تک ایک بار۔</string>
     <string name="works_offline">انٹرنیٹ کے بغیر چلتی ہے</string>
     <string name="version">ورژن 1.0</string>
+    <string name="current_lang">ur</string>
     <string name="choose_language">اپنی زبان منتخب کریں</string>
+    <string name="choose_language_other">Choose your language</string>
     <string name="change_later">آپ اسے کسی بھی وقت سیٹنگز میں بدل سکتے ہیں۔</string>
     <string name="english_default">ڈیفالٹ</string>
     <string name="urdu_rtl">اردو · دائیں سے بائیں ترتیب</string>
@@ -407,7 +409,7 @@
     <string name="duplicates">دوہرے اندراج</string>
     <string name="announcements">اعلانات</string>
     <string name="notif_dup_title">ممکنہ دوہرا اندراج</string>
-    <string name="notif_dup_body">شناختی کارڈ 35302-•••••••-1 ٹوکن 041 اور 077 دونوں پر ہے۔ اگلی حوالگی سے پہلے دیکھیں۔</string>
+    <string name="notif_dup_body">شناختی کارڈ \u206635302-•••••••-1\u2069 ٹوکن 041 اور 077 دونوں پر ہے۔ اگلی حوالگی سے پہلے دیکھیں۔</string>
     <string name="notif_urgent_title">فوری کیس رجسٹر ہوا</string>
     <string name="notif_urgent_body">زبیدہ بی بی، 7 افراد، رہائش نہیں۔ حمزہ نے بستی ملانہ میں رجسٹر کیا۔</string>
     <string name="notif_ann_title">اعلان بھیج دیا گیا</string>

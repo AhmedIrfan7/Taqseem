@@ -70,9 +70,11 @@ class VolunteersActivity : AppCompatActivity() {
                     if (filter == j + 1) {
                         chips[j].setBackgroundResource(R.drawable.bg_chip_on)
                         chips[j].setTextColor(getColor(R.color.white))
+                        chips[j].setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check_white, 0, 0, 0)
                     } else {
                         chips[j].setBackgroundResource(R.drawable.bg_chip)
                         chips[j].setTextColor(getColor(R.color.text_dark))
+                        chips[j].setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0)
                     }
                 }
                 showVolunteers()

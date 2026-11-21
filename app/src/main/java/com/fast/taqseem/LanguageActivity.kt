@@ -14,8 +14,7 @@ class LanguageActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_language)
 
-        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
-        var lang = prefs.getString("lang", "en")
+        var lang = getString(R.string.current_lang)
 
         var englishCard = findViewById<LinearLayout>(R.id.englishCard)
         var urduCard = findViewById<LinearLayout>(R.id.urduCard)
@@ -32,18 +31,12 @@ class LanguageActivity : AppCompatActivity() {
 
         englishCard.setOnClickListener {
             if (lang != "en") {
-                var editor = prefs.edit()
-                editor.putString("lang", "en")
-                editor.commit()
                 AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("en"))
             }
         }
 
         urduCard.setOnClickListener {
             if (lang != "ur") {
-                var editor = prefs.edit()
-                editor.putString("lang", "ur")
-                editor.commit()
                 AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("ur"))
             }
         }

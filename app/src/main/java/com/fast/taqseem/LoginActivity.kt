@@ -17,7 +17,7 @@ class LoginActivity : AppCompatActivity() {
         setContentView(R.layout.activity_login)
 
         var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
-        var lang = prefs.getString("lang", "en")
+        var lang = getString(R.string.current_lang)
 
         var langEn = findViewById<TextView>(R.id.langEn)
         var langUr = findViewById<TextView>(R.id.langUr)
@@ -39,18 +39,12 @@ class LoginActivity : AppCompatActivity() {
 
         langEn.setOnClickListener {
             if (lang != "en") {
-                var editor = prefs.edit()
-                editor.putString("lang", "en")
-                editor.commit()
                 AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("en"))
             }
         }
 
         langUr.setOnClickListener {
             if (lang != "ur") {
-                var editor = prefs.edit()
-                editor.putString("lang", "ur")
-                editor.commit()
                 AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("ur"))
             }
         }

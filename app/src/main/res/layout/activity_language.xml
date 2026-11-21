@@ -39,7 +39,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="@string/choose_language_urdu"
+            android:text="@string/choose_language_other"
             android:textColor="@color/text_gray"
             android:textSize="20sp" />
 

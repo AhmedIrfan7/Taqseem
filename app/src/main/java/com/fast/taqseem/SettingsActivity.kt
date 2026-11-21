@@ -81,6 +81,7 @@ class SettingsActivity : AppCompatActivity() {
             var intent = Intent(this, JoinDriveActivity::class.java)
             if (role == "coordinator") {
                 intent = Intent(this, MyDrivesActivity::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
             }
             startActivity(intent)
         }

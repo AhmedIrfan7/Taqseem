@@ -17,10 +17,13 @@ class SplashActivity : AppCompatActivity() {
                 var seenIntro = prefs.getBoolean("seenIntro", false)
                 var loggedIn = prefs.getBoolean("loggedIn", false)
                 var role = prefs.getString("role", "volunteer")
+                var driveJoined = prefs.getBoolean("driveJoined", false)
 
                 var intent = Intent(this, LanguageActivity::class.java)
                 if (loggedIn && role == "coordinator") {
                     intent = Intent(this, MyDrivesActivity::class.java)
+                } else if (loggedIn && driveJoined) {
+                    intent = Intent(this, VolunteerHomeActivity::class.java)
                 } else if (loggedIn) {
                     intent = Intent(this, JoinDriveActivity::class.java)
                 } else if (seenIntro) {

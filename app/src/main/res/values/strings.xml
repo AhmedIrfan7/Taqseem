@@ -156,4 +156,30 @@
     <string name="go_to_dashboard">Go to dashboard</string>
     <string name="code_copied">Drive code copied</string>
     <string name="share_code_text">Join my relief drive on Taqseem. Drive code: K7Q-2MX</string>
+    <string name="greeting">Assalam-o-Alaikum,</string>
+    <string name="sample_first_name">Bilal</string>
+    <string name="drive_short_info">Kot Addu · Day 3 of 11</string>
+    <string name="offline_banner">Offline. 3 records are saved on this phone and will upload when you are back online.</string>
+    <string name="register_family">Register family</string>
+    <string name="register_family_sub">Token, CNIC and photo</string>
+    <string name="hand_out_aid">Hand out aid</string>
+    <string name="hand_out_aid_sub">Find by token or CNIC</string>
+    <string name="count_12" translatable="false">12</string>
+    <string name="count_18" translatable="false">18</string>
+    <string name="count_3" translatable="false">3</string>
+    <string name="registered">Registered</string>
+    <string name="handovers">Handovers</string>
+    <string name="not_uploaded">Not uploaded</string>
+    <string name="recent">Recent</string>
+    <string name="see_all">See all</string>
+    <string name="recent1_title">Registered Zubaida Bibi</string>
+    <string name="recent1_sub">Token 042 · 10:31</string>
+    <string name="recent2_title">Ration bag to Muhammad Aslam</string>
+    <string name="recent2_sub">Token 041 · 10:12</string>
+    <string name="recent3_title">Registered Ghulam Rasool</string>
+    <string name="recent3_sub">Token 040 · 09:50</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_families">Families</string>
+    <string name="nav_handover">Handover</string>
+    <string name="nav_more">More</string>
 </resources>

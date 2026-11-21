@@ -1,0 +1,28 @@
+package com.fast.taqseem
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+
+class VolunteerHomeActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_volunteer_home)
+
+        var userName = findViewById<TextView>(R.id.userName)
+        var driveSwitch = findViewById<LinearLayout>(R.id.driveSwitch)
+
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        var name = prefs.getString("name", "")
+        if (name != null && name.isNotEmpty()) {
+            userName.text = name.split(" ")[0]
+        }
+
+        driveSwitch.setOnClickListener {
+            var intent = Intent(this, JoinDriveActivity::class.java)
+            startActivity(intent)
+        }
+    }
+}

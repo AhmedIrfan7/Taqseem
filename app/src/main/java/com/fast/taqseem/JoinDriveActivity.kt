@@ -1,5 +1,6 @@
 package com.fast.taqseem
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
@@ -64,6 +65,10 @@ class JoinDriveActivity : AppCompatActivity() {
                 var editor = prefs.edit()
                 editor.putBoolean("driveJoined", true)
                 editor.commit()
+
+                var intent = Intent(this, VolunteerHomeActivity::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
             }
         }
 

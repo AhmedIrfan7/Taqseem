@@ -41,6 +41,9 @@
             android:name=".NewDriveItemsActivity"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".DriveReadyActivity" />
+        <activity
+            android:name=".VolunteerHomeActivity"
+            android:theme="@style/Theme.Taqseem.Header" />
 
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

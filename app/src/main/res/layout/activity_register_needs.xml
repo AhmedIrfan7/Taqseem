@@ -11,11 +11,14 @@
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
+        android:minHeight="64dp"
         android:orientation="horizontal"
+        android:paddingBottom="2dp"
+        android:paddingEnd="8dp"
         android:paddingStart="8dp"
-        android:paddingEnd="8dp">
+        android:paddingTop="2dp">
 
         <ImageView
             android:id="@+id/close"
@@ -180,14 +183,17 @@
                 <TextView
                     android:id="@+id/needFood"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:background="@drawable/bg_chip_on"
                     android:drawablePadding="6dp"
                     android:drawableStart="@drawable/ic_check_white"
                     android:fontFamily="@font/inter_medium"
                     android:gravity="center"
+                    android:minHeight="40dp"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
+                    android:paddingTop="2dp"
                     android:text="@string/food"
                     android:textColor="@color/white"
                     android:textSize="15sp" />
@@ -195,15 +201,18 @@
                 <TextView
                     android:id="@+id/needShelter"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/bg_chip_on"
                     android:drawablePadding="6dp"
                     android:drawableStart="@drawable/ic_check_white"
                     android:fontFamily="@font/inter_medium"
                     android:gravity="center"
+                    android:minHeight="40dp"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
+                    android:paddingTop="2dp"
                     android:text="@string/shelter"
                     android:textColor="@color/white"
                     android:textSize="15sp" />
@@ -211,13 +220,16 @@
                 <TextView
                     android:id="@+id/needMedicine"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/bg_chip"
                     android:fontFamily="@font/inter_medium"
                     android:gravity="center"
+                    android:minHeight="40dp"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
+                    android:paddingTop="2dp"
                     android:text="@string/medicine"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp" />
@@ -233,12 +245,15 @@
                 <TextView
                     android:id="@+id/needClothes"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:background="@drawable/bg_chip"
                     android:fontFamily="@font/inter_medium"
                     android:gravity="center"
+                    android:minHeight="40dp"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
+                    android:paddingTop="2dp"
                     android:text="@string/clothes"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp" />
@@ -246,13 +261,16 @@
                 <TextView
                     android:id="@+id/needWater"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/bg_chip"
                     android:fontFamily="@font/inter_medium"
                     android:gravity="center"
+                    android:minHeight="40dp"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
+                    android:paddingTop="2dp"
                     android:text="@string/water"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp" />
@@ -260,13 +278,16 @@
                 <TextView
                     android:id="@+id/needBaby"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/bg_chip"
                     android:fontFamily="@font/inter_medium"
                     android:gravity="center"
+                    android:minHeight="40dp"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
+                    android:paddingTop="2dp"
                     android:text="@string/baby_care"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp" />
@@ -441,16 +462,19 @@
                 <LinearLayout
                     android:id="@+id/photoSaved"
                     android:layout_width="wrap_content"
-                    android:layout_height="32dp"
+                    android:layout_height="wrap_content"
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentStart="true"
                     android:layout_margin="12dp"
                     android:background="@drawable/bg_round8"
                     android:backgroundTint="@color/text_dark"
                     android:gravity="center_vertical"
+                    android:minHeight="32dp"
                     android:orientation="horizontal"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="12dp"
                     android:paddingStart="10dp"
+                    android:paddingTop="2dp"
                     android:visibility="gone">
 
                     <ImageView
@@ -474,15 +498,18 @@
                 <LinearLayout
                     android:id="@+id/retake"
                     android:layout_width="wrap_content"
-                    android:layout_height="32dp"
+                    android:layout_height="wrap_content"
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentEnd="true"
                     android:layout_margin="12dp"
                     android:background="@drawable/bg_round8"
                     android:gravity="center_vertical"
+                    android:minHeight="32dp"
                     android:orientation="horizontal"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="10dp"
                     android:paddingStart="10dp"
+                    android:paddingTop="2dp"
                     android:visibility="gone">
 
                     <ImageView

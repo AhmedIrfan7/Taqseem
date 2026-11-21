@@ -38,7 +38,7 @@
 
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="38dp"
+            android:layout_height="wrap_content"
             android:layout_alignParentStart="true"
             android:layout_alignParentTop="true"
             android:layout_marginStart="16dp"
@@ -46,9 +46,12 @@
             android:background="@drawable/bg_pill"
             android:elevation="4dp"
             android:gravity="center_vertical"
+            android:minHeight="38dp"
             android:orientation="horizontal"
+            android:paddingBottom="2dp"
+            android:paddingEnd="16dp"
             android:paddingStart="12dp"
-            android:paddingEnd="16dp">
+            android:paddingTop="2dp">
 
             <ImageView
                 android:layout_width="18dp"
@@ -70,17 +73,20 @@
 
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:layout_alignParentEnd="true"
+            android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:layout_marginEnd="16dp"
+            android:layout_alignParentEnd="true"
             android:layout_marginBottom="28dp"
+            android:layout_marginEnd="16dp"
             android:background="@drawable/bg_pill"
             android:elevation="4dp"
             android:gravity="center_vertical"
+            android:minHeight="38dp"
             android:orientation="horizontal"
+            android:paddingBottom="2dp"
+            android:paddingEnd="16dp"
             android:paddingStart="12dp"
-            android:paddingEnd="16dp">
+            android:paddingTop="2dp">
 
             <ImageView
                 android:layout_width="18dp"

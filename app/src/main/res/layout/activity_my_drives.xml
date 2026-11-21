@@ -22,7 +22,10 @@
 
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="64dp">
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:paddingBottom="2dp"
+                android:paddingTop="2dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -77,13 +80,16 @@
 
                     <TextView
                         android:layout_width="wrap_content"
-                        android:layout_height="26dp"
+                        android:layout_height="wrap_content"
                         android:background="@drawable/bg_round8"
                         android:backgroundTint="@color/success_soft"
                         android:fontFamily="@font/inter_semibold"
                         android:gravity="center"
-                        android:paddingStart="8dp"
+                        android:minHeight="26dp"
+                        android:paddingBottom="2dp"
                         android:paddingEnd="8dp"
+                        android:paddingStart="8dp"
+                        android:paddingTop="2dp"
                         android:text="@string/active"
                         android:textColor="@color/success"
                         android:textSize="13sp" />
@@ -186,8 +192,9 @@
 
                     <LinearLayout
                         android:layout_width="32dp"
-                        android:layout_height="32dp"
+                        android:layout_height="wrap_content"
                         android:background="@drawable/bg_circle"
+                        android:minHeight="32dp"
                         android:padding="2dp">
 
                         <TextView
@@ -205,9 +212,10 @@
 
                     <LinearLayout
                         android:layout_width="32dp"
-                        android:layout_height="32dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginStart="-8dp"
                         android:background="@drawable/bg_circle"
+                        android:minHeight="32dp"
                         android:padding="2dp">
 
                         <TextView
@@ -225,9 +233,10 @@
 
                     <LinearLayout
                         android:layout_width="32dp"
-                        android:layout_height="32dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginStart="-8dp"
                         android:background="@drawable/bg_circle"
+                        android:minHeight="32dp"
                         android:padding="2dp">
 
                         <TextView
@@ -245,9 +254,10 @@
 
                     <LinearLayout
                         android:layout_width="32dp"
-                        android:layout_height="32dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginStart="-8dp"
                         android:background="@drawable/bg_circle"
+                        android:minHeight="32dp"
                         android:padding="2dp">
 
                         <TextView
@@ -303,13 +313,16 @@
                 <TextView
                     android:id="@+id/upcomingCardChip"
                     android:layout_width="wrap_content"
-                    android:layout_height="26dp"
+                    android:layout_height="wrap_content"
                     android:background="@drawable/bg_round8"
                     android:backgroundTint="@color/blue_soft"
                     android:fontFamily="@font/inter_semibold"
                     android:gravity="center"
-                    android:paddingStart="8dp"
+                    android:minHeight="26dp"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="8dp"
+                    android:paddingStart="8dp"
+                    android:paddingTop="2dp"
                     android:text="@string/starts_1_dec"
                     android:textColor="@color/blue"
                     android:textSize="13sp" />
@@ -364,13 +377,16 @@
                 <TextView
                     android:id="@+id/completedCardChip"
                     android:layout_width="wrap_content"
-                    android:layout_height="26dp"
+                    android:layout_height="wrap_content"
                     android:background="@drawable/bg_round8"
                     android:backgroundTint="@color/border"
                     android:fontFamily="@font/inter_semibold"
                     android:gravity="center"
-                    android:paddingStart="8dp"
+                    android:minHeight="26dp"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="8dp"
+                    android:paddingStart="8dp"
+                    android:paddingTop="2dp"
                     android:text="@string/completed"
                     android:textColor="@color/text_gray"
                     android:textSize="13sp" />

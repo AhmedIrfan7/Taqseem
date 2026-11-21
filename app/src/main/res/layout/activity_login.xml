@@ -29,9 +29,12 @@
             <TextView
                 android:id="@+id/langEn"
                 android:layout_width="44dp"
-                android:layout_height="30dp"
+                android:layout_height="wrap_content"
                 android:background="@drawable/bg_pill"
                 android:gravity="center"
+                android:minHeight="30dp"
+                android:paddingBottom="2dp"
+                android:paddingTop="2dp"
                 android:text="@string/lang_en"
                 android:textColor="@color/text_dark"
                 android:textSize="13sp"
@@ -40,8 +43,11 @@
             <TextView
                 android:id="@+id/langUr"
                 android:layout_width="44dp"
-                android:layout_height="30dp"
+                android:layout_height="wrap_content"
                 android:gravity="center"
+                android:minHeight="30dp"
+                android:paddingBottom="2dp"
+                android:paddingTop="2dp"
                 android:text="@string/urdu"
                 android:textColor="@color/text_muted"
                 android:textSize="13sp" />

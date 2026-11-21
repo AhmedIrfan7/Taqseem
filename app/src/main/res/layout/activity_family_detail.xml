@@ -11,11 +11,14 @@
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
+        android:minHeight="56dp"
         android:orientation="horizontal"
+        android:paddingBottom="2dp"
+        android:paddingEnd="8dp"
         android:paddingStart="8dp"
-        android:paddingEnd="8dp">
+        android:paddingTop="2dp">
 
         <ImageView
             android:id="@+id/back"
@@ -108,16 +111,19 @@
 
                 <LinearLayout
                     android:layout_width="wrap_content"
-                    android:layout_height="30dp"
+                    android:layout_height="wrap_content"
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentStart="true"
                     android:layout_margin="12dp"
                     android:background="@drawable/bg_round8"
                     android:backgroundTint="@color/green_glass"
                     android:gravity="center_vertical"
+                    android:minHeight="30dp"
                     android:orientation="horizontal"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="12dp"
-                    android:paddingStart="10dp">
+                    android:paddingStart="10dp"
+                    android:paddingTop="2dp">
 
                     <ImageView
                         android:layout_width="16dp"
@@ -198,24 +204,30 @@
                         <TextView
                             android:id="@+id/urgencyTag"
                             android:layout_width="wrap_content"
-                            android:layout_height="24dp"
+                            android:layout_height="wrap_content"
                             android:layout_marginEnd="8dp"
                             android:background="@drawable/bg_round8"
                             android:fontFamily="@font/inter_semibold"
                             android:gravity="center"
+                            android:minHeight="24dp"
+                            android:paddingBottom="2dp"
                             android:paddingEnd="8dp"
                             android:paddingStart="8dp"
+                            android:paddingTop="2dp"
                             android:textSize="13sp" />
 
                         <TextView
                             android:id="@+id/statusTag"
                             android:layout_width="wrap_content"
-                            android:layout_height="24dp"
+                            android:layout_height="wrap_content"
                             android:background="@drawable/bg_round8"
                             android:fontFamily="@font/inter_semibold"
                             android:gravity="center"
+                            android:minHeight="24dp"
+                            android:paddingBottom="2dp"
                             android:paddingEnd="8dp"
                             android:paddingStart="8dp"
+                            android:paddingTop="2dp"
                             android:textSize="13sp" />
 
                     </LinearLayout>

@@ -11,11 +11,14 @@
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
+        android:minHeight="56dp"
         android:orientation="horizontal"
+        android:paddingBottom="2dp"
+        android:paddingEnd="8dp"
         android:paddingStart="8dp"
-        android:paddingEnd="8dp">
+        android:paddingTop="2dp">
 
         <ImageView
             android:id="@+id/close"
@@ -211,13 +214,16 @@
                 <TextView
                     android:id="@+id/quick1"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:background="@drawable/bg_chip"
                     android:fontFamily="@font/inter_medium"
                     android:gravity="center"
+                    android:minHeight="40dp"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
+                    android:paddingTop="2dp"
                     android:text="@string/quick1"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp" />
@@ -225,13 +231,16 @@
                 <TextView
                     android:id="@+id/quick2"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:background="@drawable/bg_chip"
                     android:fontFamily="@font/inter_medium"
                     android:gravity="center"
+                    android:minHeight="40dp"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
+                    android:paddingTop="2dp"
                     android:text="@string/quick2"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp" />
@@ -239,13 +248,16 @@
                 <TextView
                     android:id="@+id/quick3"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:background="@drawable/bg_chip"
                     android:fontFamily="@font/inter_medium"
                     android:gravity="center"
+                    android:minHeight="40dp"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
+                    android:paddingTop="2dp"
                     android:text="@string/quick3"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp" />
@@ -253,13 +265,16 @@
                 <TextView
                     android:id="@+id/quick4"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:background="@drawable/bg_chip"
                     android:fontFamily="@font/inter_medium"
                     android:gravity="center"
+                    android:minHeight="40dp"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
+                    android:paddingTop="2dp"
                     android:text="@string/quick4"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp" />

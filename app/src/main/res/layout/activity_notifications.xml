@@ -16,9 +16,12 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="64dp"
+            android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
-            android:layout_marginStart="20dp">
+            android:layout_marginStart="20dp"
+            android:minHeight="64dp"
+            android:paddingBottom="2dp"
+            android:paddingTop="2dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -57,14 +60,17 @@
                 <TextView
                     android:id="@+id/chipAll"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:background="@drawable/bg_chip_on"
                     android:drawablePadding="6dp"
                     android:drawableStart="@drawable/ic_check_white"
                     android:fontFamily="@font/inter_medium"
                     android:gravity="center"
+                    android:minHeight="40dp"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
+                    android:paddingTop="2dp"
                     android:text="@string/chip_all_plain"
                     android:textColor="@color/white"
                     android:textSize="15sp" />
@@ -72,13 +78,16 @@
                 <TextView
                     android:id="@+id/chipUrgent"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/bg_chip"
                     android:fontFamily="@font/inter_medium"
                     android:gravity="center"
+                    android:minHeight="40dp"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
+                    android:paddingTop="2dp"
                     android:text="@string/urgent_plain"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp" />
@@ -86,13 +95,16 @@
                 <TextView
                     android:id="@+id/chipDuplicates"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/bg_chip"
                     android:fontFamily="@font/inter_medium"
                     android:gravity="center"
+                    android:minHeight="40dp"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
+                    android:paddingTop="2dp"
                     android:text="@string/duplicates"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp" />
@@ -100,13 +112,16 @@
                 <TextView
                     android:id="@+id/chipAnnouncements"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/bg_chip"
                     android:fontFamily="@font/inter_medium"
                     android:gravity="center"
+                    android:minHeight="40dp"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
+                    android:paddingTop="2dp"
                     android:text="@string/announcements"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp" />

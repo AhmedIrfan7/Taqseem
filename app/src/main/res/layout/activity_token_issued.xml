@@ -167,24 +167,30 @@
                     <TextView
                         android:id="@+id/urgencyTag"
                         android:layout_width="wrap_content"
-                        android:layout_height="24dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
                         android:background="@drawable/bg_round8"
                         android:fontFamily="@font/inter_semibold"
                         android:gravity="center"
+                        android:minHeight="24dp"
+                        android:paddingBottom="2dp"
                         android:paddingEnd="8dp"
                         android:paddingStart="8dp"
+                        android:paddingTop="2dp"
                         android:textSize="13sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
-                        android:layout_height="24dp"
+                        android:layout_height="wrap_content"
                         android:background="@drawable/bg_round8"
                         android:backgroundTint="@color/amber_soft"
                         android:fontFamily="@font/inter_semibold"
                         android:gravity="center"
+                        android:minHeight="24dp"
+                        android:paddingBottom="2dp"
                         android:paddingEnd="8dp"
                         android:paddingStart="8dp"
+                        android:paddingTop="2dp"
                         android:text="@string/not_served"
                         android:textColor="@color/amber"
                         android:textSize="13sp" />
@@ -211,15 +217,18 @@
 
             <LinearLayout
                 android:layout_width="wrap_content"
-                android:layout_height="34dp"
+                android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="18dp"
                 android:background="@drawable/bg_pill"
                 android:backgroundTint="@color/amber_soft"
                 android:gravity="center_vertical"
+                android:minHeight="34dp"
                 android:orientation="horizontal"
+                android:paddingBottom="2dp"
                 android:paddingEnd="14dp"
-                android:paddingStart="12dp">
+                android:paddingStart="12dp"
+                android:paddingTop="2dp">
 
                 <ImageView
                     android:layout_width="18dp"

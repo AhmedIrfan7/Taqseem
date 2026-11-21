@@ -11,11 +11,14 @@
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
+        android:minHeight="64dp"
         android:orientation="horizontal"
+        android:paddingBottom="2dp"
+        android:paddingEnd="8dp"
         android:paddingStart="8dp"
-        android:paddingEnd="8dp">
+        android:paddingTop="2dp">
 
         <ImageView
             android:id="@+id/back"
@@ -613,15 +616,18 @@
                 <LinearLayout
                     android:id="@+id/retake"
                     android:layout_width="wrap_content"
-                    android:layout_height="32dp"
+                    android:layout_height="wrap_content"
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentEnd="true"
                     android:layout_margin="12dp"
                     android:background="@drawable/bg_round8"
                     android:gravity="center_vertical"
+                    android:minHeight="32dp"
                     android:orientation="horizontal"
+                    android:paddingBottom="2dp"
                     android:paddingEnd="10dp"
                     android:paddingStart="10dp"
+                    android:paddingTop="2dp"
                     android:visibility="gone">
 
                     <ImageView

@@ -13,7 +13,13 @@ class SplashActivity : AppCompatActivity() {
 
         Handler(Looper.getMainLooper()).postDelayed({
             if (!isFinishing) {
+                var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+                var seenIntro = prefs.getBoolean("seenIntro", false)
+
                 var intent = Intent(this, LanguageActivity::class.java)
+                if (seenIntro) {
+                    intent = Intent(this, LoginActivity::class.java)
+                }
                 startActivity(intent)
                 finish()
             }

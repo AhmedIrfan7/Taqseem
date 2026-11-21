@@ -14,4 +14,34 @@
     <string name="aa" translatable="false">Aa</string>
     <string name="alif_be" translatable="false">ا ب</string>
     <string name="continue_btn">Continue</string>
+    <string name="skip">Skip</string>
+    <string name="next">Next</string>
+    <string name="get_started">Get started</string>
+    <string name="intro1_title">Works with no signal</string>
+    <string name="intro1_body">Register families and record aid even where there is no network. Everything is saved on your phone first.</string>
+    <string name="intro1_chip1">Saved on this phone</string>
+    <string name="intro1_chip2">Uploads by itself later</string>
+    <string name="intro2_title">One family, one share</string>
+    <string name="intro2_body">Every family gets a token. Taqseem warns you if a family already got an item, and the server catches a CNIC registered twice.</string>
+    <string name="intro2_chip1">Token 041</string>
+    <string name="intro2_chip2">Already received</string>
+    <string name="intro3_title">Proof for every handover</string>
+    <string name="intro3_body">Take a photo when you hand over aid. Coordinators and donors can see that help reached the right family.</string>
+    <string name="intro3_chip1">Photo attached</string>
+    <string name="intro3_chip2">Handover saved</string>
+    <string name="lang_en" translatable="false">EN</string>
+    <string name="welcome_back">Welcome back</string>
+    <string name="login_subtitle">Log in to continue your relief work.</string>
+    <string name="email">Email</string>
+    <string name="email_hint">you@example.com</string>
+    <string name="password">Password</string>
+    <string name="password_hint">Your password</string>
+    <string name="show_password">Show password</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="log_in">Log in</string>
+    <string name="new_to_taqseem">New to Taqseem?</string>
+    <string name="create_an_account">Create an account</string>
+    <string name="login_internet_note">You need internet to log in the first time. After that, the app opens offline.</string>
+    <string name="error_email">Enter a valid email address.</string>
+    <string name="error_password_empty">Enter your password.</string>
 </resources>

@@ -1,8 +1,10 @@
 package com.fast.taqseem
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
@@ -19,6 +21,7 @@ class LanguageActivity : AppCompatActivity() {
         var urduCard = findViewById<LinearLayout>(R.id.urduCard)
         var englishRadio = findViewById<ImageView>(R.id.englishRadio)
         var urduRadio = findViewById<ImageView>(R.id.urduRadio)
+        var continueBtn = findViewById<TextView>(R.id.continueBtn)
 
         if (lang == "ur") {
             englishCard.setBackgroundResource(R.drawable.bg_card)
@@ -43,6 +46,11 @@ class LanguageActivity : AppCompatActivity() {
                 editor.commit()
                 AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("ur"))
             }
+        }
+
+        continueBtn.setOnClickListener {
+            var intent = Intent(this, Intro1Activity::class.java)
+            startActivity(intent)
         }
     }
 }

@@ -44,4 +44,23 @@
     <string name="login_internet_note">You need internet to log in the first time. After that, the app opens offline.</string>
     <string name="error_email">Enter a valid email address.</string>
     <string name="error_password_empty">Enter your password.</string>
+    <string name="back">Back</string>
+    <string name="create_account">Create account</string>
+    <string name="i_am_a">I am a…</string>
+    <string name="volunteer">Volunteer</string>
+    <string name="volunteer_desc">I register families and hand out aid</string>
+    <string name="coordinator">Coordinator</string>
+    <string name="coordinator_desc">I create and run relief drives</string>
+    <string name="full_name">Full name</string>
+    <string name="full_name_hint">Your full name</string>
+    <string name="password_new_hint">At least 8 characters</string>
+    <string name="error_name">Enter your full name.</string>
+    <string name="error_password_short">Use at least 8 characters.</string>
+    <string name="have_account">Already have an account?</string>
+    <string name="forgot_title">Forgot your password?</string>
+    <string name="forgot_body">Enter the email you signed up with. We\'ll send you a link to set a new password.</string>
+    <string name="send_reset_link">Send reset link</string>
+    <string name="link_sent">Link sent</string>
+    <string name="link_sent_body">Check your inbox and spam folder. The link works for one hour.</string>
+    <string name="back_to_login">Back to log in</string>
 </resources>

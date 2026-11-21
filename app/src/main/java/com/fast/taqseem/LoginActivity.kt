@@ -1,5 +1,6 @@
 package com.fast.taqseem
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.method.PasswordTransformationMethod
 import android.view.View
@@ -26,6 +27,8 @@ class LoginActivity : AppCompatActivity() {
         var emailError = findViewById<TextView>(R.id.emailError)
         var passwordError = findViewById<TextView>(R.id.passwordError)
         var loginBtn = findViewById<TextView>(R.id.loginBtn)
+        var forgotPassword = findViewById<TextView>(R.id.forgotPassword)
+        var createAccount = findViewById<TextView>(R.id.createAccount)
 
         if (lang == "ur") {
             langEn.setBackgroundResource(0)
@@ -91,6 +94,16 @@ class LoginActivity : AppCompatActivity() {
                 editor.putString("email", emailText)
                 editor.commit()
             }
+        }
+
+        forgotPassword.setOnClickListener {
+            var intent = Intent(this, ForgotPasswordActivity::class.java)
+            startActivity(intent)
+        }
+
+        createAccount.setOnClickListener {
+            var intent = Intent(this, SignupActivity::class.java)
+            startActivity(intent)
         }
     }
 }

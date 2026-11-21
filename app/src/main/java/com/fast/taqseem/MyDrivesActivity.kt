@@ -15,6 +15,12 @@ class MyDrivesActivity : AppCompatActivity() {
         var upcomingCard = findViewById<RelativeLayout>(R.id.upcomingCard)
         var completedCard = findViewById<RelativeLayout>(R.id.completedCard)
         var newDriveBtn = findViewById<LinearLayout>(R.id.newDriveBtn)
+        var activeCard = findViewById<LinearLayout>(R.id.activeCard)
+
+        activeCard.setOnClickListener {
+            var intent = Intent(this, DashboardActivity::class.java)
+            startActivity(intent)
+        }
 
         upcomingCard.setOnClickListener {
             Toast.makeText(this, getString(R.string.toast_upcoming), Toast.LENGTH_SHORT).show()

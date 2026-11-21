@@ -34,6 +34,8 @@ class DriveReadyActivity : AppCompatActivity() {
         }
 
         dashboardBtn.setOnClickListener {
+            var intent = Intent(this, DashboardActivity::class.java)
+            startActivity(intent)
             finish()
         }
 

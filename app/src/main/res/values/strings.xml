@@ -182,4 +182,23 @@
     <string name="nav_families">Families</string>
     <string name="nav_handover">Handover</string>
     <string name="nav_more">More</string>
+    <string name="families_served">families served</string>
+    <string name="live_time">Live · 10:40</string>
+    <string name="count_128" translatable="false">128</string>
+    <string name="count_74" translatable="false">74</string>
+    <string name="count_54" translatable="false">54</string>
+    <string name="count_9" translatable="false">9</string>
+    <string name="served">Served</string>
+    <string name="waiting">Waiting</string>
+    <string name="urgent">Urgent</string>
+    <string name="possible_duplicates">2 possible duplicates</string>
+    <string name="same_cnic_twice">Same CNIC registered twice</string>
+    <string name="new_urgent_cases">3 new urgent cases</string>
+    <string name="registered_last_hour">Registered in the last hour</string>
+    <string name="review">Review</string>
+    <string name="aid_handed_out">Aid handed out</string>
+    <string name="ration_count" translatable="false">74 / 150</string>
+    <string name="tent_count" translatable="false">21 / 40</string>
+    <string name="medicine_count" translatable="false">30 / 60</string>
+    <string name="hygiene_count" translatable="false">44 / 80</string>
 </resources>

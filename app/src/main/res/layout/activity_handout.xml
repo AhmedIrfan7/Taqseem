@@ -179,8 +179,10 @@
                 android:maxLines="1"
                 android:paddingEnd="16dp"
                 android:paddingStart="16dp"
+                android:textAlignment="viewStart"
                 android:textColor="@color/text_dark"
                 android:textColorHint="@color/text_muted"
+                android:textDirection="ltr"
                 android:textSize="18sp"
                 android:visibility="gone" />
 

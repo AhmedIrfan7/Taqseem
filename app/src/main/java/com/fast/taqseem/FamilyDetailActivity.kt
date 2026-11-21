@@ -66,7 +66,7 @@ class FamilyDetailActivity : AppCompatActivity() {
         cnic.text = family.cnic
         phone.text = getString(R.string.sample_phone)
         members.text = getString(R.string.people_count, family.members)
-        area.text = family.area
+        area.text = areaName(this, family.area)
 
         if (family.urgency == "critical") {
             urgencyTag.text = getString(R.string.critical)

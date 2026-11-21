@@ -143,6 +143,9 @@ class RegisterNeedsActivity : AppCompatActivity() {
         }
 
         close.setOnClickListener {
+            var closeIntent = Intent()
+            closeIntent.putExtra("closed", true)
+            setResult(RESULT_CANCELED, closeIntent)
             finish()
         }
     }

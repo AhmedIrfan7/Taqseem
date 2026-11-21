@@ -1,5 +1,7 @@
 package com.fast.taqseem
 
+import android.content.Context
+
 fun getSampleFamilies(): ArrayList<Family> {
     var ls = ArrayList<Family>()
     ls.add(Family("042", "Zubaida Bibi", "35302-1234567-4", "Basti Malana", 7, "critical", "waiting", false))
@@ -14,4 +16,15 @@ fun getSampleFamilies(): ArrayList<Family> {
     ls.add(Family("029", "Shazia Bibi", "35302-2233445-9", "Basti Jhok", 5, "high", "waiting", true))
     ls.add(Family("017", "Sakina Bibi", "35302-8899001-5", "Basti Malana", 8, "critical", "waiting", true))
     return ls
+}
+
+fun areaName(c: Context, area: String): String {
+    if (area == "Basti Malana") {
+        return c.getString(R.string.basti_malana)
+    } else if (area == "Basti Jhok") {
+        return c.getString(R.string.basti_jhok)
+    } else if (area == "Kot Addu city") {
+        return c.getString(R.string.kot_addu_city)
+    }
+    return area
 }

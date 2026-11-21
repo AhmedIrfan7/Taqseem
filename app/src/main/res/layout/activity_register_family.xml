@@ -240,6 +240,7 @@
                     android:inputType="phone"
                     android:maxLength="15"
                     android:maxLines="1"
+                    android:textAlignment="viewStart"
                     android:textColor="@color/text_dark"
                     android:textColorHint="@color/text_muted"
                     android:textDirection="ltr"

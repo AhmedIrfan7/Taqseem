@@ -209,7 +209,7 @@ class HandoutActivity : AppCompatActivity() {
             notFound.visibility = View.GONE
             foundToken.text = family.token
             foundName.text = family.name
-            foundInfo.text = getString(R.string.members_area, family.members, family.area)
+            foundInfo.text = getString(R.string.members_area, family.members, areaName(this, family.area))
 
             if (family.status == "served") {
                 foundStatus.text = getString(R.string.fully_served)

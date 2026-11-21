@@ -19,6 +19,8 @@ class RegisterFamilyActivity : AppCompatActivity() {
     var launcher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_OK) {
             finish()
+        } else if (it.data?.getBooleanExtra("closed", false) == true) {
+            finish()
         }
     }
 

@@ -2,6 +2,7 @@ package com.fast.taqseem
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.Switch
@@ -28,6 +29,8 @@ class SettingsActivity : AppCompatActivity() {
         var currentDrive = findViewById<LinearLayout>(R.id.currentDrive)
         var volunteersRow = findViewById<LinearLayout>(R.id.volunteersRow)
         var storageRow = findViewById<LinearLayout>(R.id.storageRow)
+        var announcementRow = findViewById<LinearLayout>(R.id.announcementRow)
+        var announcementDivider = findViewById<View>(R.id.announcementDivider)
         var langEn = findViewById<TextView>(R.id.langEn)
         var langUr = findViewById<TextView>(R.id.langUr)
         var photosSwitch = findViewById<Switch>(R.id.photosSwitch)
@@ -53,6 +56,8 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         if (role == "volunteer") {
+            announcementRow.visibility = View.GONE
+            announcementDivider.visibility = View.GONE
             roleTag.text = getString(R.string.volunteer)
             roleTag.setTextColor(getColor(R.color.green))
             roleTag.backgroundTintList = getColorStateList(R.color.green_soft)
@@ -82,6 +87,11 @@ class SettingsActivity : AppCompatActivity() {
 
         volunteersRow.setOnClickListener {
             var intent = Intent(this, VolunteersActivity::class.java)
+            startActivity(intent)
+        }
+
+        announcementRow.setOnClickListener {
+            var intent = Intent(this, AnnouncementActivity::class.java)
             startActivity(intent)
         }
 

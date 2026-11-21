@@ -20,6 +20,7 @@ class VolunteerHomeActivity : AppCompatActivity() {
         var statsCard = findViewById<LinearLayout>(R.id.statsCard)
         var handoutCard = findViewById<LinearLayout>(R.id.handoutCard)
         var registerCard = findViewById<LinearLayout>(R.id.registerCard)
+        var offlineBanner = findViewById<LinearLayout>(R.id.offlineBanner)
         var recentRows = arrayOf(
             findViewById<LinearLayout>(R.id.recent1),
             findViewById<LinearLayout>(R.id.recent2),
@@ -79,6 +80,11 @@ class VolunteerHomeActivity : AppCompatActivity() {
                 intent.putExtra("token", recentTokens[i])
                 startActivity(intent)
             }
+        }
+
+        offlineBanner.setOnClickListener {
+            var intent = Intent(this, SyncActivity::class.java)
+            startActivity(intent)
         }
     }
 }

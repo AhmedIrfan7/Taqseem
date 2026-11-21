@@ -53,6 +53,7 @@ class FamiliesActivity : AppCompatActivity() {
         var searchBar = findViewById<LinearLayout>(R.id.searchBar)
         var filterBtn = findViewById<ImageView>(R.id.filterBtn)
         var registerBtn = findViewById<LinearLayout>(R.id.registerBtn)
+        var more = findViewById<ImageView>(R.id.more)
         sortLabel = findViewById(R.id.sortLabel)
         var navHome = findViewById<LinearLayout>(R.id.navHome)
         var navHandover = findViewById<LinearLayout>(R.id.navHandover)
@@ -86,6 +87,11 @@ class FamiliesActivity : AppCompatActivity() {
         }
         chips[3].setOnClickListener {
             selectChip(3)
+        }
+
+        more.setOnClickListener {
+            var intent = Intent(this, SyncActivity::class.java)
+            startActivity(intent)
         }
 
         registerBtn.setOnClickListener {

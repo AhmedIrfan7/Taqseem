@@ -27,6 +27,7 @@ class SettingsActivity : AppCompatActivity() {
         var editProfile = findViewById<ImageView>(R.id.editProfile)
         var currentDrive = findViewById<LinearLayout>(R.id.currentDrive)
         var volunteersRow = findViewById<LinearLayout>(R.id.volunteersRow)
+        var storageRow = findViewById<LinearLayout>(R.id.storageRow)
         var langEn = findViewById<TextView>(R.id.langEn)
         var langUr = findViewById<TextView>(R.id.langUr)
         var photosSwitch = findViewById<Switch>(R.id.photosSwitch)
@@ -81,6 +82,11 @@ class SettingsActivity : AppCompatActivity() {
 
         volunteersRow.setOnClickListener {
             var intent = Intent(this, VolunteersActivity::class.java)
+            startActivity(intent)
+        }
+
+        storageRow.setOnClickListener {
+            var intent = Intent(this, SyncActivity::class.java)
             startActivity(intent)
         }
 

@@ -65,6 +65,8 @@
             android:theme="@style/Theme.Taqseem.Sheet"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".HandoverSavedActivity" />
+        <activity android:name=".SyncActivity" />
+        <activity android:name=".DuplicateActivity" />
         <activity
             android:name=".RegisterFamilyActivity"
             android:windowSoftInputMode="adjustResize" />

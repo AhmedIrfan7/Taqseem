@@ -13,6 +13,8 @@ class DashboardActivity : AppCompatActivity() {
         var navFamilies = findViewById<LinearLayout>(R.id.navFamilies)
         var navMore = findViewById<LinearLayout>(R.id.navMore)
         var navHandover = findViewById<LinearLayout>(R.id.navHandover)
+        var liveChip = findViewById<LinearLayout>(R.id.liveChip)
+        var duplicatesRow = findViewById<LinearLayout>(R.id.duplicatesRow)
         var cards = arrayOf(
             findViewById<LinearLayout>(R.id.registeredCard),
             findViewById<LinearLayout>(R.id.servedCard),
@@ -40,6 +42,16 @@ class DashboardActivity : AppCompatActivity() {
 
         navHandover.setOnClickListener {
             var intent = Intent(this, HandoutActivity::class.java)
+            startActivity(intent)
+        }
+
+        liveChip.setOnClickListener {
+            var intent = Intent(this, SyncActivity::class.java)
+            startActivity(intent)
+        }
+
+        duplicatesRow.setOnClickListener {
+            var intent = Intent(this, DuplicateActivity::class.java)
             startActivity(intent)
         }
     }

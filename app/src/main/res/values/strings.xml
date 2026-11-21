@@ -387,4 +387,46 @@
     <string name="call">Call</string>
     <string name="edit_family_note">Ask your coordinator to change family details.</string>
     <string name="share_family_text">Taqseem token %1$s · %2$s</string>
+    <string name="sync">Sync</string>
+    <string name="back_online">Back online, uploading</string>
+    <string name="started_itself">Started by itself at 10:44</string>
+    <string name="records_progress">3 of 7 records</string>
+    <string name="size_progress">1.8 of 4.2 MB</string>
+    <string name="upload_queue">Upload queue</string>
+    <string name="queue1_title">Family · Zubaida Bibi</string>
+    <string name="queue1_sub">Token 042 · with photo</string>
+    <string name="queue2_title">Photo · Ration bag handover</string>
+    <string name="queue2_sub">1.2 MB</string>
+    <string name="queue3_title">Handover · Muhammad Aslam</string>
+    <string name="queue3_sub">Tent, Hygiene kit</string>
+    <string name="queue4_title">Family · Ghulam Rasool</string>
+    <string name="queue4_sub">Token 040 · with photo</string>
+    <string name="percent_64" translatable="false">64%</string>
+    <string name="from_other_volunteers">From other volunteers</string>
+    <string name="downloaded_title">14 new families, 22 handovers</string>
+    <string name="downloaded_sub">From Hamza, Ayesha and Shahzad · 10:44</string>
+    <string name="upload_photos_data">Upload photos on mobile data</string>
+    <string name="upload_photos_data_sub">Off saves data; photos wait for Wi-Fi</string>
+    <string name="possible_duplicate">Possible duplicate</string>
+    <string name="same_cnic_title">Same CNIC registered twice</string>
+    <string name="same_cnic_body">Flagged by the server at 10:46. Both records are kept until you decide.</string>
+    <string name="duplicate_cnic" translatable="false">35302-1234567-1</string>
+    <string name="record_a">Record A</string>
+    <string name="record_b">Record B</string>
+    <string name="token_word">Token</string>
+    <string name="token_041" translatable="false">041</string>
+    <string name="token_077" translatable="false">077</string>
+    <string name="name_aslam">Muhammad Aslam</string>
+    <string name="by">By</string>
+    <string name="added">Added</string>
+    <string name="added_a">10 Nov, 09:14</string>
+    <string name="added_b">11 Nov, 15:40</string>
+    <string name="phone_a" translatable="false">0301 2345678</string>
+    <string name="phone_b" translatable="false">0333 7654321</string>
+    <string name="got">Got</string>
+    <string name="both_got_ration">A Ration bag was given to both records.</string>
+    <string name="merge_into">Merge into token 041</string>
+    <string name="not_same_family">Not the same family</string>
+    <string name="merged_toast">Records merged into token 041</string>
+    <string name="kept_toast">Both families are kept as separate records</string>
 </resources>

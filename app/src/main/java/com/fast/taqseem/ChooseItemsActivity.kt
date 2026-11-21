@@ -1,5 +1,6 @@
 package com.fast.taqseem
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.CheckBox
@@ -14,6 +15,9 @@ import androidx.appcompat.app.AppCompatActivity
 class ChooseItemsActivity : AppCompatActivity() {
 
     var hasPhoto = false
+    var token = ""
+    var name = ""
+    var counts = arrayOf(1, 1, 1, 1)
     lateinit var checks: Array<CheckBox>
     lateinit var cards: Array<LinearLayout>
     lateinit var saveBtn: TextView
@@ -33,6 +37,19 @@ class ChooseItemsActivity : AppCompatActivity() {
         }
     }
 
+    var receivedLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (it.resultCode == RESULT_OK) {
+            var item = it.data?.getStringExtra("item")
+            var i = 2
+            if (item == "medicine") {
+                i = 3
+            }
+            checks[i].isChecked = true
+            showCard(i)
+            updateSave()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_choose_items)
@@ -46,12 +63,16 @@ class ChooseItemsActivity : AppCompatActivity() {
         photoHint = findViewById(R.id.photoHint)
         retake = findViewById(R.id.retake)
 
-        var token = intent.getStringExtra("token")
-        var name = intent.getStringExtra("name")
-        if (token == null) {
+        var tokenExtra = intent.getStringExtra("token")
+        var nameExtra = intent.getStringExtra("name")
+        if (tokenExtra != null) {
+            token = tokenExtra
+        } else {
             token = "041"
         }
-        if (name == null) {
+        if (nameExtra != null) {
+            name = nameExtra
+        } else {
             name = "Muhammad Aslam"
         }
         subtitle.text = getString(R.string.token_and_name, token, name)
@@ -86,13 +107,23 @@ class ChooseItemsActivity : AppCompatActivity() {
             findViewById<TextView>(R.id.rationQty),
             findViewById<TextView>(R.id.medicineQty)
         )
-        var counts = arrayOf(1, 1, 1, 1)
-
         for (i in 0..3) {
             cards[i].setOnClickListener {
-                checks[i].isChecked = !checks[i].isChecked
-                showCard(i)
-                updateSave()
+                if (i >= 2 && !checks[i].isChecked) {
+                    var intent = Intent(this, AlreadyReceivedActivity::class.java)
+                    if (i == 2) {
+                        intent.putExtra("item", "ration")
+                    } else {
+                        intent.putExtra("item", "medicine")
+                    }
+                    intent.putExtra("token", token)
+                    intent.putExtra("name", name)
+                    receivedLauncher.launch(intent)
+                } else {
+                    checks[i].isChecked = !checks[i].isChecked
+                    showCard(i)
+                    updateSave()
+                }
             }
 
             minus[i].setOnClickListener {
@@ -123,6 +154,18 @@ class ChooseItemsActivity : AppCompatActivity() {
                 Toast.makeText(this, getString(R.string.pick_one_item), Toast.LENGTH_SHORT).show()
             } else if (!hasPhoto) {
                 Toast.makeText(this, getString(R.string.add_photo_to_save), Toast.LENGTH_SHORT).show()
+            } else {
+                var intent = Intent(this, HandoverSavedActivity::class.java)
+                intent.putExtra("token", token)
+                intent.putExtra("name", name)
+                var keys = arrayOf("tent", "hygiene", "ration", "medicine")
+                for (i in 0..3) {
+                    if (checks[i].isChecked) {
+                        intent.putExtra(keys[i], counts[i])
+                    }
+                }
+                startActivity(intent)
+                finish()
             }
         }
 

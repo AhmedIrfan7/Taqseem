@@ -336,4 +336,26 @@
     <string name="save_issue_token">Save &amp; issue token</string>
     <string name="error_photo">Take a photo to save this family.</string>
     <string name="family_saved">Family saved on this phone</string>
+    <string name="already_received">Already received</string>
+    <string name="received_body">%1$s (token %2$s) got a %3$s on %4$s from %5$s.</string>
+    <string name="ration_when">10 Nov at 11:20</string>
+    <string name="medicine_when">11 Nov at 10:02</string>
+    <string name="ration_record">10 Nov, 11:20 · by Bilal</string>
+    <string name="medicine_record">11 Nov, 10:02 · by Hamza</string>
+    <string name="name_bilal">Bilal</string>
+    <string name="name_hamza">Hamza</string>
+    <string name="item_times">%1$s × %2$d</string>
+    <string name="checked_on_phone">Checked on this phone</string>
+    <string name="dont_give_again">Don\'t give again</string>
+    <string name="give_anyway_reason">Give anyway and add a reason</string>
+    <string name="reason_hint">Why is it given again? For example, the coordinator approved it.</string>
+    <string name="give_anyway">Give anyway</string>
+    <string name="error_reason">Write a reason for the coordinator.</string>
+    <string name="handover_saved">Handover saved</string>
+    <string name="times_qty">× %1$d</string>
+    <string name="photo_attached">Photo attached</string>
+    <string name="photo_time" translatable="false">10:52</string>
+    <string name="waiting_upload_auto">Waiting to upload · sends automatically</string>
+    <string name="next_family">Next family</string>
+    <string name="done">Done</string>
 </resources>

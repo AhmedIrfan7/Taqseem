@@ -14,7 +14,8 @@
         android:layout_height="match_parent"
         android:layout_marginTop="72dp"
         android:background="@drawable/bg_sheet"
-        android:clickable="true">
+        android:clickable="true"
+        android:focusable="true">
 
         <View
             android:id="@+id/handle"
@@ -373,6 +374,7 @@
                         android:layout_height="48dp"
                         android:checked="true"
                         android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
                         android:text="@string/most_urgent_first"
                         android:textColor="@color/text_dark"
                         android:textSize="17sp" />
@@ -382,6 +384,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
                         android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
                         android:text="@string/newest_first"
                         android:textColor="@color/text_dark"
                         android:textSize="17sp" />
@@ -391,6 +394,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
                         android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
                         android:text="@string/token_number"
                         android:textColor="@color/text_dark"
                         android:textSize="17sp" />

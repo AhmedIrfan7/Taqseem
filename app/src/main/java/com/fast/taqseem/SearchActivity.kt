@@ -32,6 +32,7 @@ class SearchActivity : AppCompatActivity() {
         var clearFilters = findViewById<TextView>(R.id.clearFilters)
         var rv = findViewById<RecyclerView>(R.id.rv)
         var navHome = findViewById<LinearLayout>(R.id.navHome)
+        var navHandover = findViewById<LinearLayout>(R.id.navHandover)
         var navFamilies = findViewById<LinearLayout>(R.id.navFamilies)
         var navMore = findViewById<LinearLayout>(R.id.navMore)
         searchText = findViewById(R.id.searchText)
@@ -79,6 +80,11 @@ class SearchActivity : AppCompatActivity() {
 
         back.setOnClickListener {
             finish()
+        }
+
+        navHandover.setOnClickListener {
+            var intent = Intent(this, HandoutActivity::class.java)
+            startActivity(intent)
         }
 
         navHome.setOnClickListener {

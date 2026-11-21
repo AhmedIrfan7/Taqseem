@@ -55,6 +55,10 @@
         <activity
             android:name=".FiltersActivity"
             android:theme="@style/Theme.Taqseem.Sheet" />
+        <activity
+            android:name=".HandoutActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ChooseItemsActivity" />
 
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

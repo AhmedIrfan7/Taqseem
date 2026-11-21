@@ -262,4 +262,46 @@
     <string name="token_number">Token number</string>
     <string name="show_families">Show %1$d families</string>
     <string name="show_one_family">Show 1 family</string>
+    <string name="token_tab">Token</string>
+    <string name="cnic_tab">CNIC</string>
+    <string name="name_tab">Name</string>
+    <string name="token_number_label">Token number</string>
+    <string name="token_placeholder" translatable="false">000</string>
+    <string name="cnic_hint">35302-1234567-1</string>
+    <string name="name_hint">Name of head of family</string>
+    <string name="no_family_found">No family found. Check the number and try again.</string>
+    <string name="members_area">%1$d members · %2$s</string>
+    <string name="clear">Clear</string>
+    <string name="delete_digit">Delete</string>
+    <string name="continue_with_token">Continue with token %1$s</string>
+    <string name="continue_btn_plain">Continue</string>
+    <string name="token_and_name">Token %1$s · %2$s</string>
+    <string name="what_giving">What are you giving?</string>
+    <string name="tent_desc">Family size, waterproof</string>
+    <string name="hygiene_desc">Soap, sanitary pads, water tablets</string>
+    <string name="ration_desc">20 kg flour, rice, oil, sugar</string>
+    <string name="medicine_desc">First aid, ORS, fever tablets</string>
+    <string name="ration_received_warning">Already received on 10 Nov, 11:20 by Bilal. Give again only if the coordinator approves.</string>
+    <string name="medicine_received_warning">Already received on 11 Nov, 10:02 by Hamza. Give again only if the coordinator approves.</string>
+    <string name="photo_proof">Photo proof</string>
+    <string name="take_handover_photo">Take a photo of the handover</string>
+    <string name="photo_required">Required · family and items in frame</string>
+    <string name="retake">Retake</string>
+    <string name="save_handover">Save handover · %1$d items</string>
+    <string name="save_handover_one">Save handover · 1 item</string>
+    <string name="add_photo_to_save">Add a photo to save</string>
+    <string name="pick_one_item">Tick at least one item to save.</string>
+    <string name="decrease">Decrease</string>
+    <string name="increase">Increase</string>
+    <string name="qty_1" translatable="false">1</string>
+    <string name="digit_0" translatable="false">0</string>
+    <string name="digit_1" translatable="false">1</string>
+    <string name="digit_2" translatable="false">2</string>
+    <string name="digit_3" translatable="false">3</string>
+    <string name="digit_4" translatable="false">4</string>
+    <string name="digit_5" translatable="false">5</string>
+    <string name="digit_6" translatable="false">6</string>
+    <string name="digit_7" translatable="false">7</string>
+    <string name="digit_8" translatable="false">8</string>
+    <string name="digit_9" translatable="false">9</string>
 </resources>

@@ -32,6 +32,7 @@ class SettingsActivity : AppCompatActivity() {
         var notificationsSwitch = findViewById<Switch>(R.id.notificationsSwitch)
         var logoutRow = findViewById<LinearLayout>(R.id.logoutRow)
         var navHome = findViewById<LinearLayout>(R.id.navHome)
+        var navHandover = findViewById<LinearLayout>(R.id.navHandover)
         var navFamilies = findViewById<LinearLayout>(R.id.navFamilies)
 
         var name = prefs.getString("name", "")
@@ -115,6 +116,11 @@ class SettingsActivity : AppCompatActivity() {
 
             var intent = Intent(this, LoginActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+        }
+
+        navHandover.setOnClickListener {
+            var intent = Intent(this, HandoutActivity::class.java)
             startActivity(intent)
         }
 

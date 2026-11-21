@@ -15,8 +15,10 @@ class VolunteerHomeActivity : AppCompatActivity() {
         var driveSwitch = findViewById<LinearLayout>(R.id.driveSwitch)
         var navFamilies = findViewById<LinearLayout>(R.id.navFamilies)
         var navMore = findViewById<LinearLayout>(R.id.navMore)
+        var navHandover = findViewById<LinearLayout>(R.id.navHandover)
         var seeAll = findViewById<TextView>(R.id.seeAll)
         var statsCard = findViewById<LinearLayout>(R.id.statsCard)
+        var handoutCard = findViewById<LinearLayout>(R.id.handoutCard)
 
         var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
         var name = prefs.getString("name", "")
@@ -46,6 +48,16 @@ class VolunteerHomeActivity : AppCompatActivity() {
 
         navMore.setOnClickListener {
             var intent = Intent(this, SettingsActivity::class.java)
+            startActivity(intent)
+        }
+
+        navHandover.setOnClickListener {
+            var intent = Intent(this, HandoutActivity::class.java)
+            startActivity(intent)
+        }
+
+        handoutCard.setOnClickListener {
+            var intent = Intent(this, HandoutActivity::class.java)
             startActivity(intent)
         }
     }

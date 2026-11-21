@@ -54,6 +54,7 @@ class FamiliesActivity : AppCompatActivity() {
         var filterBtn = findViewById<ImageView>(R.id.filterBtn)
         sortLabel = findViewById(R.id.sortLabel)
         var navHome = findViewById<LinearLayout>(R.id.navHome)
+        var navHandover = findViewById<LinearLayout>(R.id.navHandover)
         var navMore = findViewById<LinearLayout>(R.id.navMore)
 
         chips = arrayOf(
@@ -99,6 +100,11 @@ class FamiliesActivity : AppCompatActivity() {
         sortBtn.setOnClickListener {
             var intent = Intent(this, FiltersActivity::class.java)
             filterLauncher.launch(intent)
+        }
+
+        navHandover.setOnClickListener {
+            var intent = Intent(this, HandoutActivity::class.java)
+            startActivity(intent)
         }
 
         navHome.setOnClickListener {

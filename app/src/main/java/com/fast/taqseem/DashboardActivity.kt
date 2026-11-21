@@ -12,6 +12,7 @@ class DashboardActivity : AppCompatActivity() {
 
         var navFamilies = findViewById<LinearLayout>(R.id.navFamilies)
         var navMore = findViewById<LinearLayout>(R.id.navMore)
+        var navHandover = findViewById<LinearLayout>(R.id.navHandover)
         var cards = arrayOf(
             findViewById<LinearLayout>(R.id.registeredCard),
             findViewById<LinearLayout>(R.id.servedCard),
@@ -34,6 +35,11 @@ class DashboardActivity : AppCompatActivity() {
 
         navMore.setOnClickListener {
             var intent = Intent(this, SettingsActivity::class.java)
+            startActivity(intent)
+        }
+
+        navHandover.setOnClickListener {
+            var intent = Intent(this, HandoutActivity::class.java)
             startActivity(intent)
         }
     }

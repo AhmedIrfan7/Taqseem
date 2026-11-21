@@ -335,7 +335,6 @@
     <string name="photo_saved">Photo saved</string>
     <string name="save_issue_token">Save &amp; issue token</string>
     <string name="error_photo">Take a photo to save this family.</string>
-    <string name="family_saved">Family saved on this phone</string>
     <string name="already_received">Already received</string>
     <string name="received_body">%1$s (token %2$s) got a %3$s on %4$s from %5$s.</string>
     <string name="ration_when">10 Nov at 11:20</string>
@@ -368,4 +367,24 @@
     <string name="families_handovers">%1$d families · %2$d handovers</string>
     <string name="synced_at">Synced %1$s</string>
     <string name="not_uploaded_count">%1$d not uploaded</string>
+    <string name="family_registered">Family registered</string>
+    <string name="show_token_note">Show this number on distribution day</string>
+    <string name="saved_uploads_later">Saved on phone · uploads when online</string>
+    <string name="register_next_family">Register next family</string>
+    <string name="view_family">View family</string>
+    <string name="family">Family</string>
+    <string name="photo_from_server">Photo from server · 10 Nov</string>
+    <string name="cnic_label">CNIC</string>
+    <string name="phone_label">Phone</string>
+    <string name="members_label">Members</string>
+    <string name="area_label">Area</string>
+    <string name="people_count">%1$d people</string>
+    <string name="sample_phone" translatable="false">+92 301 2345678</string>
+    <string name="handover_history">Handover history</string>
+    <string name="items_of_4">%1$d of 4 items</string>
+    <string name="no_handovers">No aid handed out yet.</string>
+    <string name="record_handover">Record handover</string>
+    <string name="call">Call</string>
+    <string name="edit_family_note">Ask your coordinator to change family details.</string>
+    <string name="share_family_text">Taqseem token %1$s · %2$s</string>
 </resources>

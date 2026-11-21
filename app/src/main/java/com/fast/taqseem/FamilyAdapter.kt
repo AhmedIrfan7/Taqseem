@@ -1,6 +1,7 @@
 package com.fast.taqseem
 
 import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -73,6 +74,12 @@ class FamilyAdapter(var ls: ArrayList<Family>, var c: Context) : RecyclerView.Ad
         } else {
             holder.uploadIcon.setImageResource(R.drawable.ic_cloud_off)
             holder.uploadIcon.imageTintList = c.getColorStateList(R.color.amber)
+        }
+
+        holder.row.setOnClickListener {
+            var intent = Intent(c, FamilyDetailActivity::class.java)
+            intent.putExtra("token", family.token)
+            c.startActivity(intent)
         }
     }
 }

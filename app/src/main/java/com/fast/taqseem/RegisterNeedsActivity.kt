@@ -1,5 +1,6 @@
 package com.fast.taqseem
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
@@ -7,7 +8,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 
@@ -128,7 +128,15 @@ class RegisterNeedsActivity : AppCompatActivity() {
             }
 
             if (ok) {
-                Toast.makeText(this, getString(R.string.family_saved), Toast.LENGTH_SHORT).show()
+                var next = Intent(this, TokenIssuedActivity::class.java)
+                next.putExtra("token", "043")
+                next.putExtra("name", intent.getStringExtra("name"))
+                next.putExtra("cnic", intent.getStringExtra("cnic"))
+                next.putExtra("members", intent.getIntExtra("members", 1))
+                next.putExtra("area", area.text.toString().trim())
+                next.putExtra("urgency", urgency)
+                startActivity(next)
+
                 setResult(RESULT_OK)
                 finish()
             }

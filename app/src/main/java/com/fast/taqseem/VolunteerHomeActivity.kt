@@ -20,6 +20,12 @@ class VolunteerHomeActivity : AppCompatActivity() {
         var statsCard = findViewById<LinearLayout>(R.id.statsCard)
         var handoutCard = findViewById<LinearLayout>(R.id.handoutCard)
         var registerCard = findViewById<LinearLayout>(R.id.registerCard)
+        var recentRows = arrayOf(
+            findViewById<LinearLayout>(R.id.recent1),
+            findViewById<LinearLayout>(R.id.recent2),
+            findViewById<LinearLayout>(R.id.recent3)
+        )
+        var recentTokens = arrayOf("042", "041", "040")
 
         var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
         var name = prefs.getString("name", "")
@@ -65,6 +71,14 @@ class VolunteerHomeActivity : AppCompatActivity() {
         registerCard.setOnClickListener {
             var intent = Intent(this, RegisterFamilyActivity::class.java)
             startActivity(intent)
+        }
+
+        for (i in 0..2) {
+            recentRows[i].setOnClickListener {
+                var intent = Intent(this, FamilyDetailActivity::class.java)
+                intent.putExtra("token", recentTokens[i])
+                startActivity(intent)
+            }
         }
     }
 }

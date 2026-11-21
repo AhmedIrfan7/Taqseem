@@ -71,6 +71,8 @@
         <activity
             android:name=".RegisterNeedsActivity"
             android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".TokenIssuedActivity" />
+        <activity android:name=".FamilyDetailActivity" />
 
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

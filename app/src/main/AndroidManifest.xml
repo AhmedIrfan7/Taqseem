@@ -48,6 +48,7 @@
             android:name=".DashboardActivity"
             android:theme="@style/Theme.Taqseem.Header" />
         <activity android:name=".FamiliesActivity" />
+        <activity android:name=".SettingsActivity" />
 
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

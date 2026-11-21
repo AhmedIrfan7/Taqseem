@@ -23,6 +23,7 @@ class FamiliesActivity : AppCompatActivity() {
         var sortBtn = findViewById<LinearLayout>(R.id.sortBtn)
         var sortLabel = findViewById<TextView>(R.id.sortLabel)
         var navHome = findViewById<LinearLayout>(R.id.navHome)
+        var navMore = findViewById<LinearLayout>(R.id.navMore)
 
         chips = arrayOf(
             findViewById<TextView>(R.id.chipAll),
@@ -84,6 +85,12 @@ class FamiliesActivity : AppCompatActivity() {
                 intent = Intent(this, DashboardActivity::class.java)
             }
             intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            startActivity(intent)
+            finish()
+        }
+
+        navMore.setOnClickListener {
+            var intent = Intent(this, SettingsActivity::class.java)
             startActivity(intent)
             finish()
         }

@@ -14,6 +14,7 @@ class VolunteerHomeActivity : AppCompatActivity() {
         var userName = findViewById<TextView>(R.id.userName)
         var driveSwitch = findViewById<LinearLayout>(R.id.driveSwitch)
         var navFamilies = findViewById<LinearLayout>(R.id.navFamilies)
+        var navMore = findViewById<LinearLayout>(R.id.navMore)
         var seeAll = findViewById<TextView>(R.id.seeAll)
         var statsCard = findViewById<LinearLayout>(R.id.statsCard)
 
@@ -40,6 +41,11 @@ class VolunteerHomeActivity : AppCompatActivity() {
 
         statsCard.setOnClickListener {
             var intent = Intent(this, FamiliesActivity::class.java)
+            startActivity(intent)
+        }
+
+        navMore.setOnClickListener {
+            var intent = Intent(this, SettingsActivity::class.java)
             startActivity(intent)
         }
     }

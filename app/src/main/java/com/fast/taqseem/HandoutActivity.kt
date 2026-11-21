@@ -7,6 +7,7 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 
@@ -23,6 +24,13 @@ class HandoutActivity : AppCompatActivity() {
     lateinit var foundStatus: TextView
     lateinit var notFound: TextView
     lateinit var continueBtn: TextView
+
+    var itemsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (it.resultCode == RESULT_OK) {
+            token = ""
+            showToken()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -130,7 +138,7 @@ class HandoutActivity : AppCompatActivity() {
                 var intent = Intent(this, ChooseItemsActivity::class.java)
                 intent.putExtra("token", family.token)
                 intent.putExtra("name", family.name)
-                startActivity(intent)
+                itemsLauncher.launch(intent)
             }
         }
 

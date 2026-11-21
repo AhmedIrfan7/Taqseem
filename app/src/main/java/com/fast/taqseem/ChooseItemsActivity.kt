@@ -165,6 +165,8 @@ class ChooseItemsActivity : AppCompatActivity() {
                     }
                 }
                 startActivity(intent)
+
+                setResult(RESULT_OK)
                 finish()
             }
         }

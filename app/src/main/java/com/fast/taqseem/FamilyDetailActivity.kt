@@ -8,9 +8,17 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 
 class FamilyDetailActivity : AppCompatActivity() {
+
+    var itemsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (it.resultCode == RESULT_OK) {
+            finish()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_family_detail)
@@ -125,7 +133,7 @@ class FamilyDetailActivity : AppCompatActivity() {
             var intent = Intent(this, ChooseItemsActivity::class.java)
             intent.putExtra("token", family.token)
             intent.putExtra("name", family.name)
-            startActivity(intent)
+            itemsLauncher.launch(intent)
         }
 
         back.setOnClickListener {

@@ -21,6 +21,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -48,6 +49,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -75,6 +77,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -222,6 +225,7 @@
                     android:id="@+id/editProfile"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/edit_profile"
                     android:padding="9dp"
                     android:src="@drawable/ic_pencil"
@@ -252,6 +256,7 @@
                     android:id="@+id/currentDrive"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingBottom="12dp"
@@ -310,6 +315,7 @@
                     android:id="@+id/volunteersRow"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingBottom="12dp"
@@ -369,6 +375,7 @@
                     android:id="@+id/announcementRow"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingBottom="12dp"
@@ -486,6 +493,7 @@
                             android:layout_width="44dp"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_pill"
+                            android:foreground="@drawable/ripple_pill"
                             android:gravity="center"
                             android:minHeight="30dp"
                             android:paddingBottom="2dp"
@@ -499,6 +507,7 @@
                             android:id="@+id/langUr"
                             android:layout_width="44dp"
                             android:layout_height="wrap_content"
+                            android:foreground="@drawable/ripple_pill"
                             android:gravity="center"
                             android:minHeight="30dp"
                             android:paddingBottom="2dp"
@@ -650,6 +659,7 @@
                     android:id="@+id/storageRow"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingBottom="12dp"
@@ -708,6 +718,7 @@
                     android:id="@+id/logoutRow"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingBottom="12dp"

@@ -4,6 +4,7 @@
     <color name="white">#FFFFFFFF</color>
     <color name="transparent">#00000000</color>
     <color name="overlay">#80000000</color>
+    <color name="press">#1F000000</color>
     <color name="green">#FF0F7A5A</color>
     <color name="green_dark">#FF0A5C44</color>
     <color name="green_glass">#FF1B6751</color>

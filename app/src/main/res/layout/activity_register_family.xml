@@ -24,6 +24,7 @@
             android:id="@+id/close"
             android:layout_width="44dp"
             android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/close"
             android:padding="10dp"
             android:src="@drawable/ic_close"
@@ -123,6 +124,7 @@
             android:layout_height="52dp"
             android:background="@drawable/bg_button"
             android:fontFamily="@font/inter_semibold"
+            android:foreground="@drawable/ripple_r14"
             android:gravity="center"
             android:text="@string/next_needs_photo"
             android:textColor="@color/white"
@@ -373,6 +375,7 @@
                     android:layout_height="52dp"
                     android:background="@drawable/bg_input_normal"
                     android:contentDescription="@string/decrease"
+                    android:foreground="@drawable/ripple_r12"
                     android:padding="14dp"
                     android:src="@drawable/ic_minus"
                     app:tint="@color/text_dark" />
@@ -398,6 +401,7 @@
                     android:background="@drawable/bg_round12"
                     android:backgroundTint="@color/green_soft"
                     android:contentDescription="@string/increase"
+                    android:foreground="@drawable/ripple_r12"
                     android:padding="14dp"
                     android:src="@drawable/ic_plus"
                     app:tint="@color/green" />

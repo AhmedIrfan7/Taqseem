@@ -51,6 +51,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -78,6 +79,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -105,6 +107,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -184,7 +187,8 @@
                         android:id="@+id/bell"
                         android:layout_width="44dp"
                         android:layout_height="44dp"
-                        android:layout_alignParentEnd="true">
+                        android:layout_alignParentEnd="true"
+                        android:background="?attr/selectableItemBackgroundBorderless">
 
                         <ImageView
                             android:layout_width="44dp"
@@ -238,6 +242,7 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/bg_pill"
                         android:backgroundTint="@color/success_soft"
+                        android:foreground="@drawable/ripple_pill"
                         android:gravity="center_vertical"
                         android:minHeight="32dp"
                         android:orientation="horizontal"
@@ -310,6 +315,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:background="@drawable/bg_card18"
+                        android:foreground="@drawable/ripple_r18"
                         android:orientation="vertical"
                         android:padding="14dp">
 
@@ -348,6 +354,7 @@
                         android:layout_marginStart="12dp"
                         android:layout_weight="1"
                         android:background="@drawable/bg_card18"
+                        android:foreground="@drawable/ripple_r18"
                         android:orientation="vertical"
                         android:padding="14dp">
 
@@ -393,6 +400,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:background="@drawable/bg_card18"
+                        android:foreground="@drawable/ripple_r18"
                         android:orientation="vertical"
                         android:padding="14dp">
 
@@ -431,6 +439,7 @@
                         android:layout_marginStart="12dp"
                         android:layout_weight="1"
                         android:background="@drawable/bg_card18"
+                        android:foreground="@drawable/ripple_r18"
                         android:orientation="vertical"
                         android:padding="14dp">
 
@@ -477,6 +486,7 @@
                         android:id="@+id/duplicatesRow"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingBottom="14dp"
@@ -537,6 +547,7 @@
                         android:id="@+id/urgentRow"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingBottom="14dp"

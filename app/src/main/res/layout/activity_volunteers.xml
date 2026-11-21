@@ -30,6 +30,7 @@
                 android:id="@+id/back"
                 android:layout_width="44dp"
                 android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/back"
                 android:padding="10dp"
                 android:src="@drawable/ic_back"
@@ -64,6 +65,7 @@
                 android:id="@+id/searchBtn"
                 android:layout_width="44dp"
                 android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/search_volunteers"
                 android:padding="10dp"
                 android:src="@drawable/ic_search"
@@ -131,6 +133,7 @@
                 android:layout_height="44dp"
                 android:background="@drawable/bg_round12"
                 android:backgroundTint="@color/green"
+                android:foreground="@drawable/ripple_r12"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingEnd="16dp"
@@ -176,6 +179,7 @@
                     android:background="@drawable/bg_chip"
                     android:drawablePadding="6dp"
                     android:fontFamily="@font/inter_medium"
+                    android:foreground="@drawable/ripple_pill"
                     android:gravity="center"
                     android:minHeight="40dp"
                     android:paddingBottom="2dp"
@@ -194,6 +198,7 @@
                     android:background="@drawable/bg_chip"
                     android:drawablePadding="6dp"
                     android:fontFamily="@font/inter_medium"
+                    android:foreground="@drawable/ripple_pill"
                     android:gravity="center"
                     android:minHeight="40dp"
                     android:paddingBottom="2dp"
@@ -212,6 +217,7 @@
                     android:background="@drawable/bg_chip"
                     android:drawablePadding="6dp"
                     android:fontFamily="@font/inter_medium"
+                    android:foreground="@drawable/ripple_pill"
                     android:gravity="center"
                     android:minHeight="40dp"
                     android:paddingBottom="2dp"
@@ -241,6 +247,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -268,6 +275,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -295,6 +303,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -322,6 +331,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:gravity="center"
             android:orientation="vertical">
 

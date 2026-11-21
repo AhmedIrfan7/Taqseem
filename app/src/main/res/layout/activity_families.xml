@@ -51,6 +51,7 @@
                 android:layout_height="44dp"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/more_options"
                 android:padding="10dp"
                 android:src="@drawable/ic_more"
@@ -66,6 +67,7 @@
             android:layout_marginStart="16dp"
             android:layout_marginTop="12dp"
             android:background="@drawable/bg_card"
+            android:foreground="@drawable/ripple_r16"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingEnd="8dp"
@@ -93,6 +95,7 @@
                 android:id="@+id/filterBtn"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/filters"
                 android:padding="9dp"
                 android:src="@drawable/ic_filter"
@@ -121,6 +124,7 @@
                     android:drawablePadding="6dp"
                     android:drawableStart="@drawable/ic_check_white"
                     android:fontFamily="@font/inter_medium"
+                    android:foreground="@drawable/ripple_pill"
                     android:gravity="center"
                     android:minHeight="40dp"
                     android:paddingBottom="2dp"
@@ -139,6 +143,7 @@
                     android:background="@drawable/bg_chip"
                     android:drawablePadding="6dp"
                     android:fontFamily="@font/inter_medium"
+                    android:foreground="@drawable/ripple_pill"
                     android:gravity="center"
                     android:minHeight="40dp"
                     android:paddingBottom="2dp"
@@ -157,6 +162,7 @@
                     android:background="@drawable/bg_chip"
                     android:drawablePadding="6dp"
                     android:fontFamily="@font/inter_medium"
+                    android:foreground="@drawable/ripple_pill"
                     android:gravity="center"
                     android:minHeight="40dp"
                     android:paddingBottom="2dp"
@@ -175,6 +181,7 @@
                     android:background="@drawable/bg_chip"
                     android:drawablePadding="6dp"
                     android:fontFamily="@font/inter_medium"
+                    android:foreground="@drawable/ripple_pill"
                     android:gravity="center"
                     android:minHeight="40dp"
                     android:paddingBottom="2dp"
@@ -210,6 +217,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
+                android:background="?attr/selectableItemBackground"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="4dp">
@@ -249,6 +257,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -306,6 +315,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -333,6 +343,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -380,6 +391,7 @@
         android:background="@drawable/bg_round16"
         android:backgroundTint="@color/green"
         android:elevation="6dp"
+        android:foreground="@drawable/ripple_r16"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingEnd="20dp"

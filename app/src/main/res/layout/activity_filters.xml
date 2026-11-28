@@ -329,7 +329,6 @@
                         android:paddingEnd="16dp"
                         android:paddingStart="16dp"
                         android:paddingTop="2dp"
-                        android:text="@string/basti_malana"
                         android:textColor="@color/text_dark"
                         android:textSize="15sp" />
 
@@ -351,7 +350,6 @@
                         android:paddingEnd="16dp"
                         android:paddingStart="16dp"
                         android:paddingTop="2dp"
-                        android:text="@string/basti_jhok"
                         android:textColor="@color/text_dark"
                         android:textSize="15sp" />
 
@@ -380,7 +378,6 @@
                         android:paddingEnd="16dp"
                         android:paddingStart="16dp"
                         android:paddingTop="2dp"
-                        android:text="@string/kot_addu_city"
                         android:textColor="@color/text_dark"
                         android:textSize="15sp" />
 

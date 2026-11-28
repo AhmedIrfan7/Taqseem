@@ -70,31 +70,17 @@
     <string name="drive_code_body">Ask your coordinator for the 6-character code.</string>
     <string name="code_dash" translatable="false">–</string>
     <string name="drive_found">Drive found</string>
-    <string name="drive_name">Monsoon Flood Relief 2026</string>
-    <string name="drive_place">Kot Addu, Muzaffargarh</string>
-    <string name="drive_place_dates">Kot Addu, Muzaffargarh · 10 to 20 Nov</string>
-    <string name="coordinator_name">Ahmed Irfan</string>
     <string name="volunteers">Volunteers</string>
-    <string name="volunteers_joined">12 joined</string>
     <string name="aid_items">Aid items</string>
-    <string name="aid_items_list">Ration bag, Tent, Medicine kit, Hygiene kit</string>
     <string name="join_internet_note">Joining needs internet once. After that you can work fully offline.</string>
     <string name="join_this_drive">Join this drive</string>
     <string name="error_code">Enter all 6 characters of the code.</string>
     <string name="my_drives">My drives</string>
     <string name="notifications">Notifications</string>
     <string name="active">Active</string>
-    <string name="day_3_of_11">Day 3 of 11</string>
-    <string name="families_served_74">74 of 128 families served</string>
-    <string name="percent_58" translatable="false">58%</string>
-    <string name="volunteers_12">12 volunteers</string>
     <string name="upcoming">Upcoming</string>
     <string name="completed">Completed</string>
     <string name="new_drive">New drive</string>
-    <string name="initials_ba" translatable="false">BA</string>
-    <string name="initials_sa" translatable="false">SA</string>
-    <string name="initials_ak" translatable="false">AK</string>
-    <string name="initials_hm" translatable="false">HM</string>
     <string name="close">Close</string>
     <string name="new_drive_step1">Step 1 of 2 · Details</string>
     <string name="new_drive_step2">Step 2 of 2 · Aid items</string>
@@ -136,23 +122,16 @@
     <string name="drive_ready">Your drive is ready</string>
     <string name="drive_ready_body">Share this code with your volunteers. They enter it after signing up.</string>
     <string name="drive_code_caps">DRIVE CODE</string>
-    <string name="drive_code" translatable="false">K7Q-2MX</string>
     <string name="copy">Copy</string>
     <string name="share">Share</string>
     <string name="code_again_note">You can find this code again under Volunteers.</string>
     <string name="go_to_dashboard">Go to dashboard</string>
     <string name="code_copied">Drive code copied</string>
     <string name="greeting">Assalam-o-Alaikum,</string>
-    <string name="sample_first_name">Bilal</string>
-    <string name="drive_short_info">Kot Addu · Day 3 of 11</string>
-    <string name="offline_banner">Offline. 3 records are saved on this phone and will upload when you are back online.</string>
     <string name="register_family">Register family</string>
     <string name="register_family_sub">Token, CNIC and photo</string>
     <string name="hand_out_aid">Hand out aid</string>
     <string name="hand_out_aid_sub">Find by token or CNIC</string>
-    <string name="count_12" translatable="false">12</string>
-    <string name="count_18" translatable="false">18</string>
-    <string name="count_3" translatable="false">3</string>
     <string name="registered">Registered</string>
     <string name="handovers">Handovers</string>
     <string name="not_uploaded">Not uploaded</string>
@@ -163,29 +142,17 @@
     <string name="nav_handover">Handover</string>
     <string name="nav_more">More</string>
     <string name="families_served">families served</string>
-    <string name="live_time">Live · 10:40</string>
-    <string name="count_128" translatable="false">128</string>
-    <string name="count_74" translatable="false">74</string>
-    <string name="count_54" translatable="false">54</string>
-    <string name="count_9" translatable="false">9</string>
     <string name="served">Served</string>
     <string name="waiting">Waiting</string>
     <string name="urgent">Urgent</string>
-    <string name="possible_duplicates">2 possible duplicates</string>
     <string name="same_cnic_twice">Same CNIC registered twice</string>
-    <string name="new_urgent_cases">3 new urgent cases</string>
     <string name="registered_last_hour">Registered in the last hour</string>
     <string name="review">Review</string>
     <string name="aid_handed_out">Aid handed out</string>
     <string name="families">Families</string>
-    <string name="families_in_drive">128 in Monsoon Flood Relief 2026</string>
     <string name="more_options">More options</string>
     <string name="search_hint">Search name, CNIC, token or area</string>
     <string name="filters">Filters</string>
-    <string name="chip_all">All 128</string>
-    <string name="chip_urgent">Urgent 9</string>
-    <string name="chip_not_served">Not served 54</string>
-    <string name="chip_partly_served">Partly served 20</string>
     <string name="newest_first">Newest first</string>
     <string name="sort">Sort</string>
     <string name="register">Register</string>
@@ -197,35 +164,24 @@
     <string name="fully_served">Fully served</string>
     <string name="area_members">%1$s · %2$d members</string>
     <string name="settings">Settings</string>
-    <string name="sample_full_name">Ahmed Irfan</string>
-    <string name="sample_email" translatable="false">ahmed.irfan@gmail.com</string>
-    <string name="initials_ai" translatable="false">AI</string>
     <string name="edit_profile">Edit profile</string>
     <string name="profile_note">Your name and email come from your account.</string>
     <string name="drive">Drive</string>
     <string name="current_drive">Current drive</string>
     <string name="volunteers_and_code">Volunteers and drive code</string>
-    <string name="volunteers_code_info">12 volunteers · K7Q-2MX</string>
     <string name="preferences">Preferences</string>
     <string name="language">Language</string>
     <string name="photos_mobile_data">Photos on mobile data</string>
     <string name="photos_mobile_data_sub">Off: photos wait for Wi-Fi</string>
     <string name="notifications_sub">Urgent cases, duplicates, news</string>
     <string name="on_this_phone">On this phone</string>
-    <string name="phone_storage">128 families · 212 photos</string>
-    <string name="phone_storage_sub">48 MB · kept until uploaded</string>
     <string name="log_out">Log out</string>
-    <string name="log_out_warning">3 records are not uploaded yet</string>
     <string name="clear_search">Clear search</string>
     <string name="urgent_plain">Urgent</string>
     <string name="not_served">Not served</string>
-    <string name="basti_malana">Basti Malana</string>
-    <string name="basti_jhok">Basti Jhok</string>
-    <string name="kot_addu_city">Kot Addu city</string>
     <string name="families_match">%1$d families match</string>
     <string name="one_family_match">1 family matches</string>
     <string name="clear_filters">Clear filters</string>
-    <string name="searched_on_phone">Searched 128 families saved on this phone.</string>
     <string name="filter_families">Filter families</string>
     <string name="reset">Reset</string>
     <string name="urgency">Urgency</string>
@@ -307,8 +263,6 @@
     <string name="error_photo">Take a photo to save this family.</string>
     <string name="already_received">Already received</string>
     <string name="received_body">%1$s (token %2$s) got a %3$s on %4$s from %5$s.</string>
-    <string name="name_bilal">Bilal</string>
-    <string name="name_hamza">Hamza</string>
     <string name="item_times">%1$s × %2$d</string>
     <string name="checked_on_phone">Checked on this phone</string>
     <string name="dont_give_again">Don\'t give again</string>
@@ -319,17 +273,12 @@
     <string name="handover_saved">Handover saved</string>
     <string name="times_qty">× %1$d</string>
     <string name="photo_attached">Photo attached</string>
-    <string name="photo_time" translatable="false">10:52</string>
     <string name="waiting_upload_auto">Waiting to upload · sends automatically</string>
     <string name="next_family">Next family</string>
     <string name="done">Done</string>
-    <string name="volunteers_in_drive">12 in Monsoon Flood Relief 2026</string>
     <string name="search_volunteers">Search volunteers</string>
     <string name="volunteer_search_hint">Search by name</string>
     <string name="drive_code_label">Drive code</string>
-    <string name="chip_all_12">All 12</string>
-    <string name="chip_active_today">Active today 8</string>
-    <string name="chip_not_uploaded_2">Not uploaded 2</string>
     <string name="families_handovers">%1$d families · %2$d handovers</string>
     <string name="synced_at">Synced %1$s</string>
     <string name="not_uploaded_count">%1$d not uploaded</string>
@@ -339,14 +288,12 @@
     <string name="register_next_family">Register next family</string>
     <string name="view_family">View family</string>
     <string name="family">Family</string>
-    <string name="photo_from_server">Photo from server · 10 Nov</string>
     <string name="cnic_label">CNIC</string>
     <string name="phone_label">Phone</string>
     <string name="members_label">Members</string>
     <string name="area_label">Area</string>
     <string name="people_count">%1$d people</string>
     <string name="handover_history">Handover history</string>
-    <string name="items_of_4">%1$d of 4 items</string>
     <string name="no_handovers">No aid handed out yet.</string>
     <string name="record_handover">Record handover</string>
     <string name="call">Call</string>
@@ -354,38 +301,21 @@
     <string name="share_family_text">Taqseem token %1$s · %2$s</string>
     <string name="sync">Sync</string>
     <string name="back_online">Back online, uploading</string>
-    <string name="started_itself">Started by itself at 10:44</string>
-    <string name="records_progress">3 of 7 records</string>
-    <string name="size_progress">1.8 of 4.2 MB</string>
     <string name="upload_queue">Upload queue</string>
     <string name="from_other_volunteers">From other volunteers</string>
-    <string name="downloaded_title">14 new families, 22 handovers</string>
-    <string name="downloaded_sub">From Hamza, Ayesha and Shahzad · 10:44</string>
     <string name="upload_photos_data">Upload photos on mobile data</string>
     <string name="upload_photos_data_sub">Off saves data; photos wait for Wi-Fi</string>
     <string name="possible_duplicate">Possible duplicate</string>
     <string name="same_cnic_title">Same CNIC registered twice</string>
-    <string name="same_cnic_body">Flagged by the server at 10:46. Both records are kept until you decide.</string>
-    <string name="duplicate_cnic" translatable="false">35302-1234567-1</string>
     <string name="record_a">Record A</string>
     <string name="record_b">Record B</string>
     <string name="token_word">Token</string>
-    <string name="token_041" translatable="false">041</string>
-    <string name="token_077" translatable="false">077</string>
-    <string name="name_aslam">Muhammad Aslam</string>
     <string name="by">By</string>
     <string name="added">Added</string>
-    <string name="added_a">10 Nov, 09:14</string>
-    <string name="added_b">11 Nov, 15:40</string>
-    <string name="phone_a" translatable="false">0301 2345678</string>
-    <string name="phone_b" translatable="false">0333 7654321</string>
     <string name="got">Got</string>
-    <string name="both_got_ration">A Ration bag was given to both records.</string>
-    <string name="merge_into">Merge into token 041</string>
     <string name="not_same_family">Not the same family</string>
     <string name="kept_toast">Both families are kept as separate records</string>
     <string name="new_announcement">New announcement</string>
-    <string name="to_all_volunteers">To all 12 volunteers</string>
     <string name="message">Message</string>
     <string name="message_hint">Write a short message for your volunteers</string>
     <string name="char_count">%1$d / 300</string>
@@ -400,8 +330,6 @@
     <string name="quick4_text">Bring your printed token list to the distribution point tomorrow.</string>
     <string name="preview_on_phones">Preview on volunteer phones</string>
     <string name="taqseem_now">Taqseem · now</string>
-    <string name="announcement_title">Announcement · Monsoon Flood Relief</string>
-    <string name="send_to_12">Send to 12 volunteers</string>
     <string name="error_message">Write a message first.</string>
     <string name="send_announcement">Send announcement</string>
     <string name="send_announcement_sub">Push a message to every volunteer</string>
@@ -531,4 +459,7 @@
     <string name="pending_records">%1$d records are not uploaded yet</string>
     <string name="all_records_uploaded">All records are uploaded</string>
     <string name="logout_blocked">%1$d records are not uploaded yet. Connect to the internet and wait for them to upload before you log out.</string>
+    <string name="error_mail">Could not send the email. Please try again.</string>
+    <string name="storage_counts">%1$d families · %2$d photos</string>
+    <string name="searched_count">Searched %1$d families saved on this phone.</string>
 </resources>

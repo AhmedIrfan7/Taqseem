@@ -151,7 +151,6 @@
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
                     android:paddingTop="2dp"
-                    android:text="@string/basti_malana"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp" />
 
@@ -173,7 +172,6 @@
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
                     android:paddingTop="2dp"
-                    android:text="@string/basti_jhok"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp" />
 
@@ -360,10 +358,10 @@
             app:tint="@color/text_muted" />
 
         <TextView
+            android:id="@+id/searchedText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:text="@string/searched_on_phone"
             android:textColor="@color/text_muted"
             android:textSize="14sp" />
 

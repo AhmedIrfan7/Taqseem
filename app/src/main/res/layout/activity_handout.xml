@@ -46,10 +46,10 @@
                 android:textSize="20sp" />
 
             <TextView
+                android:id="@+id/handoutDriveName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="1dp"
-                android:text="@string/drive_name"
                 android:textColor="@color/text_muted"
                 android:textSize="13sp" />
 

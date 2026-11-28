@@ -168,7 +168,6 @@
                             android:id="@+id/dashDriveName"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/drive_name"
                             android:textColor="@color/white"
                             android:textSize="24sp"
                             android:textStyle="bold" />
@@ -179,7 +178,6 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:alpha="0.85"
-                            android:text="@string/drive_short_info"
                             android:textColor="@color/white"
                             android:textSize="15sp" />
 
@@ -226,7 +224,6 @@
                         android:id="@+id/percentText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/percent_58"
                         android:textColor="@color/white"
                         android:textSize="40sp"
                         android:textStyle="bold" />
@@ -270,7 +267,6 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="6dp"
                             android:fontFamily="@font/inter_semibold"
-                            android:text="@string/live_time"
                             android:textColor="@color/success"
                             android:textSize="14sp" />
 
@@ -343,7 +339,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="14dp"
-                            android:text="@string/count_128"
                             android:textColor="@color/text_dark"
                             android:textSize="28sp"
                             android:textStyle="bold" />
@@ -383,7 +378,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="14dp"
-                            android:text="@string/count_74"
                             android:textColor="@color/text_dark"
                             android:textSize="28sp"
                             android:textStyle="bold" />
@@ -430,7 +424,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="14dp"
-                            android:text="@string/count_54"
                             android:textColor="@color/text_dark"
                             android:textSize="28sp"
                             android:textStyle="bold" />
@@ -470,7 +463,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="14dp"
-                            android:text="@string/count_9"
                             android:textColor="@color/text_dark"
                             android:textSize="28sp"
                             android:textStyle="bold" />
@@ -527,7 +519,6 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/inter_semibold"
-                                android:text="@string/possible_duplicates"
                                 android:textColor="@color/text_dark"
                                 android:textSize="17sp" />
 
@@ -590,7 +581,6 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/inter_semibold"
-                                android:text="@string/new_urgent_cases"
                                 android:textColor="@color/text_dark"
                                 android:textSize="17sp" />
 

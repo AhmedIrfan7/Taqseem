@@ -61,6 +61,8 @@ class HandoutActivity : AppCompatActivity() {
         continueBtn = findViewById(R.id.continueBtn)
 
         db = MyDBHelper(this)
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        findViewById<TextView>(R.id.handoutDriveName).text = prefs.getString("driveName", "")
 
         var keys = arrayOf(
             findViewById<TextView>(R.id.key0),

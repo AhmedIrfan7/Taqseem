@@ -110,6 +110,7 @@ class SearchActivity : AppCompatActivity() {
         super.onResume()
         var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
         all = db.getFamilies(prefs.getInt("driveId", 0))
+        findViewById<TextView>(R.id.searchedText).text = getString(R.string.searched_count, all.size)
 
         var areas = topAreas(all, 2)
         area1 = ""

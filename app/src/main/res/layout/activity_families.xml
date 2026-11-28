@@ -40,7 +40,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
-                    android:text="@string/families_in_drive"
                     android:textColor="@color/text_muted"
                     android:textSize="14sp" />
 
@@ -132,7 +131,6 @@
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
                     android:paddingTop="2dp"
-                    android:text="@string/chip_all"
                     android:textColor="@color/white"
                     android:textSize="15sp" />
 
@@ -151,7 +149,6 @@
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
                     android:paddingTop="2dp"
-                    android:text="@string/chip_urgent"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp" />
 
@@ -170,7 +167,6 @@
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
                     android:paddingTop="2dp"
-                    android:text="@string/chip_not_served"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp" />
 
@@ -189,7 +185,6 @@
                     android:paddingEnd="16dp"
                     android:paddingStart="16dp"
                     android:paddingTop="2dp"
-                    android:text="@string/chip_partly_served"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp" />
 

@@ -176,7 +176,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="@string/sample_first_name"
                             android:textColor="@color/white"
                             android:textSize="26sp"
                             android:textStyle="bold" />
@@ -247,7 +246,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_semibold"
-                            android:text="@string/drive_name"
                             android:textColor="@color/white"
                             android:textSize="16sp" />
 
@@ -257,7 +255,6 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="1dp"
                             android:alpha="0.85"
-                            android:text="@string/drive_short_info"
                             android:textColor="@color/white"
                             android:textSize="14sp" />
 
@@ -302,7 +299,6 @@
                     android:layout_weight="1"
                     android:fontFamily="@font/inter_medium"
                     android:lineSpacingExtra="3dp"
-                    android:text="@string/offline_banner"
                     android:textColor="@color/amber"
                     android:textSize="14sp" />
 
@@ -425,7 +421,6 @@
                             android:id="@+id/statRegistered"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/count_12"
                             android:textColor="@color/text_dark"
                             android:textSize="22sp"
                             android:textStyle="bold" />
@@ -451,7 +446,6 @@
                             android:id="@+id/statHandovers"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/count_18"
                             android:textColor="@color/text_dark"
                             android:textSize="22sp"
                             android:textStyle="bold" />
@@ -477,7 +471,6 @@
                             android:id="@+id/statPending"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/count_3"
                             android:textColor="@color/amber"
                             android:textSize="22sp"
                             android:textStyle="bold" />

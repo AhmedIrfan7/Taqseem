@@ -1109,4 +1109,20 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
         db.delete(MYDB.DUPLICATES_TABLE.TABLE_NAME, null, null)
         db.delete(MYDB.NOTIFICATIONS_TABLE.TABLE_NAME, null, null)
     }
+
+    fun countPhotos(): Int {
+        var db = readableDatabase
+        var count = 0
+        var cursor = db.rawQuery("SELECT COUNT(*) FROM families WHERE photo<>''", null)
+        if (cursor.moveToFirst()) {
+            count = count + cursor.getInt(0)
+        }
+        cursor.close()
+        cursor = db.rawQuery("SELECT COUNT(*) FROM handovers WHERE photo<>''", null)
+        if (cursor.moveToFirst()) {
+            count = count + cursor.getInt(0)
+        }
+        cursor.close()
+        return count
+    }
 }

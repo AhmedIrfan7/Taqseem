@@ -61,7 +61,10 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
         var waiting = db.countWaiting()
+        var familyCount = db.getFamilies(driveId).size
+        var photoCount = db.countPhotos()
         db.close()
+        findViewById<TextView>(R.id.storageTitle).text = getString(R.string.storage_counts, familyCount, photoCount)
         if (drive != null) {
             driveNameText.text = drive.name
             volunteersInfo.text = getString(R.string.volunteers_code, volunteers, showCode(drive.code))

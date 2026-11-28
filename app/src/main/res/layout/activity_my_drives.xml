@@ -105,7 +105,6 @@
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
-                        android:text="@string/day_3_of_11"
                         android:textColor="@color/text_muted"
                         android:textSize="14sp" />
 
@@ -117,7 +116,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:fontFamily="@font/inter_semibold"
-                    android:text="@string/drive_name"
                     android:textColor="@color/text_dark"
                     android:textSize="19sp" />
 
@@ -140,7 +138,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
-                        android:text="@string/drive_place"
                         android:textColor="@color/text_gray"
                         android:textSize="15sp" />
 
@@ -155,7 +152,6 @@
                         android:id="@+id/servedText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/families_served_74"
                         android:textColor="@color/text_gray"
                         android:textSize="15sp" />
 
@@ -164,7 +160,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
-                        android:text="@string/percent_58"
                         android:textColor="@color/green"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -217,7 +212,6 @@
                             android:background="@drawable/bg_circle"
                             android:backgroundTint="@color/green_soft"
                             android:gravity="center"
-                            android:text="@string/initials_ba"
                             android:textColor="@color/green"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -240,7 +234,6 @@
                             android:background="@drawable/bg_circle"
                             android:backgroundTint="@color/amber_soft"
                             android:gravity="center"
-                            android:text="@string/initials_sa"
                             android:textColor="@color/amber"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -263,7 +256,6 @@
                             android:background="@drawable/bg_circle"
                             android:backgroundTint="@color/blue_soft"
                             android:gravity="center"
-                            android:text="@string/initials_ak"
                             android:textColor="@color/blue"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -286,7 +278,6 @@
                             android:background="@drawable/bg_circle"
                             android:backgroundTint="@color/orange_soft"
                             android:gravity="center"
-                            android:text="@string/initials_hm"
                             android:textColor="@color/orange"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -299,7 +290,6 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
                         android:layout_weight="1"
-                        android:text="@string/volunteers_12"
                         android:textColor="@color/text_dark"
                         android:textSize="15sp" />
 

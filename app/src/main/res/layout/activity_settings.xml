@@ -171,7 +171,6 @@
                     android:background="@drawable/bg_circle"
                     android:backgroundTint="@color/green_soft"
                     android:gravity="center"
-                    android:text="@string/initials_ai"
                     android:textColor="@color/green"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -188,7 +187,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/inter_semibold"
-                        android:text="@string/sample_full_name"
                         android:textColor="@color/text_dark"
                         android:textSize="19sp" />
 
@@ -197,7 +195,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="@string/sample_email"
                         android:textColor="@color/text_muted"
                         android:textSize="15sp" />
 
@@ -291,7 +288,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="@string/drive_name"
                             android:textColor="@color/text_muted"
                             android:textSize="14sp" />
 
@@ -351,7 +347,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="@string/volunteers_code_info"
                             android:textColor="@color/text_muted"
                             android:textSize="14sp" />
 
@@ -685,9 +680,9 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/storageTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/phone_storage"
                             android:textColor="@color/text_dark"
                             android:textSize="17sp" />
 
@@ -696,7 +691,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="@string/phone_storage_sub"
                             android:textColor="@color/text_muted"
                             android:textSize="14sp" />
 
@@ -756,7 +750,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="@string/log_out_warning"
                             android:textColor="@color/red"
                             android:textSize="14sp" />
 

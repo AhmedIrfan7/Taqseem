@@ -148,7 +148,6 @@
                         android:id="@+id/photoTime"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/photo_time"
                         android:textColor="@color/text_muted"
                         android:textSize="15sp" />
 

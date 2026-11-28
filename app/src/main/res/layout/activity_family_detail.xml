@@ -151,7 +151,6 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:fontFamily="@font/inter_medium"
-                        android:text="@string/photo_from_server"
                         android:textColor="@color/white"
                         android:textSize="13sp" />
 
@@ -448,7 +447,6 @@
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:fontFamily="@font/inter_semibold"
-                    android:text="@string/items_of_4"
                     android:textColor="@color/green"
                     android:textSize="15sp" />
 

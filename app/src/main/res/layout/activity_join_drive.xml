@@ -270,7 +270,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_semibold"
-                            android:text="@string/drive_name"
                             android:textColor="@color/text_dark"
                             android:textSize="17sp" />
 
@@ -279,7 +278,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="@string/drive_place_dates"
                             android:textColor="@color/text_muted"
                             android:textSize="14sp" />
 
@@ -311,7 +309,6 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="@string/coordinator_name"
                         android:textColor="@color/text_dark"
                         android:textSize="15sp" />
 
@@ -335,7 +332,6 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="@string/volunteers_joined"
                         android:textColor="@color/text_dark"
                         android:textSize="15sp" />
 
@@ -359,7 +355,6 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="@string/aid_items_list"
                         android:textColor="@color/text_dark"
                         android:textSize="15sp" />
 

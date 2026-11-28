@@ -330,6 +330,25 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
         return families
     }
 
+    fun getFamiliesByToken(driveId: Int): ArrayList<Family> {
+        var families = ArrayList<Family>()
+        var db = readableDatabase
+        var cursor = db.query(
+            MYDB.FAMILIES_TABLE.TABLE_NAME,
+            familyColumns(),
+            MYDB.FAMILIES_TABLE.COLUMN_DRIVE_ID + "=?",
+            arrayOf(driveId.toString()),
+            null, null,
+            MYDB.FAMILIES_TABLE.COLUMN_TOKEN)
+        if (cursor.moveToFirst()) {
+            do {
+                families.add(readFamily(cursor))
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        return families
+    }
+
     fun getFamily(uid: String): Family? {
         var db = readableDatabase
         var cursor = db.query(

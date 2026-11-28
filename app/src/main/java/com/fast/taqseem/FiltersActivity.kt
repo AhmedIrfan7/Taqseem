@@ -2,6 +2,7 @@ package com.fast.taqseem
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.RadioButton
 import android.widget.RelativeLayout
 import android.widget.TextView
@@ -10,6 +11,8 @@ import androidx.appcompat.app.AppCompatActivity
 class FiltersActivity : AppCompatActivity() {
 
     var all = ArrayList<Family>()
+    var byToken = ArrayList<Family>()
+    var areas = ArrayList<String>()
     var result = ArrayList<String>()
     lateinit var chips: Array<TextView>
     lateinit var showBtn: TextView
@@ -41,12 +44,22 @@ class FiltersActivity : AppCompatActivity() {
             findViewById<TextView>(R.id.fCity)
         )
 
-        all = getSampleFamilies()
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        var driveId = prefs.getInt("driveId", 0)
+        var db = MyDBHelper(this)
+        all = db.getFamilies(driveId)
+        byToken = db.getFamiliesByToken(driveId)
+        db.close()
 
-        setChip(chips[0], true)
-        setChip(chips[1], true)
-        setChip(chips[3], true)
-        setChip(chips[8], true)
+        areas = topAreas(all, 3)
+        for (i in 0..2) {
+            if (i < areas.size) {
+                chips[8 + i].text = areas[i]
+                chips[8 + i].visibility = View.VISIBLE
+            } else {
+                chips[8 + i].visibility = View.GONE
+            }
+        }
         applyFilters()
 
         for (chip in chips) {
@@ -128,9 +141,13 @@ class FiltersActivity : AppCompatActivity() {
             if (family.uploaded && !chips[7].isSelected) return false
         }
         if (areaOn) {
-            if (family.area == "Basti Malana" && !chips[8].isSelected) return false
-            if (family.area == "Basti Jhok" && !chips[9].isSelected) return false
-            if (family.area == "Kot Addu city" && !chips[10].isSelected) return false
+            var picked = false
+            for (i in 0 until areas.size) {
+                if (chips[8 + i].isSelected && sameArea(family.area, areas[i])) {
+                    picked = true
+                }
+            }
+            if (!picked) return false
         }
         return true
     }
@@ -154,9 +171,9 @@ class FiltersActivity : AppCompatActivity() {
                 }
             }
         } else {
-            for (i in all.size - 1 downTo 0) {
-                if (matches(all[i])) {
-                    result.add(all[i].token)
+            for (family in byToken) {
+                if (matches(family)) {
+                    result.add(family.token)
                 }
             }
         }

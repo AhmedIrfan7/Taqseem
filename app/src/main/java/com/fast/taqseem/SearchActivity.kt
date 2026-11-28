@@ -2,6 +2,7 @@ package com.fast.taqseem
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -13,6 +14,9 @@ import androidx.recyclerview.widget.RecyclerView
 
 class SearchActivity : AppCompatActivity() {
 
+    lateinit var db: MyDBHelper
+    var area1 = ""
+    var area2 = ""
     var all = ArrayList<Family>()
     var shown = ArrayList<Family>()
     lateinit var adapter: FamilyAdapter
@@ -42,11 +46,10 @@ class SearchActivity : AppCompatActivity() {
         chipMalana = findViewById(R.id.chipMalana)
         chipJhok = findViewById(R.id.chipJhok)
 
-        all = getSampleFamilies()
+        db = MyDBHelper(this)
         adapter = FamilyAdapter(shown, this)
         rv.layoutManager = LinearLayoutManager(this)
         rv.adapter = adapter
-        search()
 
         searchText.requestFocus()
         searchText.doAfterTextChanged {
@@ -103,6 +106,40 @@ class SearchActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        all = db.getFamilies(prefs.getInt("driveId", 0))
+
+        var areas = topAreas(all, 2)
+        area1 = ""
+        area2 = ""
+        if (areas.size > 0) {
+            area1 = areas[0]
+        }
+        if (areas.size > 1) {
+            area2 = areas[1]
+        }
+        showAreaChip(chipMalana, area1)
+        showAreaChip(chipJhok, area2)
+        search()
+    }
+
+    override fun onDestroy() {
+        db.close()
+        super.onDestroy()
+    }
+
+    fun showAreaChip(chip: TextView, area: String) {
+        if (area.isEmpty()) {
+            setChip(chip, false)
+            chip.visibility = View.GONE
+        } else {
+            chip.text = area
+            chip.visibility = View.VISIBLE
+        }
+    }
+
     fun toggleChip(chip: TextView) {
         setChip(chip, !chip.isSelected)
         search()
@@ -129,7 +166,9 @@ class SearchActivity : AppCompatActivity() {
             var ok = true
 
             if (query.isNotEmpty()) {
-                if (!family.name.lowercase().contains(query) && !family.cnic.contains(query) && !family.token.contains(query) && !family.area.lowercase().contains(query)) {
+                var digits = query.replace("-", "")
+                var cnicMatch = digits.isNotEmpty() && family.cnic.replace("-", "").contains(digits)
+                if (!family.name.lowercase().contains(query) && !cnicMatch && !family.token.contains(query) && !family.area.lowercase().contains(query)) {
                     ok = false
                 }
             }
@@ -139,13 +178,13 @@ class SearchActivity : AppCompatActivity() {
             if (chipNotServed.isSelected && family.status != "waiting") {
                 ok = false
             }
-            if (chipMalana.isSelected && !chipJhok.isSelected && family.area != "Basti Malana") {
+            if (chipMalana.isSelected && chipJhok.isSelected) {
+                if (!sameArea(family.area, area1) && !sameArea(family.area, area2)) {
+                    ok = false
+                }
+            } else if (chipMalana.isSelected && !sameArea(family.area, area1)) {
                 ok = false
-            }
-            if (chipJhok.isSelected && !chipMalana.isSelected && family.area != "Basti Jhok") {
-                ok = false
-            }
-            if (chipMalana.isSelected && chipJhok.isSelected && family.area == "Kot Addu city") {
+            } else if (chipJhok.isSelected && !sameArea(family.area, area2)) {
                 ok = false
             }
 

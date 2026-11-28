@@ -2,6 +2,7 @@ package com.fast.taqseem
 
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.util.Base64
 import android.view.View
@@ -13,6 +14,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import com.squareup.picasso.Picasso
 import java.io.ByteArrayOutputStream
 
 class RegisterNeedsActivity : AppCompatActivity() {
@@ -46,6 +48,7 @@ class RegisterNeedsActivity : AppCompatActivity() {
         setContentView(R.layout.activity_register_needs)
 
         var close = findViewById<ImageView>(R.id.close)
+        var title = findViewById<TextView>(R.id.title)
         var area = findViewById<EditText>(R.id.area)
         var areaError = findViewById<TextView>(R.id.areaError)
         var photoBox = findViewById<RelativeLayout>(R.id.photoBox)
@@ -74,15 +77,7 @@ class RegisterNeedsActivity : AppCompatActivity() {
         for (chip in needs) {
             chip.setOnClickListener {
                 chip.isSelected = !chip.isSelected
-                if (chip.isSelected) {
-                    chip.setBackgroundResource(R.drawable.bg_chip_on)
-                    chip.setTextColor(getColor(R.color.white))
-                    chip.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check_white, 0, 0, 0)
-                } else {
-                    chip.setBackgroundResource(R.drawable.bg_chip)
-                    chip.setTextColor(getColor(R.color.text_dark))
-                    chip.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0)
-                }
+                showNeed(chip)
             }
         }
 
@@ -116,6 +111,45 @@ class RegisterNeedsActivity : AppCompatActivity() {
         }
         options[0].performClick()
 
+        var editUid = intent.getStringExtra("editUid")
+        var editing: Family? = null
+        if (editUid != null) {
+            var db = MyDBHelper(this)
+            editing = db.getFamily(editUid)
+            db.close()
+        }
+        if (editing != null) {
+            title.text = getString(R.string.edit_family)
+            saveBtn.text = getString(R.string.save_changes)
+            area.setText(editing.area)
+
+            var chosen = editing.needs.split(",")
+            for (i in 0..5) {
+                needs[i].isSelected = chosen.contains(needKeys[i])
+                showNeed(needs[i])
+            }
+
+            for (i in 0..2) {
+                if (levels[i] == editing.urgency) {
+                    options[i].performClick()
+                }
+            }
+
+            if (editing.photo.isNotEmpty()) {
+                var b = Base64.decode(editing.photo, Base64.DEFAULT)
+                photo.setImageBitmap(BitmapFactory.decodeByteArray(b, 0, b.size))
+            } else if (editing.photoUrl.isNotEmpty()) {
+                Picasso.get().load(editing.photoUrl).into(photo)
+            }
+            if (editing.photo.isNotEmpty() || editing.photoUrl.isNotEmpty()) {
+                photo.visibility = View.VISIBLE
+                photoSaved.visibility = View.VISIBLE
+                retake.visibility = View.VISIBLE
+                photoHint.visibility = View.GONE
+                hasPhoto = true
+            }
+        }
+
         photoBox.setOnClickListener {
             cameraLauncher.launch(null)
         }
@@ -139,7 +173,40 @@ class RegisterNeedsActivity : AppCompatActivity() {
                 ok = false
             }
 
-            if (ok) {
+            var family = editing
+            if (ok && family != null) {
+                saveBtn.isEnabled = false
+                var chosen = ""
+                for (i in 0..5) {
+                    if (needs[i].isSelected) {
+                        if (chosen.isNotEmpty()) {
+                            chosen = chosen + ","
+                        }
+                        chosen = chosen + needKeys[i]
+                    }
+                }
+
+                family.name = intent.getStringExtra("name").toString()
+                family.cnic = intent.getStringExtra("cnic").toString()
+                family.phone = intent.getStringExtra("phone").toString()
+                family.members = intent.getIntExtra("members", 1)
+                family.area = area.text.toString().trim()
+                family.needs = chosen
+                family.urgency = urgency
+                if (photoText.isNotEmpty()) {
+                    family.photo = photoText
+                    family.photoUrl = ""
+                }
+
+                var db = MyDBHelper(this)
+                db.updateFamily(family)
+                db.close()
+                syncNow(this)
+
+                Toast.makeText(this, getString(R.string.changes_saved), Toast.LENGTH_SHORT).show()
+                setResult(RESULT_OK)
+                finish()
+            } else if (ok) {
                 saveBtn.isEnabled = false
                 var db = MyDBHelper(this)
                 var driveId = prefs.getInt("driveId", 0)
@@ -215,6 +282,18 @@ class RegisterNeedsActivity : AppCompatActivity() {
             closeIntent.putExtra("closed", true)
             setResult(RESULT_CANCELED, closeIntent)
             finish()
+        }
+    }
+
+    fun showNeed(chip: TextView) {
+        if (chip.isSelected) {
+            chip.setBackgroundResource(R.drawable.bg_chip_on)
+            chip.setTextColor(getColor(R.color.white))
+            chip.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check_white, 0, 0, 0)
+        } else {
+            chip.setBackgroundResource(R.drawable.bg_chip)
+            chip.setTextColor(getColor(R.color.text_dark))
+            chip.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0)
         }
     }
 }

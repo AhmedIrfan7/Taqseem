@@ -497,4 +497,7 @@
     <string name="photo_on_phone">Photo saved on this phone</string>
     <string name="no_phone">Not given</string>
     <string name="reason_line">Reason: %1$s</string>
+    <string name="edit_family">Edit family</string>
+    <string name="save_changes">Save changes</string>
+    <string name="changes_saved">Changes saved. They will upload by themselves.</string>
 </resources>

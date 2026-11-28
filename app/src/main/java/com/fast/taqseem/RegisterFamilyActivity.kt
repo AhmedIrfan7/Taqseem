@@ -30,6 +30,7 @@ class RegisterFamilyActivity : AppCompatActivity() {
         setContentView(R.layout.activity_register_family)
 
         var close = findViewById<ImageView>(R.id.close)
+        var title = findViewById<TextView>(R.id.title)
         var headName = findViewById<EditText>(R.id.headName)
         var cnic = findViewById<EditText>(R.id.cnic)
         var phone = findViewById<EditText>(R.id.phone)
@@ -52,6 +53,7 @@ class RegisterFamilyActivity : AppCompatActivity() {
         db = MyDBHelper(this)
         var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
         var driveId = prefs.getInt("driveId", 0)
+        var editUid = intent.getStringExtra("editUid")
 
         cnic.doAfterTextChanged {
             var digits = cnic.text.toString().replace("-", "")
@@ -63,7 +65,7 @@ class RegisterFamilyActivity : AppCompatActivity() {
             if (digits.length == 13 && onlyDigits(digits)) {
                 var same = db.findCnic(driveId, showCnic(digits))
 
-                if (same == null) {
+                if (same == null || same.uid == editUid) {
                     cnicValid = true
                     cnicCheck.visibility = View.VISIBLE
                     cnicOk.visibility = View.VISIBLE
@@ -118,6 +120,7 @@ class RegisterFamilyActivity : AppCompatActivity() {
                 }
 
                 var intent = Intent(this, RegisterNeedsActivity::class.java)
+                intent.putExtra("editUid", editUid)
                 intent.putExtra("name", name)
                 intent.putExtra("cnic", showCnic(digits))
                 intent.putExtra("phone", phoneText)
@@ -128,6 +131,22 @@ class RegisterFamilyActivity : AppCompatActivity() {
 
         close.setOnClickListener {
             finish()
+        }
+
+        if (editUid != null) {
+            var family = db.getFamily(editUid)
+            if (family != null) {
+                title.text = getString(R.string.edit_family)
+                headName.setText(family.name)
+                cnic.setText(family.cnic.replace("-", ""))
+                var phoneText = family.phone
+                if (phoneText.startsWith("+92")) {
+                    phoneText = phoneText.substring(3)
+                }
+                phone.setText(phoneText)
+                members = family.members
+                membersCount.text = members.toString()
+            }
         }
     }
 

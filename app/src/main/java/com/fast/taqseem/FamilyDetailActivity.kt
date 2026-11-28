@@ -189,7 +189,14 @@ class FamilyDetailActivity : AppCompatActivity() {
         }
 
         editBtn.setOnClickListener {
-            Toast.makeText(this, getString(R.string.edit_family_note), Toast.LENGTH_SHORT).show()
+            var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+            if (prefs.getString("role", "volunteer") == "coordinator" || family.addedBy == prefs.getInt("userId", 0)) {
+                var intent = Intent(this, RegisterFamilyActivity::class.java)
+                intent.putExtra("editUid", family.uid)
+                startActivity(intent)
+            } else {
+                Toast.makeText(this, getString(R.string.edit_family_note), Toast.LENGTH_SHORT).show()
+            }
         }
 
         moreBtn.setOnClickListener {

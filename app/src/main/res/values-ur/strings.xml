@@ -441,4 +441,7 @@
     <string name="photo_on_phone">تصویر اس فون پر محفوظ</string>
     <string name="no_phone">نہیں دیا گیا</string>
     <string name="reason_line">وجہ: %1$s</string>
+    <string name="edit_family">خاندان میں تبدیلی</string>
+    <string name="save_changes">تبدیلیاں محفوظ کریں</string>
+    <string name="changes_saved">تبدیلیاں محفوظ ہو گئیں۔ یہ خود اپ لوڈ ہو جائیں گی۔</string>
 </resources>

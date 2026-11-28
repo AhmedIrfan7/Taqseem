@@ -265,6 +265,22 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
         return db.insert(MYDB.FAMILIES_TABLE.TABLE_NAME, null, cv)
     }
 
+    fun updateFamily(family: Family) {
+        var db = writableDatabase
+        var cv = ContentValues()
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_NAME, family.name)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_CNIC, family.cnic)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_PHONE, family.phone)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_AREA, family.area)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_MEMBERS, family.members)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_NEEDS, family.needs)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_URGENCY, family.urgency)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_PHOTO, family.photo)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_PHOTO_URL, family.photoUrl)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_SYNCED, 0)
+        db.update(MYDB.FAMILIES_TABLE.TABLE_NAME, cv, MYDB.FAMILIES_TABLE.COLUMN_UID + "=?", arrayOf(family.uid))
+    }
+
     fun familyColumns(): Array<String> {
         return arrayOf(
             MYDB.FAMILIES_TABLE.COLUMN_ID,

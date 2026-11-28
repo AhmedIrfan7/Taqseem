@@ -773,4 +773,52 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
             db.endTransaction()
         }
     }
+
+    fun getDriveHandovers(driveId: Int): ArrayList<Handover> {
+        var handovers = ArrayList<Handover>()
+        var db = readableDatabase
+        var cursor = db.query(
+            MYDB.HANDOVERS_TABLE.TABLE_NAME,
+            handoverColumns(),
+            MYDB.HANDOVERS_TABLE.COLUMN_DRIVE_ID + "=?",
+            arrayOf(driveId.toString()),
+            null, null,
+            MYDB.HANDOVERS_TABLE.COLUMN_CREATED_AT + " DESC")
+        if (cursor.moveToFirst()) {
+            do {
+                handovers.add(readHandover(cursor))
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        return handovers
+    }
+
+    fun countPending(): Int {
+        var db = readableDatabase
+        var count = 0
+        var cursor = db.rawQuery("SELECT COUNT(*) FROM " + MYDB.FAMILIES_TABLE.TABLE_NAME + " WHERE " + MYDB.FAMILIES_TABLE.COLUMN_SYNCED + "=0", null)
+        if (cursor.moveToFirst()) {
+            count = count + cursor.getInt(0)
+        }
+        cursor.close()
+        cursor = db.rawQuery("SELECT COUNT(*) FROM " + MYDB.HANDOVERS_TABLE.TABLE_NAME + " WHERE " + MYDB.HANDOVERS_TABLE.COLUMN_SYNCED + "=0", null)
+        if (cursor.moveToFirst()) {
+            count = count + cursor.getInt(0)
+        }
+        cursor.close()
+        return count
+    }
+
+    fun countDuplicates(driveId: Int): Int {
+        var db = readableDatabase
+        var count = 0
+        var cursor = db.rawQuery("SELECT COUNT(*) FROM " + MYDB.DUPLICATES_TABLE.TABLE_NAME + " WHERE "
+                + MYDB.DUPLICATES_TABLE.COLUMN_DRIVE_ID + "=? AND " + MYDB.DUPLICATES_TABLE.COLUMN_STATUS + "=?",
+            arrayOf(driveId.toString(), "pending"))
+        if (cursor.moveToFirst()) {
+            count = cursor.getInt(0)
+        }
+        cursor.close()
+        return count
+    }
 }

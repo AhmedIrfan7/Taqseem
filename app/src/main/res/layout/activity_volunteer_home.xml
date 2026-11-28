@@ -241,6 +241,7 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/homeDriveName"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_semibold"
@@ -249,6 +250,7 @@
                             android:textSize="16sp" />
 
                         <TextView
+                            android:id="@+id/homeDriveInfo"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="1dp"
@@ -291,6 +293,7 @@
                     app:tint="@color/amber" />
 
                 <TextView
+                    android:id="@+id/offlineText"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
@@ -417,6 +420,7 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/statRegistered"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/count_12"
@@ -442,6 +446,7 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/statHandovers"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/count_18"
@@ -467,6 +472,7 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/statPending"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/count_3"
@@ -524,183 +530,24 @@
                     android:paddingEnd="14dp"
                     android:paddingStart="14dp">
 
-                    <LinearLayout
-                        android:id="@+id/recent1"
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recentList"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackground"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingBottom="12dp"
-                        android:paddingTop="12dp">
+                        android:nestedScrollingEnabled="false" />
 
-                        <ImageView
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:background="@drawable/bg_round12"
-                            android:backgroundTint="@color/canvas"
-                            android:contentDescription="@null"
-                            android:padding="8dp"
-                            android:src="@drawable/ic_ticket"
-                            app:tint="@color/text_gray" />
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:ellipsize="end"
-                                android:maxLines="1"
-                                android:text="@string/recent1_title"
-                                android:textColor="@color/text_dark"
-                                android:textSize="16sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="@string/recent1_sub"
-                                android:textColor="@color/text_muted"
-                                android:textSize="14sp" />
-
-                        </LinearLayout>
-
-                        <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_marginStart="8dp"
-                            android:contentDescription="@null"
-                            android:src="@drawable/ic_cloud_off"
-                            app:tint="@color/amber" />
-
-                    </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/border" />
-
-                    <LinearLayout
-                        android:id="@+id/recent2"
+                    <TextView
+                        android:id="@+id/noRecent"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackground"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:minHeight="64dp"
                         android:paddingBottom="12dp"
-                        android:paddingTop="12dp">
-
-                        <ImageView
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:background="@drawable/bg_round12"
-                            android:backgroundTint="@color/canvas"
-                            android:contentDescription="@null"
-                            android:padding="8dp"
-                            android:src="@drawable/ic_package"
-                            app:tint="@color/text_gray" />
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:ellipsize="end"
-                                android:maxLines="1"
-                                android:text="@string/recent2_title"
-                                android:textColor="@color/text_dark"
-                                android:textSize="16sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="@string/recent2_sub"
-                                android:textColor="@color/text_muted"
-                                android:textSize="14sp" />
-
-                        </LinearLayout>
-
-                        <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_marginStart="8dp"
-                            android:contentDescription="@null"
-                            android:src="@drawable/ic_cloud_off"
-                            app:tint="@color/amber" />
-
-                    </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/border" />
-
-                    <LinearLayout
-                        android:id="@+id/recent3"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackground"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingBottom="12dp"
-                        android:paddingTop="12dp">
-
-                        <ImageView
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:background="@drawable/bg_round12"
-                            android:backgroundTint="@color/canvas"
-                            android:contentDescription="@null"
-                            android:padding="8dp"
-                            android:src="@drawable/ic_ticket"
-                            app:tint="@color/text_gray" />
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:ellipsize="end"
-                                android:maxLines="1"
-                                android:text="@string/recent3_title"
-                                android:textColor="@color/text_dark"
-                                android:textSize="16sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="@string/recent3_sub"
-                                android:textColor="@color/text_muted"
-                                android:textSize="14sp" />
-
-                        </LinearLayout>
-
-                        <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_marginStart="8dp"
-                            android:contentDescription="@null"
-                            android:src="@drawable/ic_cloud_check"
-                            app:tint="@color/success" />
-
-                    </LinearLayout>
+                        android:paddingTop="12dp"
+                        android:text="@string/no_recent"
+                        android:textColor="@color/text_gray"
+                        android:textSize="15sp"
+                        android:visibility="gone" />
 
                 </LinearLayout>
 

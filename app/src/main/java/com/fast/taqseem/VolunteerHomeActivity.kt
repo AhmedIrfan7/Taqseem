@@ -2,17 +2,44 @@ package com.fast.taqseem
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.View
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 
 class VolunteerHomeActivity : AppCompatActivity() {
+
+    lateinit var db: MyDBHelper
+    var recent = ArrayList<RecentRow>()
+    lateinit var adapter: RecentAdapter
+    lateinit var homeDriveName: TextView
+    lateinit var homeDriveInfo: TextView
+    lateinit var offlineBanner: LinearLayout
+    lateinit var offlineText: TextView
+    lateinit var statRegistered: TextView
+    lateinit var statHandovers: TextView
+    lateinit var statPending: TextView
+    lateinit var noRecent: TextView
+
+    var handler = Handler(Looper.getMainLooper())
+    var refresh = object : Runnable {
+        override fun run() {
+            reload()
+            handler.postDelayed(this, 5000)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_volunteer_home)
 
         startAutoSync(this)
+        db = MyDBHelper(this)
 
         var userName = findViewById<TextView>(R.id.userName)
         var driveSwitch = findViewById<LinearLayout>(R.id.driveSwitch)
@@ -24,13 +51,19 @@ class VolunteerHomeActivity : AppCompatActivity() {
         var statsCard = findViewById<LinearLayout>(R.id.statsCard)
         var handoutCard = findViewById<LinearLayout>(R.id.handoutCard)
         var registerCard = findViewById<LinearLayout>(R.id.registerCard)
-        var offlineBanner = findViewById<LinearLayout>(R.id.offlineBanner)
-        var recentRows = arrayOf(
-            findViewById<LinearLayout>(R.id.recent1),
-            findViewById<LinearLayout>(R.id.recent2),
-            findViewById<LinearLayout>(R.id.recent3)
-        )
-        var recentTokens = arrayOf("042", "041", "040")
+        var recentList = findViewById<RecyclerView>(R.id.recentList)
+        homeDriveName = findViewById(R.id.homeDriveName)
+        homeDriveInfo = findViewById(R.id.homeDriveInfo)
+        offlineBanner = findViewById(R.id.offlineBanner)
+        offlineText = findViewById(R.id.offlineText)
+        statRegistered = findViewById(R.id.statRegistered)
+        statHandovers = findViewById(R.id.statHandovers)
+        statPending = findViewById(R.id.statPending)
+        noRecent = findViewById(R.id.noRecent)
+
+        adapter = RecentAdapter(recent, this)
+        recentList.layoutManager = LinearLayoutManager(this)
+        recentList.adapter = adapter
 
         var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
         var name = prefs.getString("name", "")
@@ -78,14 +111,6 @@ class VolunteerHomeActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        for (i in 0..2) {
-            recentRows[i].setOnClickListener {
-                var intent = Intent(this, FamilyDetailActivity::class.java)
-                intent.putExtra("token", recentTokens[i])
-                startActivity(intent)
-            }
-        }
-
         offlineBanner.setOnClickListener {
             var intent = Intent(this, SyncActivity::class.java)
             startActivity(intent)
@@ -94,6 +119,108 @@ class VolunteerHomeActivity : AppCompatActivity() {
         bell.setOnClickListener {
             var intent = Intent(this, NotificationsActivity::class.java)
             startActivity(intent)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        handler.post(refresh)
+    }
+
+    override fun onPause() {
+        handler.removeCallbacks(refresh)
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        db.close()
+        super.onDestroy()
+    }
+
+    fun reload() {
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        var driveId = prefs.getInt("driveId", 0)
+        var userId = prefs.getInt("userId", 0)
+
+        var drive = db.getDrive(driveId)
+        if (drive != null) {
+            homeDriveName.text = drive.name
+            homeDriveInfo.text = getString(R.string.drive_short, drive.area, driveDayText(this, drive))
+        }
+
+        var pending = db.countPending()
+        if (online) {
+            offlineBanner.visibility = View.GONE
+        } else {
+            offlineBanner.visibility = View.VISIBLE
+            if (pending > 0) {
+                offlineText.text = getString(R.string.offline_count, pending)
+            } else {
+                offlineText.text = getString(R.string.offline_nothing)
+            }
+        }
+
+        var families = db.getFamilies(driveId)
+        var items = db.getItems(driveId)
+        var registered = 0
+        recent.clear()
+        for (family in families) {
+            if (family.addedBy == userId) {
+                registered = registered + 1
+                recent.add(RecentRow(getString(R.string.recent_registered, family.name), getString(R.string.token_and_name, family.token, showClock(this, family.createdAt)), family.createdAt, family.uploaded, family.uid, false))
+            }
+        }
+
+        var handovers = 0
+        for (handover in db.getDriveHandovers(driveId)) {
+            if (handover.givenBy == userId) {
+                handovers = handovers + 1
+                var names = ""
+                for (given in db.getHandoverItems(handover.uid)) {
+                    for (item in items) {
+                        if (item.id == given.itemId) {
+                            if (names.isNotEmpty()) {
+                                names = names + getString(R.string.list_separator)
+                            }
+                            names = names + itemName(this, item.name)
+                        }
+                    }
+                }
+                var familyName = ""
+                var token = ""
+                for (family in families) {
+                    if (family.uid == handover.familyUid) {
+                        familyName = family.name
+                        token = family.token
+                    }
+                }
+                recent.add(RecentRow(getString(R.string.recent_gave, names, familyName), getString(R.string.token_and_name, token, showClock(this, handover.createdAt)), handover.createdAt, handover.uploaded, handover.familyUid, true))
+            }
+        }
+
+        statRegistered.text = registered.toString()
+        statHandovers.text = handovers.toString()
+        statPending.text = pending.toString()
+
+        var newest = ArrayList<RecentRow>()
+        while (newest.size < 3 && recent.size > 0) {
+            var best = 0
+            for (i in 0 until recent.size) {
+                if (recent[i].time > recent[best].time) {
+                    best = i
+                }
+            }
+            newest.add(recent[best])
+            recent.removeAt(best)
+        }
+        recent.clear()
+        recent.addAll(newest)
+        adapter.notifyDataSetChanged()
+
+        if (recent.size == 0) {
+            noRecent.visibility = View.VISIBLE
+        } else {
+            noRecent.visibility = View.GONE
         }
     }
 }

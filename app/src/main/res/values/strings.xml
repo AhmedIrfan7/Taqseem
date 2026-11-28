@@ -159,12 +159,6 @@
     <string name="not_uploaded">Not uploaded</string>
     <string name="recent">Recent</string>
     <string name="see_all">See all</string>
-    <string name="recent1_title">Registered Zubaida Bibi</string>
-    <string name="recent1_sub">Token 042 · 10:31</string>
-    <string name="recent2_title">Ration bag to Muhammad Aslam</string>
-    <string name="recent2_sub">Token 041 · 10:12</string>
-    <string name="recent3_title">Registered Ghulam Rasool</string>
-    <string name="recent3_sub">Token 040 · 09:50</string>
     <string name="nav_home">Home</string>
     <string name="nav_families">Families</string>
     <string name="nav_handover">Handover</string>
@@ -184,10 +178,6 @@
     <string name="registered_last_hour">Registered in the last hour</string>
     <string name="review">Review</string>
     <string name="aid_handed_out">Aid handed out</string>
-    <string name="ration_count" translatable="false">74 / 150</string>
-    <string name="tent_count" translatable="false">21 / 40</string>
-    <string name="medicine_count" translatable="false">30 / 60</string>
-    <string name="hygiene_count" translatable="false">44 / 80</string>
     <string name="families">Families</string>
     <string name="families_in_drive">128 in Monsoon Flood Relief 2026</string>
     <string name="more_options">More options</string>
@@ -500,4 +490,19 @@
     <string name="edit_family">Edit family</string>
     <string name="save_changes">Save changes</string>
     <string name="changes_saved">Changes saved. They will upload by themselves.</string>
+    <string name="no_recent">Nothing recorded yet. Families you register and aid you hand out will show here.</string>
+    <string name="recent_registered">Registered %1$s</string>
+    <string name="recent_gave">%1$s to %2$s</string>
+    <string name="drive_short">%1$s · %2$s</string>
+    <string name="offline_count">Offline. %1$d records are saved on this phone and will upload when you are back online.</string>
+    <string name="offline_nothing">Offline. New records are saved on this phone and upload when you are back online.</string>
+    <string name="live_at">Live · %1$s</string>
+    <string name="offline_at">Offline · %1$s</string>
+    <string name="not_synced">Not synced yet</string>
+    <string name="dup_count">%1$d possible duplicates</string>
+    <string name="one_dup">1 possible duplicate</string>
+    <string name="urgent_count">%1$d new urgent cases</string>
+    <string name="one_urgent">1 new urgent case</string>
+    <string name="stock_count">%1$d / %2$d</string>
+    <string name="given_count">%1$d given</string>
 </resources>

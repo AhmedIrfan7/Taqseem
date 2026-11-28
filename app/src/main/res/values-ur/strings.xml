@@ -141,12 +141,6 @@
     <string name="not_uploaded">اپ لوڈ باقی</string>
     <string name="recent">حالیہ</string>
     <string name="see_all">سب دیکھیں</string>
-    <string name="recent1_title">زبیدہ بی بی رجسٹر ہوئیں</string>
-    <string name="recent1_sub">ٹوکن 042 · 10:31</string>
-    <string name="recent2_title">محمد اسلم کو راشن بیگ دیا</string>
-    <string name="recent2_sub">ٹوکن 041 · 10:12</string>
-    <string name="recent3_title">غلام رسول رجسٹر ہوئے</string>
-    <string name="recent3_sub">ٹوکن 040 · 09:50</string>
     <string name="nav_home">ہوم</string>
     <string name="nav_families">خاندان</string>
     <string name="nav_handover">امداد</string>
@@ -444,4 +438,19 @@
     <string name="edit_family">خاندان میں تبدیلی</string>
     <string name="save_changes">تبدیلیاں محفوظ کریں</string>
     <string name="changes_saved">تبدیلیاں محفوظ ہو گئیں۔ یہ خود اپ لوڈ ہو جائیں گی۔</string>
+    <string name="no_recent">ابھی کچھ درج نہیں ہوا۔ آپ کے رجسٹر کیے گئے خاندان اور دی گئی امداد یہاں نظر آئیں گے۔</string>
+    <string name="recent_registered">%1$s کو رجسٹر کیا</string>
+    <string name="recent_gave">%2$s کو %1$s</string>
+    <string name="drive_short">%1$s · %2$s</string>
+    <string name="offline_count">آپ آف لائن ہیں۔ %1$d ریکارڈ فون پر محفوظ ہیں، انٹرنیٹ ملتے ہی خود اپ لوڈ ہو جائیں گے۔</string>
+    <string name="offline_nothing">آپ آف لائن ہیں۔ نئے ریکارڈ فون پر محفوظ ہوں گے اور انٹرنیٹ ملتے ہی اپ لوڈ ہو جائیں گے۔</string>
+    <string name="live_at">لائیو · %1$s</string>
+    <string name="offline_at">آف لائن · %1$s</string>
+    <string name="not_synced">ابھی ہم آہنگ نہیں ہوا</string>
+    <string name="dup_count">%1$d ممکنہ دہرے اندراج</string>
+    <string name="one_dup">1 ممکنہ دہرا اندراج</string>
+    <string name="urgent_count">%1$d نئے فوری کیس</string>
+    <string name="one_urgent">1 نیا فوری کیس</string>
+    <string name="stock_count">%1$d / %2$d</string>
+    <string name="given_count">%1$d دیے گئے</string>
 </resources>

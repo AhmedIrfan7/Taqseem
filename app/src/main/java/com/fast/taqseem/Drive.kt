@@ -95,3 +95,13 @@ fun showDriveChip(c: Context, chip: TextView, drive: Drive) {
         chip.backgroundTintList = c.getColorStateList(R.color.success_soft)
     }
 }
+
+fun driveDayText(c: Context, drive: Drive): String {
+    var state = driveState(drive)
+    if (state == "upcoming") {
+        return c.getString(R.string.starts_on, showShortDate(c, drive.starts))
+    } else if (state == "completed") {
+        return c.getString(R.string.ended_on, showShortDate(c, drive.ends))
+    }
+    return c.getString(R.string.day_of, daysBetween(drive.starts, today()) + 1, daysBetween(drive.starts, drive.ends) + 1)
+}

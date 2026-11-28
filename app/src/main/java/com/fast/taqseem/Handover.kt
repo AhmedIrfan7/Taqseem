@@ -24,3 +24,12 @@ data class HistoryRow(
     var handover: Handover = Handover(),
     var item: HandoverItem = HandoverItem()
 )
+
+data class RecentRow(
+    var title: String = "",
+    var sub: String = "",
+    var time: Long = 0,
+    var uploaded: Boolean = false,
+    var familyUid: String = "",
+    var handover: Boolean = false
+)

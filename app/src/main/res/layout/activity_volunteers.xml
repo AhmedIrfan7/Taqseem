@@ -52,6 +52,7 @@
                     android:textSize="20sp" />
 
                 <TextView
+                    android:id="@+id/driveInfo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
@@ -117,11 +118,14 @@
                     android:textSize="14sp" />
 
                 <TextView
+                    android:id="@+id/codeText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="@string/drive_code"
+                    android:textAlignment="viewStart"
                     android:textColor="@color/green_dark"
+                    android:textDirection="ltr"
                     android:textSize="26sp"
                     android:textStyle="bold" />
 

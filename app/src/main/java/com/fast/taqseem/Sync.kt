@@ -363,6 +363,49 @@ fun downloadDuplicates(c: Context) {
                 var db = MyDBHelper(c)
                 db.saveDuplicates(driveId, duplicates)
                 db.close()
+                downloadMembers(c)
+            } catch (e: Exception) {
+                stopSync(true)
+            }
+        },
+        Response.ErrorListener { error ->
+            stopSync(false)
+        }
+    ) {
+        override fun getParams(): MutableMap<String, String> {
+            var params = HashMap<String, String>()
+            params["drive_id"] = driveId.toString()
+            return params
+        }
+    }
+    sendRequest(c, request)
+}
+
+fun downloadMembers(c: Context) {
+    var prefs = c.getSharedPreferences("taqseem", Context.MODE_PRIVATE)
+    var driveId = prefs.getInt("driveId", 0)
+
+    var request = object : StringRequest(
+        Request.Method.POST,
+        serverUrl(c, "get_members.php"),
+        Response.Listener { response ->
+            try {
+                var obj = JSONObject(response)
+                var list = obj.getJSONArray("members")
+                var members = ArrayList<Volunteer>()
+                for (i in 0 until list.length()) {
+                    var one = list.getJSONObject(i)
+                    var member = Volunteer()
+                    member.userId = one.getInt("user_id")
+                    member.name = one.getString("name")
+                    member.coordinator = one.getInt("coordinator") == 1
+                    member.notUploaded = one.getInt("pending")
+                    member.lastSync = one.getLong("last_sync")
+                    members.add(member)
+                }
+                var db = MyDBHelper(c)
+                db.saveMembers(driveId, members)
+                db.close()
                 checkTokens(c)
             } catch (e: Exception) {
                 stopSync(true)

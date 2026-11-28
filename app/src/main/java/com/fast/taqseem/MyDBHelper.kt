@@ -933,4 +933,54 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
             db.endTransaction()
         }
     }
+
+    fun saveMembers(driveId: Int, members: ArrayList<Volunteer>) {
+        var db = writableDatabase
+        db.beginTransaction()
+        try {
+            db.delete(MYDB.MEMBERS_TABLE.TABLE_NAME, MYDB.MEMBERS_TABLE.COLUMN_DRIVE_ID + "=?", arrayOf(driveId.toString()))
+            for (member in members) {
+                var cv = ContentValues()
+                cv.put(MYDB.MEMBERS_TABLE.COLUMN_DRIVE_ID, driveId)
+                cv.put(MYDB.MEMBERS_TABLE.COLUMN_USER_ID, member.userId)
+                cv.put(MYDB.MEMBERS_TABLE.COLUMN_NAME, member.name)
+                if (member.coordinator) {
+                    cv.put(MYDB.MEMBERS_TABLE.COLUMN_COORDINATOR, 1)
+                } else {
+                    cv.put(MYDB.MEMBERS_TABLE.COLUMN_COORDINATOR, 0)
+                }
+                cv.put(MYDB.MEMBERS_TABLE.COLUMN_PENDING, member.notUploaded)
+                cv.put(MYDB.MEMBERS_TABLE.COLUMN_LAST_SYNC, member.lastSync)
+                db.insert(MYDB.MEMBERS_TABLE.TABLE_NAME, null, cv)
+            }
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    fun getMembers(driveId: Int): ArrayList<Volunteer> {
+        var members = ArrayList<Volunteer>()
+        var db = readableDatabase
+        var cursor = db.query(
+            MYDB.MEMBERS_TABLE.TABLE_NAME,
+            null,
+            MYDB.MEMBERS_TABLE.COLUMN_DRIVE_ID + "=?",
+            arrayOf(driveId.toString()),
+            null, null,
+            MYDB.MEMBERS_TABLE.COLUMN_ID)
+        if (cursor.moveToFirst()) {
+            do {
+                var member = Volunteer()
+                member.userId = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.MEMBERS_TABLE.COLUMN_USER_ID))
+                member.name = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.MEMBERS_TABLE.COLUMN_NAME))
+                member.coordinator = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.MEMBERS_TABLE.COLUMN_COORDINATOR)) == 1
+                member.notUploaded = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.MEMBERS_TABLE.COLUMN_PENDING))
+                member.lastSync = cursor.getLong(cursor.getColumnIndexOrThrow(MYDB.MEMBERS_TABLE.COLUMN_LAST_SYNC))
+                members.add(member)
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        return members
+    }
 }

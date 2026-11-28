@@ -57,7 +57,11 @@ class VolunteerAdapter(var ls: ArrayList<Volunteer>, var c: Context) : RecyclerV
         } else {
             holder.syncIcon.setImageResource(R.drawable.ic_cloud_check)
             holder.syncIcon.imageTintList = c.getColorStateList(R.color.success)
-            holder.syncText.text = c.getString(R.string.synced_at, volunteer.syncTime)
+            if (volunteer.syncTime.isEmpty()) {
+                holder.syncText.text = c.getString(R.string.never_synced)
+            } else {
+                holder.syncText.text = c.getString(R.string.synced_at, volunteer.syncTime)
+            }
             holder.syncText.setTextColor(c.getColor(R.color.text_gray))
         }
 

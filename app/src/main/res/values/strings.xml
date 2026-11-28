@@ -142,7 +142,6 @@
     <string name="code_again_note">You can find this code again under Volunteers.</string>
     <string name="go_to_dashboard">Go to dashboard</string>
     <string name="code_copied">Drive code copied</string>
-    <string name="share_code_text">Join my relief drive on Taqseem. Drive code: K7Q-2MX</string>
     <string name="greeting">Assalam-o-Alaikum,</string>
     <string name="sample_first_name">Bilal</string>
     <string name="drive_short_info">Kot Addu · Day 3 of 11</string>
@@ -518,4 +517,9 @@
     <string name="both_got">%1$s was given to both records.</string>
     <string name="nothing_yet">Nothing yet</string>
     <string name="no_duplicates">No duplicates to review.</string>
+    <string name="volunteers_in">%1$d in %2$s</string>
+    <string name="chip_all_n">All %1$d</string>
+    <string name="chip_active_n">Active today %1$d</string>
+    <string name="chip_pending_n">Not uploaded %1$d</string>
+    <string name="never_synced">Not synced yet</string>
 </resources>

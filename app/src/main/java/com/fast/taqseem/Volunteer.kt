@@ -9,5 +9,7 @@ data class Volunteer(
     var syncTime: String = "",
     var notUploaded: Int = 0,
     var activeToday: Boolean = false,
-    var color: Int = 0
+    var color: Int = 0,
+    var userId: Int = 0,
+    var lastSync: Long = 0
 )

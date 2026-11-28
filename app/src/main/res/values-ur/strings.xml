@@ -127,7 +127,6 @@
     <string name="code_again_note">یہ کوڈ آپ کو رضاکاروں والے حصے میں دوبارہ مل جائے گا۔</string>
     <string name="go_to_dashboard">ڈیش بورڈ پر جائیں</string>
     <string name="code_copied">مہم کا کوڈ کاپی ہو گیا</string>
-    <string name="share_code_text">تقسیم پر میری امدادی مہم میں شامل ہوں۔ مہم کا کوڈ: K7Q-2MX</string>
     <string name="greeting">السلام علیکم،</string>
     <string name="sample_first_name">بلال</string>
     <string name="drive_short_info">کوٹ ادو · تیسرا دن</string>
@@ -468,4 +467,9 @@
     <string name="both_got">%1$s دونوں ریکارڈز کو دیا گیا۔</string>
     <string name="nothing_yet">ابھی کچھ نہیں</string>
     <string name="no_duplicates">جانچ کے لیے کوئی دہرا اندراج نہیں۔</string>
+    <string name="volunteers_in">%2$s میں %1$d</string>
+    <string name="chip_all_n">سب %1$d</string>
+    <string name="chip_active_n">آج فعال %1$d</string>
+    <string name="chip_pending_n">اپ لوڈ باقی %1$d</string>
+    <string name="never_synced">ابھی ہم آہنگ نہیں ہوا</string>
 </resources>

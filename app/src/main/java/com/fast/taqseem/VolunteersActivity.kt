@@ -2,6 +2,8 @@ package com.fast.taqseem
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
@@ -14,12 +16,24 @@ import androidx.recyclerview.widget.RecyclerView
 
 class VolunteersActivity : AppCompatActivity() {
 
+    lateinit var db: MyDBHelper
+    var code = ""
     var all = ArrayList<Volunteer>()
     var shown = ArrayList<Volunteer>()
     var filter = 0
     lateinit var adapter: VolunteerAdapter
     lateinit var searchText: EditText
     lateinit var chips: Array<TextView>
+    lateinit var driveInfo: TextView
+    lateinit var codeText: TextView
+
+    var handler = Handler(Looper.getMainLooper())
+    var refresh = object : Runnable {
+        override fun run() {
+            reload()
+            handler.postDelayed(this, 5000)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,23 +55,13 @@ class VolunteersActivity : AppCompatActivity() {
             findViewById<TextView>(R.id.chipPending)
         )
 
-        all.add(Volunteer("Ahmed Irfan", "AI", 0, 0, true, "10:40", 0, true, 0))
-        all.add(Volunteer("Muhammad Bilal", "MB", 24, 31, false, "10:44", 0, true, 1))
-        all.add(Volunteer("Shahzad Ahmed", "SA", 19, 22, false, "10:12", 0, true, 2))
-        all.add(Volunteer("Hamza Malik", "HM", 17, 12, false, "", 5, true, 3))
-        all.add(Volunteer("Ayesha Khan", "AK", 15, 20, false, "09:58", 0, true, 4))
-        all.add(Volunteer("Fatima Noor", "FN", 9, 6, false, "", 2, true, 0))
-        all.add(Volunteer("Usman Tariq", "UT", 8, 11, false, "09:40", 0, true, 1))
-        all.add(Volunteer("Zainab Ali", "ZA", 7, 9, false, "09:31", 0, true, 2))
-        all.add(Volunteer("Imran Shah", "IS", 5, 4, false, "08:55", 0, false, 3))
-        all.add(Volunteer("Sana Riaz", "SR", 4, 6, false, "08:20", 0, false, 4))
-        all.add(Volunteer("Hira Javed", "HJ", 3, 2, false, "08:05", 0, false, 0))
-        all.add(Volunteer("Bilal Hussain", "BH", 2, 1, false, "07:50", 0, false, 1))
+        db = MyDBHelper(this)
+        driveInfo = findViewById(R.id.driveInfo)
+        codeText = findViewById(R.id.codeText)
 
         adapter = VolunteerAdapter(shown, this)
         rv.layoutManager = LinearLayoutManager(this)
         rv.adapter = adapter
-        showVolunteers()
 
         for (i in 0..2) {
             chips[i].setOnClickListener {
@@ -98,7 +102,7 @@ class VolunteersActivity : AppCompatActivity() {
         shareBtn.setOnClickListener {
             var intent = Intent(Intent.ACTION_SEND)
             intent.setType("text/plain")
-            intent.putExtra(Intent.EXTRA_TEXT, getString(R.string.share_code_text))
+            intent.putExtra(Intent.EXTRA_TEXT, getString(R.string.share_drive_code, showCode(code)))
             startActivity(intent)
         }
 
@@ -125,6 +129,92 @@ class VolunteersActivity : AppCompatActivity() {
             var intent = Intent(this, SettingsActivity::class.java)
             openTab(this, intent)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        handler.post(refresh)
+    }
+
+    override fun onPause() {
+        handler.removeCallbacks(refresh)
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        db.close()
+        super.onDestroy()
+    }
+
+    fun reload() {
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        var driveId = prefs.getInt("driveId", 0)
+        var userId = prefs.getInt("userId", 0)
+        var drive = db.getDrive(driveId)
+        if (drive != null) {
+            code = drive.code
+            codeText.text = showCode(drive.code)
+        }
+
+        var members = db.getMembers(driveId)
+        var families = db.getFamilies(driveId)
+        var handovers = db.getDriveHandovers(driveId)
+        for (member in members) {
+            member.initials = initials(member.name)
+            for (family in families) {
+                if (family.addedBy == member.userId) {
+                    member.families = member.families + 1
+                }
+            }
+            for (handover in handovers) {
+                if (handover.givenBy == member.userId) {
+                    member.handovers = member.handovers + 1
+                }
+            }
+            if (member.userId == userId) {
+                member.notUploaded = db.countPending()
+                member.lastSync = prefs.getLong("lastSync", member.lastSync)
+            }
+            if (member.lastSync == 0L) {
+                member.syncTime = ""
+            } else if (dateOf(member.lastSync) == today()) {
+                member.syncTime = showClock(this, member.lastSync)
+            } else {
+                member.syncTime = showTime(this, member.lastSync)
+            }
+            member.activeToday = member.lastSync > 0 && dateOf(member.lastSync) == today()
+        }
+
+        all.clear()
+        while (members.size > 0) {
+            var best = 0
+            for (i in 0 until members.size) {
+                if (members[i].coordinator && !members[best].coordinator) {
+                    best = i
+                } else if (members[i].coordinator == members[best].coordinator && members[i].families > members[best].families) {
+                    best = i
+                }
+            }
+            all.add(members[best])
+            members.removeAt(best)
+        }
+
+        var active = 0
+        var pending = 0
+        for (i in 0 until all.size) {
+            all[i].color = i % 5
+            if (all[i].activeToday) {
+                active = active + 1
+            }
+            if (all[i].notUploaded > 0) {
+                pending = pending + 1
+            }
+        }
+        chips[0].text = getString(R.string.chip_all_n, all.size)
+        chips[1].text = getString(R.string.chip_active_n, active)
+        chips[2].text = getString(R.string.chip_pending_n, pending)
+        driveInfo.text = getString(R.string.volunteers_in, all.size, prefs.getString("driveName", ""))
+        showVolunteers()
     }
 
     fun showVolunteers() {

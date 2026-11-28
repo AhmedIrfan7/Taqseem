@@ -856,4 +856,81 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
         cursor.close()
         return total * 3 / 4
     }
+
+    fun saveDuplicates(driveId: Int, duplicates: ArrayList<Duplicate>) {
+        var db = writableDatabase
+        db.beginTransaction()
+        try {
+            db.delete(MYDB.DUPLICATES_TABLE.TABLE_NAME, MYDB.DUPLICATES_TABLE.COLUMN_DRIVE_ID + "=?", arrayOf(driveId.toString()))
+            for (duplicate in duplicates) {
+                var cv = ContentValues()
+                cv.put(MYDB.DUPLICATES_TABLE.COLUMN_ID, duplicate.id)
+                cv.put(MYDB.DUPLICATES_TABLE.COLUMN_DRIVE_ID, driveId)
+                cv.put(MYDB.DUPLICATES_TABLE.COLUMN_FAMILY_A, duplicate.familyA)
+                cv.put(MYDB.DUPLICATES_TABLE.COLUMN_FAMILY_B, duplicate.familyB)
+                cv.put(MYDB.DUPLICATES_TABLE.COLUMN_STATUS, duplicate.status)
+                cv.put(MYDB.DUPLICATES_TABLE.COLUMN_CREATED_AT, duplicate.createdAt)
+                db.insert(MYDB.DUPLICATES_TABLE.TABLE_NAME, null, cv)
+            }
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    fun getDuplicate(driveId: Int, id: Int): Duplicate? {
+        var selection = MYDB.DUPLICATES_TABLE.COLUMN_DRIVE_ID + "=? AND " + MYDB.DUPLICATES_TABLE.COLUMN_STATUS + "=?"
+        var args = arrayOf(driveId.toString(), "pending")
+        if (id > 0) {
+            selection = selection + " AND " + MYDB.DUPLICATES_TABLE.COLUMN_ID + "=?"
+            args = arrayOf(driveId.toString(), "pending", id.toString())
+        }
+        var db = readableDatabase
+        var cursor = db.query(
+            MYDB.DUPLICATES_TABLE.TABLE_NAME,
+            null,
+            selection,
+            args,
+            null, null,
+            MYDB.DUPLICATES_TABLE.COLUMN_ID,
+            "1")
+        var duplicate: Duplicate? = null
+        if (cursor.moveToFirst()) {
+            duplicate = Duplicate()
+            duplicate.id = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.DUPLICATES_TABLE.COLUMN_ID))
+            duplicate.driveId = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.DUPLICATES_TABLE.COLUMN_DRIVE_ID))
+            duplicate.familyA = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.DUPLICATES_TABLE.COLUMN_FAMILY_A))
+            duplicate.familyB = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.DUPLICATES_TABLE.COLUMN_FAMILY_B))
+            duplicate.status = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.DUPLICATES_TABLE.COLUMN_STATUS))
+            duplicate.createdAt = cursor.getLong(cursor.getColumnIndexOrThrow(MYDB.DUPLICATES_TABLE.COLUMN_CREATED_AT))
+        }
+        cursor.close()
+        return duplicate
+    }
+
+    fun setDuplicateStatus(id: Int, status: String) {
+        var db = writableDatabase
+        var cv = ContentValues()
+        cv.put(MYDB.DUPLICATES_TABLE.COLUMN_STATUS, status)
+        db.update(MYDB.DUPLICATES_TABLE.TABLE_NAME, cv, MYDB.DUPLICATES_TABLE.COLUMN_ID + "=?", arrayOf(id.toString()))
+    }
+
+    fun mergeFamilies(duplicate: Duplicate) {
+        var db = writableDatabase
+        db.beginTransaction()
+        try {
+            var cv = ContentValues()
+            cv.put(MYDB.HANDOVERS_TABLE.COLUMN_FAMILY_UID, duplicate.familyA)
+            db.update(MYDB.HANDOVERS_TABLE.TABLE_NAME, cv, MYDB.HANDOVERS_TABLE.COLUMN_FAMILY_UID + "=?", arrayOf(duplicate.familyB))
+            db.delete(MYDB.FAMILIES_TABLE.TABLE_NAME, MYDB.FAMILIES_TABLE.COLUMN_UID + "=?", arrayOf(duplicate.familyB))
+            var status = ContentValues()
+            status.put(MYDB.DUPLICATES_TABLE.COLUMN_STATUS, "merged")
+            db.update(MYDB.DUPLICATES_TABLE.TABLE_NAME, status,
+                MYDB.DUPLICATES_TABLE.COLUMN_FAMILY_A + "=? OR " + MYDB.DUPLICATES_TABLE.COLUMN_FAMILY_B + "=?",
+                arrayOf(duplicate.familyB, duplicate.familyB))
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+    }
 }

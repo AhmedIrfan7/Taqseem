@@ -384,7 +384,6 @@
     <string name="both_got_ration">A Ration bag was given to both records.</string>
     <string name="merge_into">Merge into token 041</string>
     <string name="not_same_family">Not the same family</string>
-    <string name="merged_toast">Records merged into token 041</string>
     <string name="kept_toast">Both families are kept as separate records</string>
     <string name="new_announcement">New announcement</string>
     <string name="to_all_volunteers">To all 12 volunteers</string>
@@ -513,4 +512,10 @@
     <string name="down_title">%1$d new families, %2$d handovers</string>
     <string name="down_sub">From %1$s · %2$s</string>
     <string name="nothing_new">Nothing new from other volunteers yet.</string>
+    <string name="flagged_at">Flagged by the server at %1$s. Both records are kept until you decide.</string>
+    <string name="merge_into_token">Merge into token %1$s</string>
+    <string name="merged_into">Records merged into token %1$s</string>
+    <string name="both_got">%1$s was given to both records.</string>
+    <string name="nothing_yet">Nothing yet</string>
+    <string name="no_duplicates">No duplicates to review.</string>
 </resources>

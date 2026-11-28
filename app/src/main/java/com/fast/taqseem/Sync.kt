@@ -326,6 +326,43 @@ fun downloadHandovers(c: Context) {
                     editor.putLong("downTime", System.currentTimeMillis())
                     editor.commit()
                 }
+                downloadDuplicates(c)
+            } catch (e: Exception) {
+                stopSync(true)
+            }
+        },
+        Response.ErrorListener { error ->
+            stopSync(false)
+        }
+    ) {
+        override fun getParams(): MutableMap<String, String> {
+            var params = HashMap<String, String>()
+            params["drive_id"] = driveId.toString()
+            return params
+        }
+    }
+    sendRequest(c, request)
+}
+
+fun downloadDuplicates(c: Context) {
+    var prefs = c.getSharedPreferences("taqseem", Context.MODE_PRIVATE)
+    var driveId = prefs.getInt("driveId", 0)
+
+    var request = object : StringRequest(
+        Request.Method.POST,
+        serverUrl(c, "get_duplicates.php"),
+        Response.Listener { response ->
+            try {
+                var obj = JSONObject(response)
+                var list = obj.getJSONArray("duplicates")
+                var duplicates = ArrayList<Duplicate>()
+                for (i in 0 until list.length()) {
+                    var one = list.getJSONObject(i)
+                    duplicates.add(Duplicate(one.getInt("id"), driveId, one.getString("family_a"), one.getString("family_b"), one.getString("status"), one.getLong("created_at")))
+                }
+                var db = MyDBHelper(c)
+                db.saveDuplicates(driveId, duplicates)
+                db.close()
                 checkTokens(c)
             } catch (e: Exception) {
                 stopSync(true)

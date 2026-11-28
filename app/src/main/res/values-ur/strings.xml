@@ -339,7 +339,6 @@
     <string name="both_got_ration">دونوں ریکارڈز کو راشن بیگ دیا گیا۔</string>
     <string name="merge_into">ٹوکن 041 میں ملا دیں</string>
     <string name="not_same_family">یہ ایک خاندان نہیں</string>
-    <string name="merged_toast">ریکارڈ ٹوکن 041 میں ملا دیے گئے</string>
     <string name="kept_toast">دونوں خاندان الگ ریکارڈ کے طور پر رکھے گئے</string>
     <string name="new_announcement">نیا اعلان</string>
     <string name="to_all_volunteers">تمام 12 رضاکاروں کو</string>
@@ -463,4 +462,10 @@
     <string name="down_title">%1$d نئے خاندان، %2$d حوالگیاں</string>
     <string name="down_sub">%1$s سے · %2$s</string>
     <string name="nothing_new">دوسرے رضاکاروں سے ابھی کچھ نیا نہیں آیا۔</string>
+    <string name="flagged_at">سرور نے %1$s پر نشان لگایا۔ آپ کے فیصلے تک دونوں ریکارڈ محفوظ ہیں۔</string>
+    <string name="merge_into_token">ٹوکن %1$s میں ملائیں</string>
+    <string name="merged_into">ریکارڈ ٹوکن %1$s میں ملا دیے گئے</string>
+    <string name="both_got">%1$s دونوں ریکارڈز کو دیا گیا۔</string>
+    <string name="nothing_yet">ابھی کچھ نہیں</string>
+    <string name="no_duplicates">جانچ کے لیے کوئی دہرا اندراج نہیں۔</string>
 </resources>

@@ -53,6 +53,18 @@ else
 
 if(mysqli_query($conn, $query))
     {
+        $same=mysqli_query($conn, "SELECT * FROM `families` WHERE `drive_id` = $drive_id AND `cnic` = '$cnic' AND `uid` <> '$uid' AND `merged_into` = '' ORDER BY `id` ASC");
+        while($other=mysqli_fetch_array($same))
+        {
+            $first=$other['uid'];
+            $flagged=mysqli_query($conn, "SELECT * FROM `duplicates` WHERE (`family_a` = '$first' AND `family_b` = '$uid') OR (`family_a` = '$uid' AND `family_b` = '$first')");
+            if(mysqli_num_rows($flagged)==0)
+            {
+                $now=round(microtime(true)*1000);
+                mysqli_query($conn, "INSERT INTO `duplicates`(`drive_id`, `family_a`, `family_b`, `status`, `created_at`) VALUES ('$drive_id','$first','$uid','pending','$now')");
+            }
+        }
+
         $res["status"]=1;
         $res["photo_url"]="";
         if($path!="")

@@ -1053,4 +1053,32 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
         cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_SEEN, 1)
         db.update(MYDB.NOTIFICATIONS_TABLE.TABLE_NAME, cv, MYDB.NOTIFICATIONS_TABLE.COLUMN_DRIVE_ID + "=?", arrayOf(driveId.toString()))
     }
+
+    fun addLocalNotice(driveId: Int, type: String, text: String) {
+        var db = writableDatabase
+        var now = System.currentTimeMillis()
+        var cv = ContentValues()
+        cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_ID, -(now / 1000).toInt())
+        cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_DRIVE_ID, driveId)
+        cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_TYPE, type)
+        cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_REF, "")
+        cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_TEXT, text)
+        cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_FROM_NAME, "")
+        cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_CREATED_AT, now)
+        cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_SEEN, 0)
+        db.insert(MYDB.NOTIFICATIONS_TABLE.TABLE_NAME, null, cv)
+    }
+
+    fun countUnseen(driveId: Int): Int {
+        var db = readableDatabase
+        var count = 0
+        var cursor = db.rawQuery("SELECT COUNT(*) FROM " + MYDB.NOTIFICATIONS_TABLE.TABLE_NAME + " WHERE "
+                + MYDB.NOTIFICATIONS_TABLE.COLUMN_DRIVE_ID + "=? AND " + MYDB.NOTIFICATIONS_TABLE.COLUMN_SEEN + "=0",
+            arrayOf(driveId.toString()))
+        if (cursor.moveToFirst()) {
+            count = cursor.getInt(0)
+        }
+        cursor.close()
+        return count
+    }
 }

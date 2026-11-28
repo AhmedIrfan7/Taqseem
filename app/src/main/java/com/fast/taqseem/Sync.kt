@@ -16,6 +16,9 @@ var online = true
 var syncStartedAt = 0L
 var newFamilies = 0
 var newNames = ""
+var wasOffline = false
+var uploadedRecords = 0
+var uploadedPhotos = 0
 var syncHandler = Handler(Looper.getMainLooper())
 var syncLoop: Runnable? = null
 
@@ -67,6 +70,9 @@ fun addName(names: String, name: String): String {
 fun stopSync(reached: Boolean) {
     syncing = false
     online = reached
+    if (!reached) {
+        wasOffline = true
+    }
 }
 
 fun finishSync(c: Context) {
@@ -74,6 +80,14 @@ fun finishSync(c: Context) {
     var editor = prefs.edit()
     editor.putLong("lastSync", System.currentTimeMillis())
     editor.commit()
+    if (wasOffline && uploadedRecords > 0) {
+        var db = MyDBHelper(c)
+        db.addLocalNotice(prefs.getInt("driveId", 0), "sync", uploadedRecords.toString() + "," + uploadedPhotos.toString())
+        db.close()
+    }
+    wasOffline = false
+    uploadedRecords = 0
+    uploadedPhotos = 0
     stopSync(true)
 }
 
@@ -99,6 +113,12 @@ fun uploadFamilies(c: Context) {
                     var db2 = MyDBHelper(c)
                     db2.markFamilySynced(pending.uid, obj.getString("photo_url"))
                     db2.close()
+                    if (!pending.uploaded) {
+                        uploadedRecords = uploadedRecords + 1
+                    }
+                    if (sentPhoto) {
+                        uploadedPhotos = uploadedPhotos + 1
+                    }
                     uploadFamilies(c)
                 } else {
                     stopSync(true)
@@ -242,6 +262,12 @@ fun uploadHandovers(c: Context) {
                     var db2 = MyDBHelper(c)
                     db2.markHandoverSynced(pending.uid, obj.getString("photo_url"))
                     db2.close()
+                    if (!pending.uploaded) {
+                        uploadedRecords = uploadedRecords + 1
+                    }
+                    if (sentPhoto) {
+                        uploadedPhotos = uploadedPhotos + 1
+                    }
                     uploadHandovers(c)
                 } else {
                     stopSync(true)

@@ -112,6 +112,11 @@ class DashboardActivity : AppCompatActivity() {
     fun reload() {
         var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
         var driveId = prefs.getInt("driveId", 0)
+        if (db.countUnseen(driveId) > 0) {
+            findViewById<View>(R.id.bellDot).visibility = View.VISIBLE
+        } else {
+            findViewById<View>(R.id.bellDot).visibility = View.INVISIBLE
+        }
 
         var drive = db.getDrive(driveId)
         if (drive != null) {

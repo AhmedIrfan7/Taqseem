@@ -474,4 +474,8 @@
     <string name="send_to_one">1 رضاکار کو بھیجیں</string>
     <string name="sent_count">اعلان %1$d رضاکاروں کو بھیج دیا گیا</string>
     <string name="no_recipients">ابھی بھیجنے کے لیے کوئی رضاکار نہیں۔</string>
+    <string name="notif_urgent_text">%1$s، %2$d افراد۔ %3$s نے %4$s میں رجسٹر کیا۔</string>
+    <string name="notif_dup_text">شناختی کارڈ %1$s ٹوکن %2$s اور %3$s پر ہے۔ اگلی حوالگی سے پہلے دیکھ لیں۔</string>
+    <string name="notif_sync_text">آف لائن رہنے کے بعد %1$d ریکارڈ اور %2$d تصاویر اپ لوڈ ہوئیں۔</string>
+    <string name="notif_family_gone">یہ خاندان ملا دیا گیا یا ہٹا دیا گیا۔</string>
 </resources>

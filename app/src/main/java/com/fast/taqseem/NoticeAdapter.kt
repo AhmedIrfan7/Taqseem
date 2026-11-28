@@ -32,15 +32,50 @@ class NoticeAdapter(var ls: ArrayList<Notice>, var c: NotificationsActivity) : R
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         var notice = ls[position]
 
-        holder.icon.setImageResource(R.drawable.ic_megaphone)
-        holder.icon.imageTintList = c.getColorStateList(R.color.blue)
-        holder.icon.backgroundTintList = c.getColorStateList(R.color.blue_soft)
-        if (notice.ref == "sent") {
-            holder.title.text = c.getString(R.string.notif_ann_title)
+        if (notice.type == "urgent") {
+            holder.icon.setImageResource(R.drawable.ic_alert)
+            holder.icon.imageTintList = c.getColorStateList(R.color.red)
+            holder.icon.backgroundTintList = c.getColorStateList(R.color.red_soft)
+            holder.title.text = c.getString(R.string.notif_urgent_title)
+            var family = c.db.getFamily(notice.ref)
+            if (family == null) {
+                holder.body.text = c.getString(R.string.notif_family_gone)
+            } else {
+                holder.body.text = c.getString(R.string.notif_urgent_text, family.name, family.members, family.addedByName, family.area)
+            }
+        } else if (notice.type == "duplicate") {
+            holder.icon.setImageResource(R.drawable.ic_alert)
+            holder.icon.imageTintList = c.getColorStateList(R.color.amber)
+            holder.icon.backgroundTintList = c.getColorStateList(R.color.amber_soft)
+            holder.title.text = c.getString(R.string.notif_dup_title)
+            var parts = notice.text.split("|")
+            if (parts.size == 3) {
+                holder.body.text = c.getString(R.string.notif_dup_text, parts[0], showToken(parts[1].toInt()), showToken(parts[2].toInt()))
+            } else {
+                holder.body.text = notice.text
+            }
+        } else if (notice.type == "sync") {
+            holder.icon.setImageResource(R.drawable.ic_cloud_check)
+            holder.icon.imageTintList = c.getColorStateList(R.color.success)
+            holder.icon.backgroundTintList = c.getColorStateList(R.color.success_soft)
+            holder.title.text = c.getString(R.string.notif_sync_title)
+            var parts = notice.text.split(",")
+            if (parts.size == 2) {
+                holder.body.text = c.getString(R.string.notif_sync_text, parts[0].toInt(), parts[1].toInt())
+            } else {
+                holder.body.text = notice.text
+            }
         } else {
-            holder.title.text = c.getString(R.string.ann_from, notice.fromName)
+            holder.icon.setImageResource(R.drawable.ic_megaphone)
+            holder.icon.imageTintList = c.getColorStateList(R.color.blue)
+            holder.icon.backgroundTintList = c.getColorStateList(R.color.blue_soft)
+            if (notice.ref == "sent") {
+                holder.title.text = c.getString(R.string.notif_ann_title)
+            } else {
+                holder.title.text = c.getString(R.string.ann_from, notice.fromName)
+            }
+            holder.body.text = notice.text
         }
-        holder.body.text = notice.text
 
         if (dateOf(notice.createdAt) == today()) {
             holder.time.text = showClock(c, notice.createdAt)

@@ -173,5 +173,19 @@ class NotificationsActivity : AppCompatActivity() {
     fun openNotice(notice: Notice) {
         db.markNoticeSeen(notice.id)
         reload()
+        if (notice.type == "urgent") {
+            if (db.getFamily(notice.ref) != null) {
+                var intent = Intent(this, FamilyDetailActivity::class.java)
+                intent.putExtra("uid", notice.ref)
+                startActivity(intent)
+            }
+        } else if (notice.type == "duplicate") {
+            var intent = Intent(this, DuplicateActivity::class.java)
+            intent.putExtra("id", notice.ref.toInt())
+            startActivity(intent)
+        } else if (notice.type == "sync") {
+            var intent = Intent(this, SyncActivity::class.java)
+            startActivity(intent)
+        }
     }
 }

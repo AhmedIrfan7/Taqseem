@@ -54,13 +54,15 @@
                         app:tint="@color/text_dark" />
 
                     <View
+                        android:id="@+id/bellDot"
                         android:layout_width="9dp"
                         android:layout_height="9dp"
                         android:layout_alignParentEnd="true"
                         android:layout_marginTop="9dp"
                         android:layout_marginEnd="9dp"
                         android:background="@drawable/bg_circle"
-                        android:backgroundTint="@color/red" />
+                        android:backgroundTint="@color/red"
+                        android:visibility="invisible" />
 
                 </RelativeLayout>
 

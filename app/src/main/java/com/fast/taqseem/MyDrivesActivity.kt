@@ -155,6 +155,11 @@ class MyDrivesActivity : AppCompatActivity() {
         var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
         var drives = db.getMyDrives(prefs.getInt("userId", 0))
         var currentId = prefs.getInt("driveId", 0)
+        if (db.countUnseen(currentId) > 0) {
+            findViewById<View>(R.id.bellDot).visibility = View.VISIBLE
+        } else {
+            findViewById<View>(R.id.bellDot).visibility = View.INVISIBLE
+        }
 
         mainDrive = null
         for (drive in drives) {

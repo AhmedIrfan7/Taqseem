@@ -32,9 +32,11 @@ if($photo!="")
     file_put_contents($path, base64_decode($photo));
 }
 
+$is_new=true;
 $check=mysqli_query($conn, "SELECT * FROM `families` WHERE `uid` = '$uid'");
 if($check && mysqli_num_rows($check)>0)
 {
+    $is_new=false;
     $old=mysqli_fetch_array($check);
     if($path=="")
     {
@@ -51,6 +53,14 @@ else
     $query="INSERT INTO `families`(`uid`, `drive_id`, `token`, `name`, `cnic`, `phone`, `area`, `members`, `needs`, `urgency`, `photo`, `added_by`, `created_at`) VALUES ('$uid','$drive_id','$token','$name','$cnic','$phone','$area','$members','$needs','$urgency','$path','$added_by','$created_at')";
 }
 
+$coordinator=0;
+$drive=mysqli_query($conn, "SELECT * FROM `drives` WHERE `id` = $drive_id");
+if($drive && mysqli_num_rows($drive)>0)
+{
+    $row=mysqli_fetch_array($drive);
+    $coordinator=$row['coordinator_id'];
+}
+
 if(mysqli_query($conn, $query))
     {
         $same=mysqli_query($conn, "SELECT * FROM `families` WHERE `drive_id` = $drive_id AND `cnic` = '$cnic' AND `uid` <> '$uid' AND `merged_into` = '' ORDER BY `id` ASC");
@@ -62,7 +72,16 @@ if(mysqli_query($conn, $query))
             {
                 $now=round(microtime(true)*1000);
                 mysqli_query($conn, "INSERT INTO `duplicates`(`drive_id`, `family_a`, `family_b`, `status`, `created_at`) VALUES ('$drive_id','$first','$uid','pending','$now')");
+                $dup_id=mysqli_insert_id($conn);
+                $tokens=$cnic."|".$other['token']."|".$token;
+                mysqli_query($conn, "INSERT INTO `notifications`(`drive_id`, `user_id`, `from_id`, `type`, `ref`, `text`, `created_at`) VALUES ('$drive_id','$coordinator','$added_by','duplicate','$dup_id','$tokens','$now')");
             }
+        }
+
+        if($is_new && $urgency!="normal" && $coordinator!=$added_by)
+        {
+            $now=round(microtime(true)*1000);
+            mysqli_query($conn, "INSERT INTO `notifications`(`drive_id`, `user_id`, `from_id`, `type`, `ref`, `created_at`) VALUES ('$drive_id','$coordinator','$added_by','urgent','$uid','$now')");
         }
 
         $res["status"]=1;

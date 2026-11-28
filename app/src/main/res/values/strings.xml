@@ -520,4 +520,8 @@
     <string name="send_to_one">Send to 1 volunteer</string>
     <string name="sent_count">Announcement sent to %1$d volunteers</string>
     <string name="no_recipients">There are no volunteers to send this to yet.</string>
+    <string name="notif_urgent_text">%1$s, %2$d members. Registered by %3$s in %4$s.</string>
+    <string name="notif_dup_text">CNIC %1$s is on tokens %2$s and %3$s. Review before the next handover.</string>
+    <string name="notif_sync_text">%1$d records and %2$d photos uploaded after being offline.</string>
+    <string name="notif_family_gone">This family was merged or removed.</string>
 </resources>

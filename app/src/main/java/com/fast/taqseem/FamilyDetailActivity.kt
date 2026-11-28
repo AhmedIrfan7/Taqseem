@@ -1,17 +1,29 @@
 package com.fast.taqseem
 
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
+import android.util.Base64
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.squareup.picasso.Picasso
 
 class FamilyDetailActivity : AppCompatActivity() {
+
+    lateinit var db: MyDBHelper
+    var uid = ""
+    var rows = ArrayList<HistoryRow>()
+    var items = ArrayList<Item>()
+    lateinit var adapter: HistoryAdapter
 
     var itemsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_OK) {
@@ -24,8 +36,55 @@ class FamilyDetailActivity : AppCompatActivity() {
         setContentView(R.layout.activity_family_detail)
 
         var back = findViewById<ImageView>(R.id.back)
+        var historyList = findViewById<RecyclerView>(R.id.historyList)
+
+        db = MyDBHelper(this)
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        items = db.getItems(prefs.getInt("driveId", 0))
+
+        var uidExtra = intent.getStringExtra("uid")
+        if (uidExtra != null) {
+            uid = uidExtra
+        } else {
+            var tokenExtra = intent.getStringExtra("token")
+            for (f in db.getFamilies(prefs.getInt("driveId", 0))) {
+                if (f.token == tokenExtra) {
+                    uid = f.uid
+                }
+            }
+        }
+
+        adapter = HistoryAdapter(rows, items, this)
+        historyList.layoutManager = LinearLayoutManager(this)
+        historyList.adapter = adapter
+
+        back.setOnClickListener {
+            finish()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        showFamily()
+    }
+
+    override fun onDestroy() {
+        db.close()
+        super.onDestroy()
+    }
+
+    fun showFamily() {
+        var family = db.getFamily(uid)
+        if (family == null) {
+            Toast.makeText(this, getString(R.string.family_not_found), Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
+
         var editBtn = findViewById<ImageView>(R.id.editBtn)
         var moreBtn = findViewById<ImageView>(R.id.moreBtn)
+        var photoBox = findViewById<RelativeLayout>(R.id.photoBox)
+        var familyPhoto = findViewById<ImageView>(R.id.familyPhoto)
         var photoLabel = findViewById<TextView>(R.id.photoLabel)
         var token = findViewById<TextView>(R.id.token)
         var name = findViewById<TextView>(R.id.name)
@@ -39,40 +98,45 @@ class FamilyDetailActivity : AppCompatActivity() {
         var itemsCount = findViewById<TextView>(R.id.itemsCount)
         var historyCard = findViewById<LinearLayout>(R.id.historyCard)
         var noHistory = findViewById<TextView>(R.id.noHistory)
-        var history1Title = findViewById<TextView>(R.id.history1Title)
-        var history1When = findViewById<TextView>(R.id.history1When)
-        var history2Title = findViewById<TextView>(R.id.history2Title)
-        var history2When = findViewById<TextView>(R.id.history2When)
-        var history2Status = findViewById<ImageView>(R.id.history2Status)
         var recordBtn = findViewById<TextView>(R.id.recordBtn)
 
-        var family = Family("041", "Muhammad Aslam", "35302-1234567-1", "Basti Malana", 6, "high", "partly", true)
-        var tokenExtra = intent.getStringExtra("token")
-        var isNew = intent.getBooleanExtra("isNew", false)
-
-        if (isNew) {
-            family = Family(tokenExtra.toString(), intent.getStringExtra("name").toString(), intent.getStringExtra("cnic").toString(), intent.getStringExtra("area").toString(), intent.getIntExtra("members", 1), intent.getStringExtra("urgency").toString(), "waiting", false)
+        photoBox.clipToOutline = true
+        if (family.photo.isNotEmpty()) {
+            var b = Base64.decode(family.photo, Base64.DEFAULT)
+            var bitmap = BitmapFactory.decodeByteArray(b, 0, b.size)
+            familyPhoto.setImageBitmap(bitmap)
+            familyPhoto.visibility = View.VISIBLE
+            photoLabel.text = getString(R.string.photo_on_phone)
+        } else if (family.photoUrl.isNotEmpty()) {
+            Picasso.get().load(family.photoUrl).into(familyPhoto)
+            familyPhoto.visibility = View.VISIBLE
+            photoLabel.text = getString(R.string.photo_server_on, showShortDate(this, dateOf(family.createdAt)))
+        } else {
+            familyPhoto.visibility = View.GONE
             photoLabel.text = getString(R.string.photo_saved)
-        } else if (tokenExtra != null) {
-            for (f in getSampleFamilies()) {
-                if (f.token == tokenExtra) {
-                    family = f
-                }
-            }
         }
 
         token.text = family.token
         name.text = family.name
         cnic.text = family.cnic
-        phone.text = getString(R.string.sample_phone)
         members.text = getString(R.string.people_count, family.members)
-        area.text = areaName(this, family.area)
+        area.text = family.area
+
+        if (family.phone.isEmpty()) {
+            phone.text = getString(R.string.no_phone)
+            callBtn.visibility = View.GONE
+        } else {
+            phone.text = family.phone
+            callBtn.visibility = View.VISIBLE
+        }
 
         if (family.urgency == "critical") {
+            urgencyTag.visibility = View.VISIBLE
             urgencyTag.text = getString(R.string.critical)
             urgencyTag.setTextColor(getColor(R.color.red))
             urgencyTag.backgroundTintList = getColorStateList(R.color.red_soft)
         } else if (family.urgency == "high") {
+            urgencyTag.visibility = View.VISIBLE
             urgencyTag.text = getString(R.string.high)
             urgencyTag.setTextColor(getColor(R.color.orange))
             urgencyTag.backgroundTintList = getColorStateList(R.color.orange_soft)
@@ -94,27 +158,33 @@ class FamilyDetailActivity : AppCompatActivity() {
             statusTag.backgroundTintList = getColorStateList(R.color.amber_soft)
         }
 
-        if (family.status == "waiting") {
+        rows.clear()
+        var got = ArrayList<Int>()
+        for (one in db.getFamilyHandovers(uid)) {
+            var handover = db.getHandover(one.uid)
+            if (handover != null) {
+                for (item in db.getHandoverItems(handover.uid)) {
+                    rows.add(HistoryRow(handover, item))
+                    if (!got.contains(item.itemId)) {
+                        got.add(item.itemId)
+                    }
+                }
+            }
+        }
+        adapter.notifyDataSetChanged()
+        itemsCount.text = getString(R.string.items_of, got.size, items.size)
+
+        if (rows.size == 0) {
             historyCard.visibility = View.GONE
             noHistory.visibility = View.VISIBLE
-            itemsCount.text = getString(R.string.items_of_4, 0)
         } else {
-            history1Title.text = getString(R.string.item_times, getString(R.string.ration_bag), 1)
-            history1When.text = getString(R.string.ration_record)
-            history2Title.text = getString(R.string.item_times, getString(R.string.medicine_kit), 1)
-            history2When.text = getString(R.string.medicine_record)
-            if (family.status == "served") {
-                itemsCount.text = getString(R.string.items_of_4, 4)
-            } else {
-                itemsCount.text = getString(R.string.items_of_4, 2)
-                history2Status.setImageResource(R.drawable.ic_cloud_off)
-                history2Status.imageTintList = getColorStateList(R.color.amber)
-            }
+            historyCard.visibility = View.VISIBLE
+            noHistory.visibility = View.GONE
         }
 
         callBtn.setOnClickListener {
             var intent = Intent(Intent.ACTION_DIAL)
-            intent.data = Uri.parse("tel:+923012345678")
+            intent.data = Uri.parse("tel:" + family.phone)
             startActivity(intent)
         }
 
@@ -131,13 +201,10 @@ class FamilyDetailActivity : AppCompatActivity() {
 
         recordBtn.setOnClickListener {
             var intent = Intent(this, ChooseItemsActivity::class.java)
+            intent.putExtra("uid", family.uid)
             intent.putExtra("token", family.token)
             intent.putExtra("name", family.name)
             itemsLauncher.launch(intent)
-        }
-
-        back.setOnClickListener {
-            finish()
         }
     }
 }

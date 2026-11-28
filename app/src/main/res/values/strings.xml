@@ -264,12 +264,6 @@
     <string name="continue_btn_plain">Continue</string>
     <string name="token_and_name">Token %1$s · %2$s</string>
     <string name="what_giving">What are you giving?</string>
-    <string name="tent_desc">Family size, waterproof</string>
-    <string name="hygiene_desc">Soap, sanitary pads, water tablets</string>
-    <string name="ration_desc">20 kg flour, rice, oil, sugar</string>
-    <string name="medicine_desc">First aid, ORS, fever tablets</string>
-    <string name="ration_received_warning">Already received on 10 Nov, 11:20 by Bilal. Give again only if the coordinator approves.</string>
-    <string name="medicine_received_warning">Already received on 11 Nov, 10:02 by Hamza. Give again only if the coordinator approves.</string>
     <string name="photo_proof">Photo proof</string>
     <string name="take_handover_photo">Take a photo of the handover</string>
     <string name="photo_required">Required · family and items in frame</string>
@@ -324,10 +318,6 @@
     <string name="error_photo">Take a photo to save this family.</string>
     <string name="already_received">Already received</string>
     <string name="received_body">%1$s (token %2$s) got a %3$s on %4$s from %5$s.</string>
-    <string name="ration_when">10 Nov at 11:20</string>
-    <string name="medicine_when">11 Nov at 10:02</string>
-    <string name="ration_record">10 Nov, 11:20 · by Bilal</string>
-    <string name="medicine_record">11 Nov, 10:02 · by Hamza</string>
     <string name="name_bilal">Bilal</string>
     <string name="name_hamza">Hamza</string>
     <string name="item_times">%1$s × %2$d</string>
@@ -366,7 +356,6 @@
     <string name="members_label">Members</string>
     <string name="area_label">Area</string>
     <string name="people_count">%1$d people</string>
-    <string name="sample_phone" translatable="false">+92 301 2345678</string>
     <string name="handover_history">Handover history</string>
     <string name="items_of_4">%1$d of 4 items</string>
     <string name="no_handovers">No aid handed out yet.</string>
@@ -503,4 +492,9 @@
     <string name="item_info_left">%1$d per family · %2$d left</string>
     <string name="item_info_plain">%1$d per family</string>
     <string name="family_not_found">This family is not on this phone yet.</string>
+    <string name="items_of">%1$d of %2$d items</string>
+    <string name="photo_server_on">Photo from server · %1$s</string>
+    <string name="photo_on_phone">Photo saved on this phone</string>
+    <string name="no_phone">Not given</string>
+    <string name="reason_line">Reason: %1$s</string>
 </resources>

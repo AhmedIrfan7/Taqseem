@@ -19,3 +19,8 @@ data class HandoverItem(
     var qty: Int = 0,
     var reason: String = ""
 )
+
+data class HistoryRow(
+    var handover: Handover = Handover(),
+    var item: HandoverItem = HandoverItem()
+)

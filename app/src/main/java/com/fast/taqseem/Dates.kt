@@ -63,3 +63,8 @@ fun showClock(c: Context, millis: Long): String {
     var format = SimpleDateFormat("HH:mm", c.resources.configuration.locales.get(0))
     return format.format(millis)
 }
+
+fun dateOf(millis: Long): String {
+    var format = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+    return format.format(millis)
+}

@@ -234,12 +234,6 @@
     <string name="continue_btn_plain">جاری رکھیں</string>
     <string name="token_and_name">ٹوکن %1$s · %2$s</string>
     <string name="what_giving">آپ کیا دے رہے ہیں؟</string>
-    <string name="tent_desc">خاندانی سائز، واٹر پروف</string>
-    <string name="hygiene_desc">صابن، سینیٹری پیڈ، پانی صاف کرنے کی گولیاں</string>
-    <string name="ration_desc">20 کلو آٹا، چاول، تیل، چینی</string>
-    <string name="medicine_desc">ابتدائی طبی امداد، او آر ایس، بخار کی گولیاں</string>
-    <string name="ration_received_warning">10 نومبر، 11:20 پر بلال کے ذریعے پہلے مل چکا ہے۔ صرف کوآرڈینیٹر کی اجازت سے دوبارہ دیں۔</string>
-    <string name="medicine_received_warning">11 نومبر، 10:02 پر حمزہ کے ذریعے پہلے مل چکا ہے۔ صرف کوآرڈینیٹر کی اجازت سے دوبارہ دیں۔</string>
     <string name="photo_proof">تصویری ثبوت</string>
     <string name="take_handover_photo">حوالگی کی تصویر لیں</string>
     <string name="photo_required">ضروری · خاندان اور اشیاء تصویر میں ہوں</string>
@@ -281,10 +275,6 @@
     <string name="error_photo">اس خاندان کو محفوظ کرنے کے لیے تصویر لیں۔</string>
     <string name="already_received">پہلے مل چکا ہے</string>
     <string name="received_body">%1$s (ٹوکن %2$s) کو %4$s %5$s کے ذریعے %3$s مل چکا ہے۔</string>
-    <string name="ration_when">10 نومبر، 11:20 پر</string>
-    <string name="medicine_when">11 نومبر، 10:02 پر</string>
-    <string name="ration_record">10 نومبر، 11:20 · بلال</string>
-    <string name="medicine_record">11 نومبر، 10:02 · حمزہ</string>
     <string name="name_bilal">بلال</string>
     <string name="name_hamza">حمزہ</string>
     <string name="item_times">%1$s × %2$d</string>
@@ -446,4 +436,9 @@
     <string name="item_info_left">فی خاندان %1$d · %2$d باقی</string>
     <string name="item_info_plain">فی خاندان %1$d</string>
     <string name="family_not_found">یہ خاندان ابھی اس فون پر نہیں ہے۔</string>
+    <string name="items_of">%2$d میں سے %1$d اشیاء</string>
+    <string name="photo_server_on">سرور سے تصویر · %1$s</string>
+    <string name="photo_on_phone">تصویر اس فون پر محفوظ</string>
+    <string name="no_phone">نہیں دیا گیا</string>
+    <string name="reason_line">وجہ: %1$s</string>
 </resources>

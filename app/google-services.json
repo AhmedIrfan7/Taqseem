@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "41952657068",
+    "firebase_url": "https://kinnect-926de-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "kinnect-926de",
+    "storage_bucket": "kinnect-926de.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:41952657068:android:be0316169a3bc81acfa909",
+        "android_client_info": {
+          "package_name": "com.fast.taqseem"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDgqn3KDRD33neFSUV96cxg-Fo_bii3h_s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:41952657068:android:4af5136adab4060acfa909",
+        "android_client_info": {
+          "package_name": "com.teamloop.i230020_i230595"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDgqn3KDRD33neFSUV96cxg-Fo_bii3h_s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

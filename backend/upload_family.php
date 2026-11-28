@@ -1,5 +1,6 @@
 <?php
 include "conn.php";
+include "fcm.php";
 
 $uid=mysqli_real_escape_string($conn, $_POST["uid"]);
 $drive_id=intval($_POST["drive_id"]);
@@ -75,6 +76,11 @@ if(mysqli_query($conn, $query))
                 $dup_id=mysqli_insert_id($conn);
                 $tokens=$cnic."|".$other['token']."|".$token;
                 mysqli_query($conn, "INSERT INTO `notifications`(`drive_id`, `user_id`, `from_id`, `type`, `ref`, `text`, `created_at`) VALUES ('$drive_id','$coordinator','$added_by','duplicate','$dup_id','$tokens','$now')");
+                $data=array();
+                $data['type']="duplicate";
+                $data['ref']=strval($dup_id);
+                $data['text']=$tokens;
+                send_push($conn,$coordinator,$data);
             }
         }
 
@@ -82,6 +88,14 @@ if(mysqli_query($conn, $query))
         {
             $now=round(microtime(true)*1000);
             mysqli_query($conn, "INSERT INTO `notifications`(`drive_id`, `user_id`, `from_id`, `type`, `ref`, `created_at`) VALUES ('$drive_id','$coordinator','$added_by','urgent','$uid','$now')");
+            $data=array();
+            $data['type']="urgent";
+            $data['ref']=$_POST["uid"];
+            $data['name']=trim($_POST["name"]);
+            $data['members']=strval($members);
+            $data['area']=trim($_POST["area"]);
+            $data['by']=user_name($conn,$added_by);
+            send_push($conn,$coordinator,$data);
         }
 
         $res["status"]=1;

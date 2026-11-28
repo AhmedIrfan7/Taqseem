@@ -107,6 +107,7 @@ class NotificationsActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        syncNow(this)
         handler.post(refresh)
     }
 

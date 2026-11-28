@@ -1,6 +1,8 @@
 package com.fast.taqseem
 
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -9,7 +11,9 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
@@ -19,6 +23,9 @@ class DashboardActivity : AppCompatActivity() {
     var items = ArrayList<Item>()
     var given = ArrayList<Int>()
     lateinit var stockAdapter: StockAdapter
+
+    var notifyLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean ->
+    }
 
     var handler = Handler(Looper.getMainLooper())
     var refresh = object : Runnable {
@@ -33,7 +40,14 @@ class DashboardActivity : AppCompatActivity() {
         setContentView(R.layout.activity_dashboard)
 
         startAutoSync(this)
+        uploadFcmToken(this)
         db = MyDBHelper(this)
+
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                notifyLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
 
         var navFamilies = findViewById<LinearLayout>(R.id.navFamilies)
         var bell = findViewById<RelativeLayout>(R.id.bell)

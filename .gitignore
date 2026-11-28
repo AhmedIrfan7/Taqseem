@@ -9,3 +9,4 @@
 .externalNativeBuild
 .cxx
 local.properties
+backend/service_account.json

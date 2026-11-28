@@ -478,4 +478,5 @@
     <string name="notif_dup_text">شناختی کارڈ %1$s ٹوکن %2$s اور %3$s پر ہے۔ اگلی حوالگی سے پہلے دیکھ لیں۔</string>
     <string name="notif_sync_text">آف لائن رہنے کے بعد %1$d ریکارڈ اور %2$d تصاویر اپ لوڈ ہوئیں۔</string>
     <string name="notif_family_gone">یہ خاندان ملا دیا گیا یا ہٹا دیا گیا۔</string>
+    <string name="channel_name">مہم کی اطلاعات</string>
 </resources>

@@ -1,0 +1,241 @@
+package com.fast.taqseem
+
+import android.content.ContentValues
+import android.content.Context
+import android.database.Cursor
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteOpenHelper
+
+class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAME, null, MYDB.DATABASE_VERSION) {
+
+    override fun onCreate(db: SQLiteDatabase) {
+        db.execSQL("CREATE TABLE " + MYDB.DRIVES_TABLE.TABLE_NAME
+                + " ("
+                + MYDB.DRIVES_TABLE.COLUMN_ID + " INTEGER PRIMARY KEY, "
+                + MYDB.DRIVES_TABLE.COLUMN_CODE + " TEXT, "
+                + MYDB.DRIVES_TABLE.COLUMN_NAME + " TEXT, "
+                + MYDB.DRIVES_TABLE.COLUMN_AREA + " TEXT, "
+                + MYDB.DRIVES_TABLE.COLUMN_STARTS + " TEXT, "
+                + MYDB.DRIVES_TABLE.COLUMN_ENDS + " TEXT, "
+                + MYDB.DRIVES_TABLE.COLUMN_ORGANISATION + " TEXT, "
+                + MYDB.DRIVES_TABLE.COLUMN_NOTES + " TEXT, "
+                + MYDB.DRIVES_TABLE.COLUMN_COORDINATOR_ID + " INTEGER, "
+                + MYDB.DRIVES_TABLE.COLUMN_COORDINATOR_NAME + " TEXT, "
+                + MYDB.DRIVES_TABLE.COLUMN_FAMILIES + " INTEGER, "
+                + MYDB.DRIVES_TABLE.COLUMN_SERVED + " INTEGER, "
+                + MYDB.DRIVES_TABLE.COLUMN_VOLUNTEERS + " INTEGER, "
+                + MYDB.DRIVES_TABLE.COLUMN_NAMES + " TEXT, "
+                + MYDB.DRIVES_TABLE.COLUMN_TOKEN_START + " INTEGER, "
+                + MYDB.DRIVES_TABLE.COLUMN_TOKEN_END + " INTEGER)")
+
+        db.execSQL("CREATE TABLE " + MYDB.ITEMS_TABLE.TABLE_NAME
+                + " ("
+                + MYDB.ITEMS_TABLE.COLUMN_ID + " INTEGER PRIMARY KEY, "
+                + MYDB.ITEMS_TABLE.COLUMN_DRIVE_ID + " INTEGER, "
+                + MYDB.ITEMS_TABLE.COLUMN_NAME + " TEXT, "
+                + MYDB.ITEMS_TABLE.COLUMN_PER_FAMILY + " INTEGER, "
+                + MYDB.ITEMS_TABLE.COLUMN_STOCK + " INTEGER)")
+
+        db.execSQL("CREATE TABLE " + MYDB.MEMBERS_TABLE.TABLE_NAME
+                + " ("
+                + MYDB.MEMBERS_TABLE.COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + MYDB.MEMBERS_TABLE.COLUMN_DRIVE_ID + " INTEGER, "
+                + MYDB.MEMBERS_TABLE.COLUMN_USER_ID + " INTEGER, "
+                + MYDB.MEMBERS_TABLE.COLUMN_NAME + " TEXT, "
+                + MYDB.MEMBERS_TABLE.COLUMN_COORDINATOR + " INTEGER, "
+                + MYDB.MEMBERS_TABLE.COLUMN_PENDING + " INTEGER, "
+                + MYDB.MEMBERS_TABLE.COLUMN_LAST_SYNC + " INTEGER)")
+
+        db.execSQL("CREATE TABLE " + MYDB.FAMILIES_TABLE.TABLE_NAME
+                + " ("
+                + MYDB.FAMILIES_TABLE.COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + MYDB.FAMILIES_TABLE.COLUMN_UID + " TEXT UNIQUE, "
+                + MYDB.FAMILIES_TABLE.COLUMN_DRIVE_ID + " INTEGER, "
+                + MYDB.FAMILIES_TABLE.COLUMN_TOKEN + " INTEGER, "
+                + MYDB.FAMILIES_TABLE.COLUMN_NAME + " TEXT, "
+                + MYDB.FAMILIES_TABLE.COLUMN_CNIC + " TEXT, "
+                + MYDB.FAMILIES_TABLE.COLUMN_PHONE + " TEXT, "
+                + MYDB.FAMILIES_TABLE.COLUMN_AREA + " TEXT, "
+                + MYDB.FAMILIES_TABLE.COLUMN_MEMBERS + " INTEGER, "
+                + MYDB.FAMILIES_TABLE.COLUMN_NEEDS + " TEXT, "
+                + MYDB.FAMILIES_TABLE.COLUMN_URGENCY + " TEXT, "
+                + MYDB.FAMILIES_TABLE.COLUMN_PHOTO + " TEXT, "
+                + MYDB.FAMILIES_TABLE.COLUMN_PHOTO_URL + " TEXT, "
+                + MYDB.FAMILIES_TABLE.COLUMN_ADDED_BY + " INTEGER, "
+                + MYDB.FAMILIES_TABLE.COLUMN_ADDED_BY_NAME + " TEXT, "
+                + MYDB.FAMILIES_TABLE.COLUMN_CREATED_AT + " INTEGER, "
+                + MYDB.FAMILIES_TABLE.COLUMN_SYNCED + " INTEGER)")
+
+        db.execSQL("CREATE TABLE " + MYDB.HANDOVERS_TABLE.TABLE_NAME
+                + " ("
+                + MYDB.HANDOVERS_TABLE.COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + MYDB.HANDOVERS_TABLE.COLUMN_UID + " TEXT UNIQUE, "
+                + MYDB.HANDOVERS_TABLE.COLUMN_DRIVE_ID + " INTEGER, "
+                + MYDB.HANDOVERS_TABLE.COLUMN_FAMILY_UID + " TEXT, "
+                + MYDB.HANDOVERS_TABLE.COLUMN_PHOTO + " TEXT, "
+                + MYDB.HANDOVERS_TABLE.COLUMN_PHOTO_URL + " TEXT, "
+                + MYDB.HANDOVERS_TABLE.COLUMN_GIVEN_BY + " INTEGER, "
+                + MYDB.HANDOVERS_TABLE.COLUMN_GIVEN_BY_NAME + " TEXT, "
+                + MYDB.HANDOVERS_TABLE.COLUMN_CREATED_AT + " INTEGER, "
+                + MYDB.HANDOVERS_TABLE.COLUMN_SYNCED + " INTEGER)")
+
+        db.execSQL("CREATE TABLE " + MYDB.HANDOVER_ITEMS_TABLE.TABLE_NAME
+                + " ("
+                + MYDB.HANDOVER_ITEMS_TABLE.COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + MYDB.HANDOVER_ITEMS_TABLE.COLUMN_HANDOVER_UID + " TEXT, "
+                + MYDB.HANDOVER_ITEMS_TABLE.COLUMN_ITEM_ID + " INTEGER, "
+                + MYDB.HANDOVER_ITEMS_TABLE.COLUMN_QTY + " INTEGER, "
+                + MYDB.HANDOVER_ITEMS_TABLE.COLUMN_REASON + " TEXT)")
+
+        db.execSQL("CREATE TABLE " + MYDB.DUPLICATES_TABLE.TABLE_NAME
+                + " ("
+                + MYDB.DUPLICATES_TABLE.COLUMN_ID + " INTEGER PRIMARY KEY, "
+                + MYDB.DUPLICATES_TABLE.COLUMN_DRIVE_ID + " INTEGER, "
+                + MYDB.DUPLICATES_TABLE.COLUMN_FAMILY_A + " TEXT, "
+                + MYDB.DUPLICATES_TABLE.COLUMN_FAMILY_B + " TEXT, "
+                + MYDB.DUPLICATES_TABLE.COLUMN_STATUS + " TEXT, "
+                + MYDB.DUPLICATES_TABLE.COLUMN_CREATED_AT + " INTEGER)")
+
+        db.execSQL("CREATE TABLE " + MYDB.NOTIFICATIONS_TABLE.TABLE_NAME
+                + " ("
+                + MYDB.NOTIFICATIONS_TABLE.COLUMN_ID + " INTEGER PRIMARY KEY, "
+                + MYDB.NOTIFICATIONS_TABLE.COLUMN_DRIVE_ID + " INTEGER, "
+                + MYDB.NOTIFICATIONS_TABLE.COLUMN_TYPE + " TEXT, "
+                + MYDB.NOTIFICATIONS_TABLE.COLUMN_REF + " TEXT, "
+                + MYDB.NOTIFICATIONS_TABLE.COLUMN_TEXT + " TEXT, "
+                + MYDB.NOTIFICATIONS_TABLE.COLUMN_FROM_NAME + " TEXT, "
+                + MYDB.NOTIFICATIONS_TABLE.COLUMN_CREATED_AT + " INTEGER, "
+                + MYDB.NOTIFICATIONS_TABLE.COLUMN_SEEN + " INTEGER)")
+    }
+
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        db.execSQL("DROP TABLE IF EXISTS " + MYDB.DRIVES_TABLE.TABLE_NAME)
+        db.execSQL("DROP TABLE IF EXISTS " + MYDB.ITEMS_TABLE.TABLE_NAME)
+        db.execSQL("DROP TABLE IF EXISTS " + MYDB.MEMBERS_TABLE.TABLE_NAME)
+        db.execSQL("DROP TABLE IF EXISTS " + MYDB.FAMILIES_TABLE.TABLE_NAME)
+        db.execSQL("DROP TABLE IF EXISTS " + MYDB.HANDOVERS_TABLE.TABLE_NAME)
+        db.execSQL("DROP TABLE IF EXISTS " + MYDB.HANDOVER_ITEMS_TABLE.TABLE_NAME)
+        db.execSQL("DROP TABLE IF EXISTS " + MYDB.DUPLICATES_TABLE.TABLE_NAME)
+        db.execSQL("DROP TABLE IF EXISTS " + MYDB.NOTIFICATIONS_TABLE.TABLE_NAME)
+        onCreate(db)
+    }
+
+    fun saveDrive(drive: Drive) {
+        var db = writableDatabase
+        db.delete(MYDB.DRIVES_TABLE.TABLE_NAME, MYDB.DRIVES_TABLE.COLUMN_ID + "=?", arrayOf(drive.id.toString()))
+        var cv = ContentValues()
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_ID, drive.id)
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_CODE, drive.code)
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_NAME, drive.name)
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_AREA, drive.area)
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_STARTS, drive.starts)
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_ENDS, drive.ends)
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_ORGANISATION, drive.organisation)
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_NOTES, drive.notes)
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_COORDINATOR_ID, drive.coordinatorId)
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_COORDINATOR_NAME, drive.coordinatorName)
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_FAMILIES, drive.families)
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_SERVED, drive.served)
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_VOLUNTEERS, drive.volunteers)
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_NAMES, drive.names)
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_TOKEN_START, drive.tokenStart)
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_TOKEN_END, drive.tokenEnd)
+        db.insert(MYDB.DRIVES_TABLE.TABLE_NAME, null, cv)
+    }
+
+    fun readDrive(cursor: Cursor): Drive {
+        var drive = Drive()
+        drive.id = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.DRIVES_TABLE.COLUMN_ID))
+        drive.code = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.DRIVES_TABLE.COLUMN_CODE))
+        drive.name = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.DRIVES_TABLE.COLUMN_NAME))
+        drive.area = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.DRIVES_TABLE.COLUMN_AREA))
+        drive.starts = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.DRIVES_TABLE.COLUMN_STARTS))
+        drive.ends = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.DRIVES_TABLE.COLUMN_ENDS))
+        drive.organisation = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.DRIVES_TABLE.COLUMN_ORGANISATION))
+        drive.notes = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.DRIVES_TABLE.COLUMN_NOTES))
+        drive.coordinatorId = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.DRIVES_TABLE.COLUMN_COORDINATOR_ID))
+        drive.coordinatorName = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.DRIVES_TABLE.COLUMN_COORDINATOR_NAME))
+        drive.families = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.DRIVES_TABLE.COLUMN_FAMILIES))
+        drive.served = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.DRIVES_TABLE.COLUMN_SERVED))
+        drive.volunteers = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.DRIVES_TABLE.COLUMN_VOLUNTEERS))
+        drive.names = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.DRIVES_TABLE.COLUMN_NAMES))
+        drive.tokenStart = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.DRIVES_TABLE.COLUMN_TOKEN_START))
+        drive.tokenEnd = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.DRIVES_TABLE.COLUMN_TOKEN_END))
+        return drive
+    }
+
+    fun getDrive(id: Int): Drive? {
+        var db = readableDatabase
+        var cursor = db.query(
+            MYDB.DRIVES_TABLE.TABLE_NAME,
+            null,
+            MYDB.DRIVES_TABLE.COLUMN_ID + "=?",
+            arrayOf(id.toString()),
+            null, null,
+            null)
+        var drive: Drive? = null
+        if (cursor.moveToFirst()) {
+            drive = readDrive(cursor)
+        }
+        cursor.close()
+        return drive
+    }
+
+    fun getMyDrives(coordinatorId: Int): ArrayList<Drive> {
+        var drives = ArrayList<Drive>()
+        var db = readableDatabase
+        var cursor = db.query(
+            MYDB.DRIVES_TABLE.TABLE_NAME,
+            null,
+            MYDB.DRIVES_TABLE.COLUMN_COORDINATOR_ID + "=?",
+            arrayOf(coordinatorId.toString()),
+            null, null,
+            MYDB.DRIVES_TABLE.COLUMN_STARTS + " DESC")
+        if (cursor.moveToFirst()) {
+            do {
+                drives.add(readDrive(cursor))
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        return drives
+    }
+
+    fun saveItems(driveId: Int, items: ArrayList<Item>) {
+        var db = writableDatabase
+        db.delete(MYDB.ITEMS_TABLE.TABLE_NAME, MYDB.ITEMS_TABLE.COLUMN_DRIVE_ID + "=?", arrayOf(driveId.toString()))
+        for (item in items) {
+            var cv = ContentValues()
+            cv.put(MYDB.ITEMS_TABLE.COLUMN_ID, item.id)
+            cv.put(MYDB.ITEMS_TABLE.COLUMN_DRIVE_ID, driveId)
+            cv.put(MYDB.ITEMS_TABLE.COLUMN_NAME, item.name)
+            cv.put(MYDB.ITEMS_TABLE.COLUMN_PER_FAMILY, item.perFamily)
+            cv.put(MYDB.ITEMS_TABLE.COLUMN_STOCK, item.stock)
+            db.insert(MYDB.ITEMS_TABLE.TABLE_NAME, null, cv)
+        }
+    }
+
+    fun getItems(driveId: Int): ArrayList<Item> {
+        var items = ArrayList<Item>()
+        var db = readableDatabase
+        var cursor = db.query(
+            MYDB.ITEMS_TABLE.TABLE_NAME,
+            null,
+            MYDB.ITEMS_TABLE.COLUMN_DRIVE_ID + "=?",
+            arrayOf(driveId.toString()),
+            null, null,
+            MYDB.ITEMS_TABLE.COLUMN_ID)
+        if (cursor.moveToFirst()) {
+            do {
+                var item = Item()
+                item.id = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.ITEMS_TABLE.COLUMN_ID))
+                item.driveId = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.ITEMS_TABLE.COLUMN_DRIVE_ID))
+                item.name = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.ITEMS_TABLE.COLUMN_NAME))
+                item.perFamily = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.ITEMS_TABLE.COLUMN_PER_FAMILY))
+                item.stock = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.ITEMS_TABLE.COLUMN_STOCK))
+                items.add(item)
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        return items
+    }
+}

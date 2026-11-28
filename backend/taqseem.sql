@@ -24,7 +24,6 @@ CREATE TABLE `drives` (
   `organisation` varchar(100) NOT NULL DEFAULT '',
   `notes` varchar(255) NOT NULL DEFAULT '',
   `coordinator_id` int(11) NOT NULL,
-  `next_token` int(11) NOT NULL DEFAULT 1,
   `created_at` bigint(20) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `code` (`code`)
@@ -49,7 +48,8 @@ CREATE TABLE `members` (
   `last_sync` bigint(20) NOT NULL DEFAULT 0,
   `joined_at` bigint(20) NOT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `drive_user` (`drive_id`,`user_id`)
+  UNIQUE KEY `drive_user` (`drive_id`,`user_id`),
+  UNIQUE KEY `drive_token` (`drive_id`,`token_start`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `families` (

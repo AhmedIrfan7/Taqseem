@@ -128,8 +128,15 @@ class LoginActivity : AppCompatActivity() {
                                 editor.commit()
 
                                 if (role == "volunteer") {
-                                    var intent = Intent(this, JoinDriveActivity::class.java)
-                                    startActivity(intent)
+                                    var driveCode = obj.getString("drive_code")
+                                    if (driveCode.isNotEmpty()) {
+                                        loginBtn.isEnabled = false
+                                        loginBtn.text = getString(R.string.please_wait)
+                                        restoreDrive(driveCode, loginBtn)
+                                    } else {
+                                        var intent = Intent(this, JoinDriveActivity::class.java)
+                                        startActivity(intent)
+                                    }
                                 } else {
                                     editor.putBoolean("loggedIn", true)
                                     editor.commit()
@@ -172,5 +179,58 @@ class LoginActivity : AppCompatActivity() {
             var intent = Intent(this, SignupActivity::class.java)
             startActivity(intent)
         }
+    }
+
+    fun restoreDrive(code: String, loginBtn: TextView) {
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        var request = object : StringRequest(
+            Request.Method.POST,
+            serverUrl(this, "join_drive.php"),
+            Response.Listener { response ->
+                loginBtn.isEnabled = true
+                loginBtn.text = getString(R.string.log_in)
+                var joined = false
+                try {
+                    var obj = JSONObject(response)
+                    if (obj.getInt("status") == 1) {
+                        var db = MyDBHelper(this)
+                        var drive = saveDriveJson(db, obj)
+                        db.close()
+
+                        var editor = prefs.edit()
+                        editor.putInt("driveId", drive.id)
+                        editor.putString("driveCode", drive.code)
+                        editor.putString("driveName", drive.name)
+                        editor.putBoolean("driveJoined", true)
+                        editor.putBoolean("loggedIn", true)
+                        editor.commit()
+                        joined = true
+
+                        var intent = Intent(this, VolunteerHomeActivity::class.java)
+                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        startActivity(intent)
+                    }
+                } catch (e: Exception) {
+                }
+                if (!joined) {
+                    var intent = Intent(this, JoinDriveActivity::class.java)
+                    startActivity(intent)
+                }
+            },
+            Response.ErrorListener { error ->
+                loginBtn.isEnabled = true
+                loginBtn.text = getString(R.string.log_in)
+                var intent = Intent(this, JoinDriveActivity::class.java)
+                startActivity(intent)
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                var params = HashMap<String, String>()
+                params["user_id"] = prefs.getInt("userId", 0).toString()
+                params["code"] = code
+                return params
+            }
+        }
+        sendRequest(this, request)
     }
 }

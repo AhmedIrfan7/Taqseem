@@ -1,5 +1,6 @@
 <?php
 include "conn.php";
+include "drive_info.php";
 
 $coordinator=intval($_POST["coordinator_id"]);
 $name=mysqli_real_escape_string($conn, trim($_POST["name"]));
@@ -41,7 +42,7 @@ while($taken)
 
 $now=round(microtime(true)*1000);
 
-$query="INSERT INTO `drives`(`code`, `name`, `area`, `starts`, `ends`, `organisation`, `notes`, `coordinator_id`, `next_token`, `created_at`) VALUES ('$code','$name','$area','$starts','$ends','$organisation','$notes','$coordinator','101','$now')";
+$query="INSERT INTO `drives`(`code`, `name`, `area`, `starts`, `ends`, `organisation`, `notes`, `coordinator_id`, `created_at`) VALUES ('$code','$name','$area','$starts','$ends','$organisation','$notes','$coordinator','$now')";
 if(mysqli_query($conn, $query))
     {
         $drive_id=mysqli_insert_id($conn);
@@ -56,9 +57,9 @@ if(mysqli_query($conn, $query))
 
         mysqli_query($conn, "INSERT INTO `members`(`drive_id`, `user_id`, `token_start`, `token_end`, `joined_at`) VALUES ('$drive_id','$coordinator','1','100','$now')");
 
+        $res=drive_info($conn,$drive_id,$coordinator);
         $res["status"]=1;
         $res["drive_id"]=$drive_id;
-        $res["code"]=$code;
         $res["msg"]="Successfully created";
     }
     else{

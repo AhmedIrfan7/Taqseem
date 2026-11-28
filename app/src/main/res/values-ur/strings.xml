@@ -79,15 +79,8 @@
     <string name="families_served_74">128 میں سے 74 خاندانوں کو امداد ملی</string>
     <string name="volunteers_12">12 رضاکار</string>
     <string name="upcoming">آنے والی</string>
-    <string name="starts_1_dec">یکم دسمبر سے</string>
-    <string name="winter_drive">سرمائی راشن مہم</string>
-    <string name="winter_drive_info">جی-7، اسلام آباد · 5 رضاکار · شروع نہیں ہوئی</string>
     <string name="completed">مکمل</string>
-    <string name="ramadan_drive">رمضان راشن مہم 2026</string>
-    <string name="ramadan_drive_info">312 خاندانوں کو امداد · 18 رضاکار</string>
     <string name="new_drive">نئی مہم</string>
-    <string name="toast_upcoming">یہ مہم یکم دسمبر کو شروع ہوگی۔</string>
-    <string name="toast_completed">یہ مہم ختم ہو چکی ہے۔ اس کا ریکارڈ عطیہ دہندگان کے لیے محفوظ ہے۔</string>
     <string name="close">بند کریں</string>
     <string name="new_drive_step1">مرحلہ 1 از 2 · تفصیلات</string>
     <string name="new_drive_step2">مرحلہ 2 از 2 · امدادی اشیاء</string>
@@ -425,4 +418,18 @@
     <string name="error_no_items">تقسیم کے لیے کم از کم ایک چیز شامل کریں۔</string>
     <string name="error_item_exists">یہ چیز پہلے سے فہرست میں ہے۔</string>
     <string name="share_drive_code">تقسیم پر میری امدادی مہم میں شامل ہوں۔ مہم کا کوڈ: %1$s</string>
+    <string name="error_no_drive">اس کوڈ سے کوئی مہم نہیں ملی۔</string>
+    <string name="day_of">%2$d میں سے %1$d واں دن</string>
+    <string name="starts_on">%1$s سے</string>
+    <string name="ended_on">%1$s کو ختم</string>
+    <string name="place_dates">%1$s · %2$s سے %3$s</string>
+    <string name="families_served_count">%2$d میں سے %1$d خاندانوں کو امداد ملی</string>
+    <string name="percent">%1$d%%</string>
+    <string name="volunteers_count">%1$d رضاکار</string>
+    <string name="one_volunteer">1 رضاکار</string>
+    <string name="joined_count">%1$d شامل</string>
+    <string name="drive_row_info">%1$s · %2$d خاندان · %3$d رضاکار</string>
+    <string name="no_drives">ابھی کوئی مہم نہیں۔ پہلی مہم شروع کرنے کے لیے نئی مہم دبائیں۔</string>
+    <string name="list_separator">، </string>
+    <string name="date_range">%1$s سے %2$s</string>
 </resources>

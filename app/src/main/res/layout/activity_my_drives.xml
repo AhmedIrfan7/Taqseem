@@ -81,6 +81,7 @@
                     android:layout_height="wrap_content">
 
                     <TextView
+                        android:id="@+id/activeChip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="@drawable/bg_round8"
@@ -97,6 +98,7 @@
                         android:textSize="13sp" />
 
                     <TextView
+                        android:id="@+id/dayText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
@@ -108,6 +110,7 @@
                 </RelativeLayout>
 
                 <TextView
+                    android:id="@+id/activeName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -131,6 +134,7 @@
                         app:tint="@color/text_muted" />
 
                     <TextView
+                        android:id="@+id/activePlace"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
@@ -146,6 +150,7 @@
                     android:layout_marginTop="16dp">
 
                     <TextView
+                        android:id="@+id/servedText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/families_served_74"
@@ -153,6 +158,7 @@
                         android:textSize="15sp" />
 
                     <TextView
+                        android:id="@+id/percentText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
@@ -172,6 +178,7 @@
                     android:orientation="horizontal">
 
                     <View
+                        android:id="@+id/barFill"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="58"
@@ -179,6 +186,7 @@
                         android:backgroundTint="@color/green" />
 
                     <View
+                        android:id="@+id/barRest"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="42" />
@@ -193,6 +201,7 @@
                     android:orientation="horizontal">
 
                     <LinearLayout
+                        android:id="@+id/avatar1"
                         android:layout_width="32dp"
                         android:layout_height="wrap_content"
                         android:background="@drawable/bg_circle"
@@ -200,6 +209,7 @@
                         android:padding="2dp">
 
                         <TextView
+                            android:id="@+id/avatarText1"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:background="@drawable/bg_circle"
@@ -213,6 +223,7 @@
                     </LinearLayout>
 
                     <LinearLayout
+                        android:id="@+id/avatar2"
                         android:layout_width="32dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="-8dp"
@@ -221,6 +232,7 @@
                         android:padding="2dp">
 
                         <TextView
+                            android:id="@+id/avatarText2"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:background="@drawable/bg_circle"
@@ -234,6 +246,7 @@
                     </LinearLayout>
 
                     <LinearLayout
+                        android:id="@+id/avatar3"
                         android:layout_width="32dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="-8dp"
@@ -242,6 +255,7 @@
                         android:padding="2dp">
 
                         <TextView
+                            android:id="@+id/avatarText3"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:background="@drawable/bg_circle"
@@ -255,6 +269,7 @@
                     </LinearLayout>
 
                     <LinearLayout
+                        android:id="@+id/avatar4"
                         android:layout_width="32dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="-8dp"
@@ -263,6 +278,7 @@
                         android:padding="2dp">
 
                         <TextView
+                            android:id="@+id/avatarText4"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:background="@drawable/bg_circle"
@@ -276,6 +292,7 @@
                     </LinearLayout>
 
                     <TextView
+                        android:id="@+id/volunteersText"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
@@ -296,6 +313,38 @@
             </LinearLayout>
 
             <TextView
+                android:id="@+id/noDrives"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_card"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:minHeight="96dp"
+                android:padding="20dp"
+                android:text="@string/no_drives"
+                android:textColor="@color/text_gray"
+                android:textSize="15sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/activeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:fontFamily="@font/inter_semibold"
+                android:text="@string/active"
+                android:textColor="@color/text_dark"
+                android:textSize="18sp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/activeList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+
+            <TextView
+                android:id="@+id/upcomingLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
@@ -304,63 +353,14 @@
                 android:textColor="@color/text_dark"
                 android:textSize="18sp" />
 
-            <RelativeLayout
-                android:id="@+id/upcomingCard"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/upcomingList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_card"
-                android:foreground="@drawable/ripple_r16"
-                android:padding="16dp">
-
-                <TextView
-                    android:id="@+id/upcomingCardChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_round8"
-                    android:backgroundTint="@color/blue_soft"
-                    android:fontFamily="@font/inter_semibold"
-                    android:gravity="center"
-                    android:minHeight="26dp"
-                    android:paddingBottom="2dp"
-                    android:paddingEnd="8dp"
-                    android:paddingStart="8dp"
-                    android:paddingTop="2dp"
-                    android:text="@string/starts_1_dec"
-                    android:textColor="@color/blue"
-                    android:textSize="13sp" />
-
-                <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:layout_alignParentEnd="true"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_chevron_right"
-                    app:tint="@color/text_muted" />
-
-                <TextView
-                    android:id="@+id/upcomingCardTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/upcomingCardChip"
-                    android:layout_marginTop="12dp"
-                    android:fontFamily="@font/inter_semibold"
-                    android:text="@string/winter_drive"
-                    android:textColor="@color/text_dark"
-                    android:textSize="17sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/upcomingCardTitle"
-                    android:layout_marginTop="6dp"
-                    android:text="@string/winter_drive_info"
-                    android:textColor="@color/text_muted"
-                    android:textSize="14sp" />
-
-            </RelativeLayout>
+                android:nestedScrollingEnabled="false" />
 
             <TextView
+                android:id="@+id/completedLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
@@ -369,61 +369,11 @@
                 android:textColor="@color/text_dark"
                 android:textSize="18sp" />
 
-            <RelativeLayout
-                android:id="@+id/completedCard"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/completedList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_card"
-                android:foreground="@drawable/ripple_r16"
-                android:padding="16dp">
-
-                <TextView
-                    android:id="@+id/completedCardChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_round8"
-                    android:backgroundTint="@color/border"
-                    android:fontFamily="@font/inter_semibold"
-                    android:gravity="center"
-                    android:minHeight="26dp"
-                    android:paddingBottom="2dp"
-                    android:paddingEnd="8dp"
-                    android:paddingStart="8dp"
-                    android:paddingTop="2dp"
-                    android:text="@string/completed"
-                    android:textColor="@color/text_gray"
-                    android:textSize="13sp" />
-
-                <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:layout_alignParentEnd="true"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_chevron_right"
-                    app:tint="@color/text_muted" />
-
-                <TextView
-                    android:id="@+id/completedCardTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/completedCardChip"
-                    android:layout_marginTop="12dp"
-                    android:fontFamily="@font/inter_semibold"
-                    android:text="@string/ramadan_drive"
-                    android:textColor="@color/text_dark"
-                    android:textSize="17sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/completedCardTitle"
-                    android:layout_marginTop="6dp"
-                    android:text="@string/ramadan_drive_info"
-                    android:textColor="@color/text_muted"
-                    android:textSize="14sp" />
-
-            </RelativeLayout>
+                android:nestedScrollingEnabled="false" />
 
         </LinearLayout>
 

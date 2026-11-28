@@ -89,19 +89,12 @@
     <string name="percent_58" translatable="false">58%</string>
     <string name="volunteers_12">12 volunteers</string>
     <string name="upcoming">Upcoming</string>
-    <string name="starts_1_dec">Starts 1 Dec</string>
-    <string name="winter_drive">Winter Ration Drive</string>
-    <string name="winter_drive_info">G-7, Islamabad · 5 volunteers · not started</string>
     <string name="completed">Completed</string>
-    <string name="ramadan_drive">Ramadan Ration Drive 2026</string>
-    <string name="ramadan_drive_info">312 families served · 18 volunteers</string>
     <string name="new_drive">New drive</string>
     <string name="initials_ba" translatable="false">BA</string>
     <string name="initials_sa" translatable="false">SA</string>
     <string name="initials_ak" translatable="false">AK</string>
     <string name="initials_hm" translatable="false">HM</string>
-    <string name="toast_upcoming">This drive starts on 1 Dec.</string>
-    <string name="toast_completed">This drive is finished. Its records are kept for donors.</string>
     <string name="close">Close</string>
     <string name="new_drive_step1">Step 1 of 2 · Details</string>
     <string name="new_drive_step2">Step 2 of 2 · Aid items</string>
@@ -482,4 +475,18 @@
     <string name="error_no_items">Add at least one item to hand out.</string>
     <string name="error_item_exists">This item is already in the list.</string>
     <string name="share_drive_code">Join my relief drive on Taqseem. Drive code: %1$s</string>
+    <string name="error_no_drive">No drive found with this code.</string>
+    <string name="day_of">Day %1$d of %2$d</string>
+    <string name="starts_on">Starts %1$s</string>
+    <string name="ended_on">Ended %1$s</string>
+    <string name="place_dates">%1$s · %2$s to %3$s</string>
+    <string name="families_served_count">%1$d of %2$d families served</string>
+    <string name="percent">%1$d%%</string>
+    <string name="volunteers_count">%1$d volunteers</string>
+    <string name="one_volunteer">1 volunteer</string>
+    <string name="joined_count">%1$d joined</string>
+    <string name="drive_row_info">%1$s · %2$d families · %3$d volunteers</string>
+    <string name="no_drives">No drives yet. Tap New drive to start your first one.</string>
+    <string name="list_separator">, </string>
+    <string name="date_range">%1$s to %2$s</string>
 </resources>

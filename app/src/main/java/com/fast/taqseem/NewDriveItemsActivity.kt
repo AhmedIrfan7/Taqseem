@@ -126,6 +126,10 @@ class NewDriveItemsActivity : AppCompatActivity() {
                         try {
                             var obj = JSONObject(response)
                             if (obj.getInt("status") == 1) {
+                                var db = MyDBHelper(this)
+                                saveDriveJson(db, obj)
+                                db.close()
+
                                 var editor = prefs.edit()
                                 editor.putInt("driveId", obj.getInt("drive_id"))
                                 editor.putString("driveCode", obj.getString("code"))

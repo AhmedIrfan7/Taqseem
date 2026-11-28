@@ -479,4 +479,10 @@
     <string name="notif_sync_text">آف لائن رہنے کے بعد %1$d ریکارڈ اور %2$d تصاویر اپ لوڈ ہوئیں۔</string>
     <string name="notif_family_gone">یہ خاندان ملا دیا گیا یا ہٹا دیا گیا۔</string>
     <string name="channel_name">مہم کی اطلاعات</string>
+    <string name="volunteers_code">%1$d رضاکار · %2$s</string>
+    <string name="storage_kb">%1$d KB · اپ لوڈ ہونے تک محفوظ</string>
+    <string name="storage_mb">%1$.1f MB · اپ لوڈ ہونے تک محفوظ</string>
+    <string name="pending_records">%1$d ریکارڈ ابھی اپ لوڈ نہیں ہوئے</string>
+    <string name="all_records_uploaded">تمام ریکارڈ اپ لوڈ ہو چکے ہیں</string>
+    <string name="logout_blocked">%1$d ریکارڈ ابھی اپ لوڈ نہیں ہوئے۔ لاگ آؤٹ سے پہلے انٹرنیٹ سے جڑیں اور اپ لوڈ مکمل ہونے دیں۔</string>
 </resources>

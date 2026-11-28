@@ -1081,4 +1081,32 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
         cursor.close()
         return count
     }
+
+    fun countWaiting(): Int {
+        var db = readableDatabase
+        var count = 0
+        var cursor = db.rawQuery("SELECT COUNT(*) FROM families WHERE synced=0 OR (photo<>'' AND photo_url='')", null)
+        if (cursor.moveToFirst()) {
+            count = count + cursor.getInt(0)
+        }
+        cursor.close()
+        cursor = db.rawQuery("SELECT COUNT(*) FROM handovers WHERE synced=0 OR (photo<>'' AND photo_url='')", null)
+        if (cursor.moveToFirst()) {
+            count = count + cursor.getInt(0)
+        }
+        cursor.close()
+        return count
+    }
+
+    fun clearAll() {
+        var db = writableDatabase
+        db.delete(MYDB.DRIVES_TABLE.TABLE_NAME, null, null)
+        db.delete(MYDB.ITEMS_TABLE.TABLE_NAME, null, null)
+        db.delete(MYDB.MEMBERS_TABLE.TABLE_NAME, null, null)
+        db.delete(MYDB.FAMILIES_TABLE.TABLE_NAME, null, null)
+        db.delete(MYDB.HANDOVERS_TABLE.TABLE_NAME, null, null)
+        db.delete(MYDB.HANDOVER_ITEMS_TABLE.TABLE_NAME, null, null)
+        db.delete(MYDB.DUPLICATES_TABLE.TABLE_NAME, null, null)
+        db.delete(MYDB.NOTIFICATIONS_TABLE.TABLE_NAME, null, null)
+    }
 }

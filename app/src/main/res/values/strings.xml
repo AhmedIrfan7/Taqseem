@@ -525,4 +525,10 @@
     <string name="notif_sync_text">%1$d records and %2$d photos uploaded after being offline.</string>
     <string name="notif_family_gone">This family was merged or removed.</string>
     <string name="channel_name">Drive alerts</string>
+    <string name="volunteers_code">%1$d volunteers · %2$s</string>
+    <string name="storage_kb">%1$d KB · kept until uploaded</string>
+    <string name="storage_mb">%1$.1f MB · kept until uploaded</string>
+    <string name="pending_records">%1$d records are not uploaded yet</string>
+    <string name="all_records_uploaded">All records are uploaded</string>
+    <string name="logout_blocked">%1$d records are not uploaded yet. Connect to the internet and wait for them to upload before you log out.</string>
 </resources>

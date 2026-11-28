@@ -39,17 +39,47 @@ class SettingsActivity : AppCompatActivity() {
         var navHome = findViewById<LinearLayout>(R.id.navHome)
         var navHandover = findViewById<LinearLayout>(R.id.navHandover)
         var navFamilies = findViewById<LinearLayout>(R.id.navFamilies)
+        var driveNameText = findViewById<TextView>(R.id.driveNameText)
+        var volunteersInfo = findViewById<TextView>(R.id.volunteersInfo)
+        var storageInfo = findViewById<TextView>(R.id.storageInfo)
+        var logoutInfo = findViewById<TextView>(R.id.logoutInfo)
 
         var name = prefs.getString("name", "")
         var email = prefs.getString("email", "")
         if (name != null && name.isNotEmpty()) {
             profileName.text = name
-            var words = name.split(" ")
-            var initials = words[0].substring(0, 1)
-            if (words.size > 1 && words[1].isNotEmpty()) {
-                initials = initials + words[1].substring(0, 1)
+            avatar.text = initials(name)
+        }
+
+        var driveId = prefs.getInt("driveId", 0)
+        var db = MyDBHelper(this)
+        var drive = db.getDrive(driveId)
+        var volunteers = 0
+        for (member in db.getMembers(driveId)) {
+            if (!member.coordinator) {
+                volunteers = volunteers + 1
             }
-            avatar.text = initials.uppercase()
+        }
+        var waiting = db.countWaiting()
+        db.close()
+        if (drive != null) {
+            driveNameText.text = drive.name
+            volunteersInfo.text = getString(R.string.volunteers_code, volunteers, showCode(drive.code))
+        }
+
+        var bytes = getDatabasePath(MYDB.DATABASE_NAME).length()
+        if (bytes < 1024 * 1024) {
+            storageInfo.text = getString(R.string.storage_kb, (bytes / 1024).toInt())
+        } else {
+            storageInfo.text = getString(R.string.storage_mb, bytes / (1024.0 * 1024.0))
+        }
+
+        if (waiting > 0) {
+            logoutInfo.text = getString(R.string.pending_records, waiting)
+            logoutInfo.setTextColor(getColor(R.color.red))
+        } else {
+            logoutInfo.text = getString(R.string.all_records_uploaded)
+            logoutInfo.setTextColor(getColor(R.color.text_muted))
         }
         if (email != null && email.isNotEmpty()) {
             profileEmail.text = email
@@ -125,14 +155,34 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         logoutRow.setOnClickListener {
-            var editor = prefs.edit()
-            editor.putBoolean("loggedIn", false)
-            editor.putBoolean("driveJoined", false)
-            editor.commit()
+            var check = MyDBHelper(this)
+            var left = check.countWaiting()
+            check.close()
 
-            var intent = Intent(this, LoginActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(intent)
+            if (left > 0) {
+                Toast.makeText(this, getString(R.string.logout_blocked, left), Toast.LENGTH_LONG).show()
+            } else {
+                saveFcmToken(this, "")
+
+                var clear = MyDBHelper(this)
+                clear.clearAll()
+                clear.close()
+
+                var editor = prefs.edit()
+                editor.putBoolean("loggedIn", false)
+                editor.putBoolean("driveJoined", false)
+                editor.putInt("userId", 0)
+                editor.putInt("driveId", 0)
+                editor.putString("driveCode", "")
+                editor.putString("driveName", "")
+                editor.putLong("lastSync", 0)
+                editor.putLong("downTime", 0)
+                editor.commit()
+
+                var intent = Intent(this, LoginActivity::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
+            }
         }
 
         navHandover.setOnClickListener {

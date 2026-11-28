@@ -2,6 +2,10 @@
 
 include "conn.php";
 $drive_id=intval($_POST['drive_id']);
+$user_id=intval($_POST['user_id']);
+$pending=intval($_POST['pending']);
+$now=round(microtime(true)*1000);
+mysqli_query($conn,"UPDATE `members` SET `pending` = '$pending', `last_sync` = '$now' WHERE `members`.`drive_id` = $drive_id AND `members`.`user_id` = $user_id");
 $query="SELECT `families`.*, `users`.`name` AS `added_by_name` FROM `families`, `users` WHERE `families`.`added_by` = `users`.`id` AND `families`.`drive_id` = $drive_id AND `families`.`merged_into` = '' ORDER BY `families`.`id` ASC";
 $result=mysqli_query($conn,$query);
 $response=array();

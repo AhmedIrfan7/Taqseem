@@ -23,11 +23,18 @@ $check=mysqli_query($conn, "SELECT * FROM `handovers` WHERE `uid` = '$uid'");
 if($check && mysqli_num_rows($check)>0)
 {
     $old=mysqli_fetch_array($check);
+    $path=$old['photo'];
+    if($path=="" && $photo!="")
+    {
+        $path="images/".uniqid().".jpg";
+        file_put_contents($path, base64_decode($photo));
+        mysqli_query($conn, "UPDATE `handovers` SET `photo` = '$path' WHERE `handovers`.`uid` = '$uid'");
+    }
     $res["status"]=1;
     $res["photo_url"]="";
-    if($old['photo']!="")
+    if($path!="")
     {
-        $res["photo_url"]="http://".$_SERVER['HTTP_HOST']."/taqseem/".$old['photo'];
+        $res["photo_url"]="http://".$_SERVER['HTTP_HOST']."/taqseem/".$path;
     }
     $res["msg"]="Already uploaded";
     echo json_encode($res);

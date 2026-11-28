@@ -359,15 +359,6 @@
     <string name="records_progress">3 of 7 records</string>
     <string name="size_progress">1.8 of 4.2 MB</string>
     <string name="upload_queue">Upload queue</string>
-    <string name="queue1_title">Family · Zubaida Bibi</string>
-    <string name="queue1_sub">Token 042 · with photo</string>
-    <string name="queue2_title">Photo · Ration bag handover</string>
-    <string name="queue2_sub" translatable="false">1.2 MB</string>
-    <string name="queue3_title">Handover · Muhammad Aslam</string>
-    <string name="queue3_sub">Tent, Hygiene kit</string>
-    <string name="queue4_title">Family · Ghulam Rasool</string>
-    <string name="queue4_sub">Token 040 · with photo</string>
-    <string name="percent_64" translatable="false">64%</string>
     <string name="from_other_volunteers">From other volunteers</string>
     <string name="downloaded_title">14 new families, 22 handovers</string>
     <string name="downloaded_sub">From Hamza, Ayesha and Shahzad · 10:44</string>
@@ -505,4 +496,21 @@
     <string name="one_urgent">1 new urgent case</string>
     <string name="stock_count">%1$d / %2$d</string>
     <string name="given_count">%1$d given</string>
+    <string name="you_offline">You are offline</string>
+    <string name="offline_sub">Records are saved on this phone and upload by themselves.</string>
+    <string name="all_uploaded">Everything is uploaded</string>
+    <string name="last_sync_at">Last sync at %1$s</string>
+    <string name="started_at">Started by itself at %1$s</string>
+    <string name="records_uploaded">%1$d of %2$d records uploaded</string>
+    <string name="photos_waiting">%1$d KB of photos waiting</string>
+    <string name="no_photos_waiting">No photos waiting</string>
+    <string name="nothing_to_upload">Nothing recorded on this phone yet.</string>
+    <string name="queue_family">Family · %1$s</string>
+    <string name="queue_handover">Handover · %1$s</string>
+    <string name="queue_with_photo">Token %1$s · with photo</string>
+    <string name="queue_photo_wifi">Token %1$s · photo waits for Wi-Fi</string>
+    <string name="uploading">Uploading</string>
+    <string name="down_title">%1$d new families, %2$d handovers</string>
+    <string name="down_sub">From %1$s · %2$s</string>
+    <string name="nothing_new">Nothing new from other volunteers yet.</string>
 </resources>

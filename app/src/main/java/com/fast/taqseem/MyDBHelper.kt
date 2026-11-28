@@ -419,13 +419,17 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
         return next
     }
 
-    fun getPendingFamily(): Family? {
+    fun getPendingFamily(withPhotos: Boolean): Family? {
+        var selection = MYDB.FAMILIES_TABLE.COLUMN_SYNCED + "=0"
+        if (withPhotos) {
+            selection = selection + " OR (" + MYDB.FAMILIES_TABLE.COLUMN_PHOTO + "<>'' AND " + MYDB.FAMILIES_TABLE.COLUMN_PHOTO_URL + "='')"
+        }
         var db = readableDatabase
         var cursor = db.query(
             MYDB.FAMILIES_TABLE.TABLE_NAME,
             null,
-            MYDB.FAMILIES_TABLE.COLUMN_SYNCED + "=?",
-            arrayOf("0"),
+            selection,
+            null,
             null, null,
             MYDB.FAMILIES_TABLE.COLUMN_ID,
             "1")
@@ -614,13 +618,17 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
         return handover
     }
 
-    fun getPendingHandover(): Handover? {
+    fun getPendingHandover(withPhotos: Boolean): Handover? {
+        var selection = MYDB.HANDOVERS_TABLE.COLUMN_SYNCED + "=0"
+        if (withPhotos) {
+            selection = selection + " OR (" + MYDB.HANDOVERS_TABLE.COLUMN_PHOTO + "<>'' AND " + MYDB.HANDOVERS_TABLE.COLUMN_PHOTO_URL + "='')"
+        }
         var db = readableDatabase
         var cursor = db.query(
             MYDB.HANDOVERS_TABLE.TABLE_NAME,
             null,
-            MYDB.HANDOVERS_TABLE.COLUMN_SYNCED + "=?",
-            arrayOf("0"),
+            selection,
+            null,
             null, null,
             MYDB.HANDOVERS_TABLE.COLUMN_ID,
             "1")
@@ -820,5 +828,32 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
         }
         cursor.close()
         return count
+    }
+
+    fun photoWaitingUids(): ArrayList<String> {
+        var uids = ArrayList<String>()
+        var db = readableDatabase
+        var cursor = db.rawQuery("SELECT uid FROM families WHERE photo<>'' AND photo_url='' UNION SELECT uid FROM handovers WHERE photo<>'' AND photo_url=''", null)
+        while (cursor.moveToNext()) {
+            uids.add(cursor.getString(0))
+        }
+        cursor.close()
+        return uids
+    }
+
+    fun photoWaitingBytes(): Int {
+        var db = readableDatabase
+        var total = 0
+        var cursor = db.rawQuery("SELECT SUM(LENGTH(photo)) FROM families WHERE photo<>'' AND photo_url=''", null)
+        if (cursor.moveToFirst() && !cursor.isNull(0)) {
+            total = total + cursor.getInt(0)
+        }
+        cursor.close()
+        cursor = db.rawQuery("SELECT SUM(LENGTH(photo)) FROM handovers WHERE photo<>'' AND photo_url=''", null)
+        if (cursor.moveToFirst() && !cursor.isNull(0)) {
+            total = total + cursor.getInt(0)
+        }
+        cursor.close()
+        return total * 3 / 4
     }
 }

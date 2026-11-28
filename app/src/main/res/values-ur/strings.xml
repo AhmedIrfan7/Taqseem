@@ -319,13 +319,6 @@
     <string name="records_progress">7 میں سے 3 ریکارڈ</string>
     <string name="size_progress">4.2 میں سے 1.8 ایم بی</string>
     <string name="upload_queue">اپ لوڈ کی قطار</string>
-    <string name="queue1_title">خاندان · زبیدہ بی بی</string>
-    <string name="queue1_sub">ٹوکن 042 · تصویر کے ساتھ</string>
-    <string name="queue2_title">تصویر · راشن بیگ کی حوالگی</string>
-    <string name="queue3_title">حوالگی · محمد اسلم</string>
-    <string name="queue3_sub">خیمہ، صفائی کی کٹ</string>
-    <string name="queue4_title">خاندان · غلام رسول</string>
-    <string name="queue4_sub">ٹوکن 040 · تصویر کے ساتھ</string>
     <string name="from_other_volunteers">دوسرے رضاکاروں سے</string>
     <string name="downloaded_title">14 نئے خاندان، 22 حوالگیاں</string>
     <string name="downloaded_sub">حمزہ، عائشہ اور شہزاد سے · 10:44</string>
@@ -453,4 +446,21 @@
     <string name="one_urgent">1 نیا فوری کیس</string>
     <string name="stock_count">%1$d / %2$d</string>
     <string name="given_count">%1$d دیے گئے</string>
+    <string name="you_offline">آپ آف لائن ہیں</string>
+    <string name="offline_sub">ریکارڈ اس فون پر محفوظ ہیں اور خود اپ لوڈ ہو جائیں گے۔</string>
+    <string name="all_uploaded">سب کچھ اپ لوڈ ہو گیا</string>
+    <string name="last_sync_at">آخری ہم آہنگی %1$s</string>
+    <string name="started_at">%1$s پر خود شروع ہوا</string>
+    <string name="records_uploaded">%2$d میں سے %1$d ریکارڈ اپ لوڈ</string>
+    <string name="photos_waiting">%1$d KB تصاویر باقی</string>
+    <string name="no_photos_waiting">کوئی تصویر باقی نہیں</string>
+    <string name="nothing_to_upload">اس فون پر ابھی کچھ درج نہیں ہوا۔</string>
+    <string name="queue_family">خاندان · %1$s</string>
+    <string name="queue_handover">حوالگی · %1$s</string>
+    <string name="queue_with_photo">ٹوکن %1$s · تصویر کے ساتھ</string>
+    <string name="queue_photo_wifi">ٹوکن %1$s · تصویر وائی فائی کا انتظار کر رہی ہے</string>
+    <string name="uploading">اپ لوڈ ہو رہا ہے</string>
+    <string name="down_title">%1$d نئے خاندان، %2$d حوالگیاں</string>
+    <string name="down_sub">%1$s سے · %2$s</string>
+    <string name="nothing_new">دوسرے رضاکاروں سے ابھی کچھ نیا نہیں آیا۔</string>
 </resources>

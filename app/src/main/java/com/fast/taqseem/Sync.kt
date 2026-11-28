@@ -1,6 +1,8 @@
 package com.fast.taqseem
 
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.os.Handler
 import android.os.Looper
 import com.android.volley.Request
@@ -11,6 +13,9 @@ import org.json.JSONObject
 
 var syncing = false
 var online = true
+var syncStartedAt = 0L
+var newFamilies = 0
+var newNames = ""
 var syncHandler = Handler(Looper.getMainLooper())
 var syncLoop: Runnable? = null
 
@@ -34,7 +39,29 @@ fun syncNow(c: Context) {
         return
     }
     syncing = true
+    syncStartedAt = System.currentTimeMillis()
     uploadFamilies(c.applicationContext)
+}
+
+fun onWifi(c: Context): Boolean {
+    var cm = c.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+    var caps = cm.getNetworkCapabilities(cm.activeNetwork)
+    return caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
+}
+
+fun photosAllowed(c: Context): Boolean {
+    var prefs = c.getSharedPreferences("taqseem", Context.MODE_PRIVATE)
+    return prefs.getBoolean("photosOnData", true) || onWifi(c)
+}
+
+fun addName(names: String, name: String): String {
+    if (name.isEmpty() || names.split(",").contains(name)) {
+        return names
+    }
+    if (names.isEmpty()) {
+        return name
+    }
+    return names + "," + name
 }
 
 fun stopSync(reached: Boolean) {
@@ -52,7 +79,8 @@ fun finishSync(c: Context) {
 
 fun uploadFamilies(c: Context) {
     var db = MyDBHelper(c)
-    var family = db.getPendingFamily()
+    var withPhotos = photosAllowed(c)
+    var family = db.getPendingFamily(withPhotos)
     db.close()
     if (family == null) {
         uploadHandovers(c)
@@ -66,7 +94,8 @@ fun uploadFamilies(c: Context) {
         Response.Listener { response ->
             try {
                 var obj = JSONObject(response)
-                if (obj.getInt("status") == 1) {
+                var sentPhoto = withPhotos && pending.photoUrl.isEmpty() && pending.photo.isNotEmpty()
+                if (obj.getInt("status") == 1 && (!sentPhoto || obj.getString("photo_url").isNotEmpty())) {
                     var db2 = MyDBHelper(c)
                     db2.markFamilySynced(pending.uid, obj.getString("photo_url"))
                     db2.close()
@@ -96,7 +125,7 @@ fun uploadFamilies(c: Context) {
             params["urgency"] = pending.urgency
             params["added_by"] = pending.addedBy.toString()
             params["created_at"] = pending.createdAt.toString()
-            if (pending.photoUrl.isEmpty()) {
+            if (withPhotos && pending.photoUrl.isEmpty()) {
                 params["photo"] = pending.photo
             } else {
                 params["photo"] = ""
@@ -144,6 +173,15 @@ fun downloadFamilies(c: Context) {
                     families.add(family)
                 }
                 var db = MyDBHelper(c)
+                newFamilies = 0
+                newNames = ""
+                var userId = prefs.getInt("userId", 0)
+                for (family in families) {
+                    if (family.addedBy != userId && db.familySynced(family.uid) == -1) {
+                        newFamilies = newFamilies + 1
+                        newNames = addName(newNames, family.addedByName)
+                    }
+                }
                 db.saveServerFamilies(driveId, families)
                 db.close()
                 downloadHandovers(c)
@@ -156,8 +194,13 @@ fun downloadFamilies(c: Context) {
         }
     ) {
         override fun getParams(): MutableMap<String, String> {
+            var db = MyDBHelper(c)
+            var pendingCount = db.countPending()
+            db.close()
             var params = HashMap<String, String>()
             params["drive_id"] = driveId.toString()
+            params["user_id"] = prefs.getInt("userId", 0).toString()
+            params["pending"] = pendingCount.toString()
             return params
         }
     }
@@ -166,7 +209,8 @@ fun downloadFamilies(c: Context) {
 
 fun uploadHandovers(c: Context) {
     var db = MyDBHelper(c)
-    var handover = db.getPendingHandover()
+    var withPhotos = photosAllowed(c)
+    var handover = db.getPendingHandover(withPhotos)
     var items = ArrayList<HandoverItem>()
     if (handover != null) {
         items = db.getHandoverItems(handover.uid)
@@ -193,7 +237,8 @@ fun uploadHandovers(c: Context) {
         Response.Listener { response ->
             try {
                 var obj = JSONObject(response)
-                if (obj.getInt("status") == 1) {
+                var sentPhoto = withPhotos && pending.photoUrl.isEmpty() && pending.photo.isNotEmpty()
+                if (obj.getInt("status") == 1 && (!sentPhoto || obj.getString("photo_url").isNotEmpty())) {
                     var db2 = MyDBHelper(c)
                     db2.markHandoverSynced(pending.uid, obj.getString("photo_url"))
                     db2.close()
@@ -217,7 +262,7 @@ fun uploadHandovers(c: Context) {
             params["given_by"] = pending.givenBy.toString()
             params["created_at"] = pending.createdAt.toString()
             params["items"] = list.toString()
-            if (pending.photoUrl.isEmpty()) {
+            if (withPhotos && pending.photoUrl.isEmpty()) {
                 params["photo"] = pending.photo
             } else {
                 params["photo"] = ""
@@ -261,8 +306,26 @@ fun downloadHandovers(c: Context) {
                     }
                 }
                 var db = MyDBHelper(c)
+                var newHandovers = 0
+                var names = newNames
+                var userId = prefs.getInt("userId", 0)
+                for (handover in handovers) {
+                    if (handover.givenBy != userId && db.handoverSynced(handover.uid) == -1) {
+                        newHandovers = newHandovers + 1
+                        names = addName(names, handover.givenByName)
+                    }
+                }
                 db.saveServerHandovers(driveId, handovers, items)
                 db.close()
+
+                if (newFamilies + newHandovers > 0) {
+                    var editor = prefs.edit()
+                    editor.putInt("downFamilies", newFamilies)
+                    editor.putInt("downHandovers", newHandovers)
+                    editor.putString("downNames", names)
+                    editor.putLong("downTime", System.currentTimeMillis())
+                    editor.commit()
+                }
                 checkTokens(c)
             } catch (e: Exception) {
                 stopSync(true)

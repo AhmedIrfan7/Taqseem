@@ -434,4 +434,11 @@
     <string name="date_range">%1$s سے %2$s</string>
     <string name="error_tokens_used">آپ کے فون کو دیے گئے تمام ٹوکن نمبر استعمال ہو چکے ہیں۔ مزید کے لیے انٹرنیٹ سے جڑیں۔</string>
     <string name="error_save">اس فون پر محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
+    <string name="families_in_drive_count">%2$s میں %1$d</string>
+    <string name="chip_all_count">سب %1$d</string>
+    <string name="chip_urgent_count">فوری %1$d</string>
+    <string name="chip_not_served_count">امداد باقی %1$d</string>
+    <string name="chip_partly_count">جزوی امداد %1$d</string>
+    <string name="no_families">ابھی کوئی خاندان نہیں۔ پہلا خاندان شامل کرنے کے لیے رجسٹر دبائیں۔</string>
+    <string name="no_match">کوئی خاندان نہیں ملا۔</string>
 </resources>

@@ -38,7 +38,7 @@ class FamilyAdapter(var ls: ArrayList<Family>, var c: Context) : RecyclerView.Ad
         holder.token.text = family.token
         holder.name.text = family.name
         holder.cnic.text = family.cnic.substring(0, 6) + "•••••••" + family.cnic.substring(13)
-        holder.areaMembers.text = c.getString(R.string.area_members, areaName(c, family.area), family.members)
+        holder.areaMembers.text = c.getString(R.string.area_members, family.area, family.members)
 
         if (family.urgency == "critical") {
             holder.urgencyTag.visibility = View.VISIBLE
@@ -78,6 +78,7 @@ class FamilyAdapter(var ls: ArrayList<Family>, var c: Context) : RecyclerView.Ad
 
         holder.row.setOnClickListener {
             var intent = Intent(c, FamilyDetailActivity::class.java)
+            intent.putExtra("uid", family.uid)
             intent.putExtra("token", family.token)
             c.startActivity(intent)
         }

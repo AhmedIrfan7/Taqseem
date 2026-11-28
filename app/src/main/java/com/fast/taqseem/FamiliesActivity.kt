@@ -2,6 +2,9 @@ package com.fast.taqseem
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -12,35 +15,31 @@ import androidx.recyclerview.widget.RecyclerView
 
 class FamiliesActivity : AppCompatActivity() {
 
+    lateinit var db: MyDBHelper
     var all = ArrayList<Family>()
     var shown = ArrayList<Family>()
+    var chip = 0
+    var filterTokens: ArrayList<String>? = null
     lateinit var adapter: FamilyAdapter
     lateinit var chips: Array<TextView>
     lateinit var sortLabel: TextView
+    lateinit var driveInfo: TextView
+    lateinit var emptyText: TextView
+
+    var handler = Handler(Looper.getMainLooper())
+    var refresh = object : Runnable {
+        override fun run() {
+            reload()
+            handler.postDelayed(this, 5000)
+        }
+    }
 
     var filterLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_OK) {
-            var tokens = it.data?.getStringArrayListExtra("tokens")
-            var sortName = it.data?.getStringExtra("sortName")
-
-            for (chip in chips) {
-                chip.setBackgroundResource(R.drawable.bg_chip)
-                chip.setTextColor(getColor(R.color.text_dark))
-                chip.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0)
-            }
-
-            shown.clear()
-            if (tokens != null) {
-                for (token in tokens) {
-                    for (family in all) {
-                        if (family.token == token) {
-                            shown.add(family)
-                        }
-                    }
-                }
-            }
-            adapter.notifyDataSetChanged()
-            sortLabel.text = sortName
+            filterTokens = it.data?.getStringArrayListExtra("tokens")
+            chip = -1
+            sortLabel.text = it.data?.getStringExtra("sortName")
+            showList()
         }
     }
 
@@ -55,6 +54,8 @@ class FamiliesActivity : AppCompatActivity() {
         var registerBtn = findViewById<LinearLayout>(R.id.registerBtn)
         var more = findViewById<ImageView>(R.id.more)
         sortLabel = findViewById(R.id.sortLabel)
+        driveInfo = findViewById(R.id.driveInfo)
+        emptyText = findViewById(R.id.emptyText)
         var navHome = findViewById<LinearLayout>(R.id.navHome)
         var navHandover = findViewById<LinearLayout>(R.id.navHandover)
         var navMore = findViewById<LinearLayout>(R.id.navMore)
@@ -66,20 +67,12 @@ class FamiliesActivity : AppCompatActivity() {
             findViewById<TextView>(R.id.chipPartly)
         )
 
-        all = getSampleFamilies()
-
-        for (family in all) {
-            shown.add(family)
-        }
-
+        db = MyDBHelper(this)
         adapter = FamilyAdapter(shown, this)
         rv.layoutManager = LinearLayoutManager(this)
         rv.adapter = adapter
 
-        var filter = intent.getIntExtra("filter", 0)
-        if (filter > 0) {
-            selectChip(filter)
-        }
+        chip = intent.getIntExtra("filter", 0)
 
         chips[0].setOnClickListener {
             selectChip(0)
@@ -135,9 +128,57 @@ class FamiliesActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        handler.post(refresh)
+    }
+
+    override fun onPause() {
+        handler.removeCallbacks(refresh)
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        db.close()
+        super.onDestroy()
+    }
+
+    fun reload() {
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        all.clear()
+        all.addAll(db.getFamilies(prefs.getInt("driveId", 0)))
+        driveInfo.text = getString(R.string.families_in_drive_count, all.size, prefs.getString("driveName", ""))
+
+        var urgent = 0
+        var notServed = 0
+        var partly = 0
+        for (family in all) {
+            if (family.urgency != "normal") {
+                urgent = urgent + 1
+            }
+            if (family.status == "waiting") {
+                notServed = notServed + 1
+            } else if (family.status == "partly") {
+                partly = partly + 1
+            }
+        }
+        chips[0].text = getString(R.string.chip_all_count, all.size)
+        chips[1].text = getString(R.string.chip_urgent_count, urgent)
+        chips[2].text = getString(R.string.chip_not_served_count, notServed)
+        chips[3].text = getString(R.string.chip_partly_count, partly)
+        showList()
+    }
+
     fun selectChip(index: Int) {
+        chip = index
+        filterTokens = null
+        sortLabel.text = getString(R.string.newest_first)
+        showList()
+    }
+
+    fun showList() {
         for (i in 0..3) {
-            if (i == index) {
+            if (i == chip) {
                 chips[i].setBackgroundResource(R.drawable.bg_chip_on)
                 chips[i].setTextColor(getColor(R.color.white))
                 chips[i].setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check_white, 0, 0, 0)
@@ -149,17 +190,38 @@ class FamiliesActivity : AppCompatActivity() {
         }
 
         shown.clear()
-        for (family in all) {
-            if (index == 0) {
-                shown.add(family)
-            } else if (index == 1 && family.urgency != "normal") {
-                shown.add(family)
-            } else if (index == 2 && family.status == "waiting") {
-                shown.add(family)
-            } else if (index == 3 && family.status == "partly") {
-                shown.add(family)
+        var tokens = filterTokens
+        if (tokens != null) {
+            for (token in tokens) {
+                for (family in all) {
+                    if (family.token == token) {
+                        shown.add(family)
+                    }
+                }
+            }
+        } else {
+            for (family in all) {
+                if (chip == 0) {
+                    shown.add(family)
+                } else if (chip == 1 && family.urgency != "normal") {
+                    shown.add(family)
+                } else if (chip == 2 && family.status == "waiting") {
+                    shown.add(family)
+                } else if (chip == 3 && family.status == "partly") {
+                    shown.add(family)
+                }
             }
         }
         adapter.notifyDataSetChanged()
+
+        if (all.size == 0) {
+            emptyText.text = getString(R.string.no_families)
+            emptyText.visibility = View.VISIBLE
+        } else if (shown.size == 0) {
+            emptyText.text = getString(R.string.no_match)
+            emptyText.visibility = View.VISIBLE
+        } else {
+            emptyText.visibility = View.GONE
+        }
     }
 }

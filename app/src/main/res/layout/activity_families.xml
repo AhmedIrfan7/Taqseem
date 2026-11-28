@@ -36,6 +36,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/driveInfo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
@@ -379,6 +380,21 @@
         android:paddingTop="10dp"
         android:paddingEnd="16dp"
         android:paddingBottom="84dp" />
+
+    <TextView
+        android:id="@+id/emptyText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/topPart"
+        android:layout_marginTop="40dp"
+        android:gravity="center"
+        android:lineSpacingExtra="3dp"
+        android:paddingEnd="32dp"
+        android:paddingStart="32dp"
+        android:text="@string/no_families"
+        android:textColor="@color/text_gray"
+        android:textSize="15sp"
+        android:visibility="gone" />
 
     <LinearLayout
         android:id="@+id/registerBtn"

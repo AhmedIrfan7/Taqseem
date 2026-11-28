@@ -191,6 +191,7 @@ class RegisterNeedsActivity : AppCompatActivity() {
                         var editor = prefs.edit()
                         editor.putString("lastArea", family.area)
                         editor.commit()
+                        syncNow(this)
 
                         var next = Intent(this, TokenIssuedActivity::class.java)
                         next.putExtra("uid", family.uid)

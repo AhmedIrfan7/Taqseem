@@ -12,6 +12,8 @@ class VolunteerHomeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_volunteer_home)
 
+        startAutoSync(this)
+
         var userName = findViewById<TextView>(R.id.userName)
         var driveSwitch = findViewById<LinearLayout>(R.id.driveSwitch)
         var bell = findViewById<RelativeLayout>(R.id.bell)

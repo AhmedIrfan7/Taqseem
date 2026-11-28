@@ -376,4 +376,91 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
         cursor.close()
         return next
     }
+
+    fun getPendingFamily(): Family? {
+        var db = readableDatabase
+        var cursor = db.query(
+            MYDB.FAMILIES_TABLE.TABLE_NAME,
+            null,
+            MYDB.FAMILIES_TABLE.COLUMN_SYNCED + "=?",
+            arrayOf("0"),
+            null, null,
+            MYDB.FAMILIES_TABLE.COLUMN_ID,
+            "1")
+        var family: Family? = null
+        if (cursor.moveToFirst()) {
+            family = readFamily(cursor)
+        }
+        cursor.close()
+        return family
+    }
+
+    fun markFamilySynced(uid: String, photoUrl: String) {
+        var db = writableDatabase
+        var cv = ContentValues()
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_SYNCED, 1)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_PHOTO_URL, photoUrl)
+        db.update(MYDB.FAMILIES_TABLE.TABLE_NAME, cv, MYDB.FAMILIES_TABLE.COLUMN_UID + "=?", arrayOf(uid))
+    }
+
+    fun familySynced(uid: String): Int {
+        var db = readableDatabase
+        var cursor = db.rawQuery("SELECT " + MYDB.FAMILIES_TABLE.COLUMN_SYNCED + " FROM " + MYDB.FAMILIES_TABLE.TABLE_NAME
+                + " WHERE " + MYDB.FAMILIES_TABLE.COLUMN_UID + "=?", arrayOf(uid))
+        var synced = -1
+        if (cursor.moveToFirst()) {
+            synced = cursor.getInt(0)
+        }
+        cursor.close()
+        return synced
+    }
+
+    fun saveServerFamilies(driveId: Int, families: ArrayList<Family>) {
+        var serverUids = ArrayList<String>()
+        var db = writableDatabase
+        db.beginTransaction()
+        try {
+            for (family in families) {
+                serverUids.add(family.uid)
+                var synced = familySynced(family.uid)
+                if (synced == -1) {
+                    insertFamily(family)
+                } else if (synced == 1) {
+                    var cv = ContentValues()
+                    cv.put(MYDB.FAMILIES_TABLE.COLUMN_TOKEN, family.token.toInt())
+                    cv.put(MYDB.FAMILIES_TABLE.COLUMN_NAME, family.name)
+                    cv.put(MYDB.FAMILIES_TABLE.COLUMN_CNIC, family.cnic)
+                    cv.put(MYDB.FAMILIES_TABLE.COLUMN_PHONE, family.phone)
+                    cv.put(MYDB.FAMILIES_TABLE.COLUMN_AREA, family.area)
+                    cv.put(MYDB.FAMILIES_TABLE.COLUMN_MEMBERS, family.members)
+                    cv.put(MYDB.FAMILIES_TABLE.COLUMN_NEEDS, family.needs)
+                    cv.put(MYDB.FAMILIES_TABLE.COLUMN_URGENCY, family.urgency)
+                    cv.put(MYDB.FAMILIES_TABLE.COLUMN_PHOTO_URL, family.photoUrl)
+                    cv.put(MYDB.FAMILIES_TABLE.COLUMN_ADDED_BY_NAME, family.addedByName)
+                    db.update(MYDB.FAMILIES_TABLE.TABLE_NAME, cv, MYDB.FAMILIES_TABLE.COLUMN_UID + "=?", arrayOf(family.uid))
+                }
+            }
+            for (local in getFamilies(driveId)) {
+                if (local.uploaded && !serverUids.contains(local.uid)) {
+                    deleteFamily(local.uid)
+                }
+            }
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    fun deleteFamily(uid: String) {
+        var db = writableDatabase
+        db.delete(MYDB.FAMILIES_TABLE.TABLE_NAME, MYDB.FAMILIES_TABLE.COLUMN_UID + "=?", arrayOf(uid))
+    }
+
+    fun updateTokens(driveId: Int, start: Int, end: Int) {
+        var db = writableDatabase
+        var cv = ContentValues()
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_TOKEN_START, start)
+        cv.put(MYDB.DRIVES_TABLE.COLUMN_TOKEN_END, end)
+        db.update(MYDB.DRIVES_TABLE.TABLE_NAME, cv, MYDB.DRIVES_TABLE.COLUMN_ID + "=?", arrayOf(driveId.toString()))
+    }
 }

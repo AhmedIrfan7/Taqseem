@@ -11,6 +11,8 @@ class DashboardActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_dashboard)
 
+        startAutoSync(this)
+
         var navFamilies = findViewById<LinearLayout>(R.id.navFamilies)
         var bell = findViewById<RelativeLayout>(R.id.bell)
         var navMore = findViewById<LinearLayout>(R.id.navMore)

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -40,6 +41,13 @@ class RegisterFamilyActivity : AppCompatActivity() {
         var membersPlus = findViewById<ImageView>(R.id.membersPlus)
         var membersCount = findViewById<TextView>(R.id.membersCount)
         var nextBtn = findViewById<TextView>(R.id.nextBtn)
+        var offlineBanner = findViewById<LinearLayout>(R.id.offlineBanner)
+
+        if (online) {
+            offlineBanner.visibility = View.GONE
+        } else {
+            offlineBanner.visibility = View.VISIBLE
+        }
 
         db = MyDBHelper(this)
         var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)

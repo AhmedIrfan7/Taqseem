@@ -1,0 +1,75 @@
+<?php
+include "conn.php";
+
+$uid=mysqli_real_escape_string($conn, $_POST["uid"]);
+$drive_id=intval($_POST["drive_id"]);
+$token=intval($_POST["token"]);
+$name=mysqli_real_escape_string($conn, trim($_POST["name"]));
+$cnic=mysqli_real_escape_string($conn, $_POST["cnic"]);
+$phone=mysqli_real_escape_string($conn, $_POST["phone"]);
+$area=mysqli_real_escape_string($conn, trim($_POST["area"]));
+$members=intval($_POST["members"]);
+$needs=mysqli_real_escape_string($conn, $_POST["needs"]);
+$urgency=mysqli_real_escape_string($conn, $_POST["urgency"]);
+$photo=$_POST["photo"];
+$added_by=intval($_POST["added_by"]);
+$created_at=intval($_POST["created_at"]);
+
+$res=array();
+
+if($uid=="" || $name=="" || $cnic=="")
+{
+    $res["status"]=0;
+    $res["msg"]="Failed to upload";
+    echo json_encode($res);
+    exit();
+}
+
+$path="";
+if($photo!="")
+{
+    $path="images/".uniqid().".jpg";
+    file_put_contents($path, base64_decode($photo));
+}
+
+$check=mysqli_query($conn, "SELECT * FROM `families` WHERE `uid` = '$uid'");
+if($check && mysqli_num_rows($check)>0)
+{
+    $old=mysqli_fetch_array($check);
+    if($path=="")
+    {
+        $path=$old['photo'];
+    }
+    else if($old['photo']!="" && file_exists($old['photo']))
+    {
+        unlink($old['photo']);
+    }
+    $query="UPDATE `families` SET `token` = '$token', `name` = '$name', `cnic` = '$cnic', `phone` = '$phone', `area` = '$area', `members` = '$members', `needs` = '$needs', `urgency` = '$urgency', `photo` = '$path' WHERE `families`.`uid` = '$uid'";
+}
+else
+{
+    $query="INSERT INTO `families`(`uid`, `drive_id`, `token`, `name`, `cnic`, `phone`, `area`, `members`, `needs`, `urgency`, `photo`, `added_by`, `created_at`) VALUES ('$uid','$drive_id','$token','$name','$cnic','$phone','$area','$members','$needs','$urgency','$path','$added_by','$created_at')";
+}
+
+if(mysqli_query($conn, $query))
+    {
+        $res["status"]=1;
+        $res["photo_url"]="";
+        if($path!="")
+        {
+            $res["photo_url"]="http://".$_SERVER['HTTP_HOST']."/taqseem/".$path;
+        }
+        $res["msg"]="Successfully uploaded";
+    }
+    else{
+        if($photo!="" && file_exists($path))
+        {
+            unlink($path);
+        }
+        $res["status"]=0;
+        $res["msg"]="Failed to upload";
+    }
+
+    echo json_encode($res);
+
+?>

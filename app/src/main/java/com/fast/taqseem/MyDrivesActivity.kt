@@ -47,6 +47,7 @@ class MyDrivesActivity : AppCompatActivity() {
         setContentView(R.layout.activity_my_drives)
 
         db = MyDBHelper(this)
+        startAutoSync(this)
 
         var bell = findViewById<RelativeLayout>(R.id.bell)
         var newDriveBtn = findViewById<LinearLayout>(R.id.newDriveBtn)

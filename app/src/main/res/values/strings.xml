@@ -111,8 +111,6 @@
     <string name="area_hint">Tehsil, district</string>
     <string name="starts">Starts</string>
     <string name="ends">Ends</string>
-    <string name="start_date_hint">10 Nov 2026</string>
-    <string name="end_date_hint">20 Nov 2026</string>
     <string name="organisation">Organisation</string>
     <string name="optional">(optional)</string>
     <string name="organisation_hint">FAST Welfare Society</string>
@@ -125,13 +123,9 @@
     <string name="what_hand_out">What will you hand out?</string>
     <string name="tick_during_handover">Volunteers tick these during handover.</string>
     <string name="ration_bag">Ration bag</string>
-    <string name="ration_bag_stock">1 per family · 150 in stock</string>
     <string name="tent">Tent</string>
-    <string name="tent_stock">1 per family · 40 in stock</string>
     <string name="medicine_kit">Medicine kit</string>
-    <string name="medicine_kit_stock">1 per family · 60 in stock</string>
     <string name="hygiene_kit">Hygiene kit</string>
-    <string name="hygiene_kit_stock">1 per family · 80 in stock</string>
     <string name="blanket">Blanket</string>
     <string name="clothes">Clothes</string>
     <string name="water">Water</string>
@@ -140,14 +134,12 @@
     <string name="plus_clothes">+ Clothes</string>
     <string name="plus_water">+ Water</string>
     <string name="plus_baby_food">+ Baby food</string>
-    <string name="new_item_stock">1 per family · set stock later</string>
     <string name="add_another_item">Add another item</string>
     <string name="item_name_hint">Item name</string>
     <string name="add">Add</string>
     <string name="quick_add">Quick add</string>
     <string name="create_drive">Create drive</string>
     <string name="edit">Edit</string>
-    <string name="edit_item">%1$s can be changed until the drive starts.</string>
     <string name="drive_ready">Your drive is ready</string>
     <string name="drive_ready_body">Share this code with your volunteers. They enter it after signing up.</string>
     <string name="drive_code_caps">DRIVE CODE</string>
@@ -479,4 +471,15 @@
     <string name="error_email_taken">This email already has an account.</string>
     <string name="error_server">Can\'t reach the server. Check your internet and try again.</string>
     <string name="local_network_needed">Allow local network access so Taqseem can reach the server.</string>
+    <string name="pick_date">Pick a date</string>
+    <string name="item_info_stock">%1$d per family · %2$d in stock</string>
+    <string name="item_info_later">%1$d per family · set stock later</string>
+    <string name="per_family_label">Given to each family</string>
+    <string name="in_stock_label">In stock</string>
+    <string name="stock_hint">For example 150</string>
+    <string name="save_item">Save item</string>
+    <string name="remove_item">Remove this item</string>
+    <string name="error_no_items">Add at least one item to hand out.</string>
+    <string name="error_item_exists">This item is already in the list.</string>
+    <string name="share_drive_code">Join my relief drive on Taqseem. Drive code: %1$s</string>
 </resources>

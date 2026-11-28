@@ -97,8 +97,6 @@
     <string name="area_hint">تحصیل، ضلع</string>
     <string name="starts">شروع</string>
     <string name="ends">اختتام</string>
-    <string name="start_date_hint">10 نومبر 2026</string>
-    <string name="end_date_hint">20 نومبر 2026</string>
     <string name="organisation">تنظیم</string>
     <string name="optional">(اختیاری)</string>
     <string name="organisation_hint">فاسٹ ویلفیئر سوسائٹی</string>
@@ -111,13 +109,9 @@
     <string name="what_hand_out">آپ کیا تقسیم کریں گے؟</string>
     <string name="tick_during_handover">رضاکار حوالگی کے وقت ان پر نشان لگاتے ہیں۔</string>
     <string name="ration_bag">راشن بیگ</string>
-    <string name="ration_bag_stock">فی خاندان 1 · اسٹاک میں 150</string>
     <string name="tent">خیمہ</string>
-    <string name="tent_stock">فی خاندان 1 · اسٹاک میں 40</string>
     <string name="medicine_kit">دواؤں کی کٹ</string>
-    <string name="medicine_kit_stock">فی خاندان 1 · اسٹاک میں 60</string>
     <string name="hygiene_kit">صفائی کی کٹ</string>
-    <string name="hygiene_kit_stock">فی خاندان 1 · اسٹاک میں 80</string>
     <string name="blanket">کمبل</string>
     <string name="clothes">کپڑے</string>
     <string name="water">پانی</string>
@@ -126,14 +120,12 @@
     <string name="plus_clothes">+ کپڑے</string>
     <string name="plus_water">+ پانی</string>
     <string name="plus_baby_food">+ بچوں کی خوراک</string>
-    <string name="new_item_stock">فی خاندان 1 · اسٹاک بعد میں</string>
     <string name="add_another_item">ایک اور چیز شامل کریں</string>
     <string name="item_name_hint">چیز کا نام</string>
     <string name="add">شامل کریں</string>
     <string name="quick_add">جلدی شامل کریں</string>
     <string name="create_drive">مہم بنائیں</string>
     <string name="edit">تبدیل کریں</string>
-    <string name="edit_item">%1$s مہم شروع ہونے تک تبدیل ہو سکتا ہے۔</string>
     <string name="drive_ready">آپ کی مہم تیار ہے</string>
     <string name="drive_ready_body">یہ کوڈ اپنے رضاکاروں کو بھیجیں۔ وہ سائن اپ کے بعد اسے لکھیں گے۔</string>
     <string name="drive_code_caps">مہم کا کوڈ</string>
@@ -422,4 +414,15 @@
     <string name="error_email_taken">اس ای میل سے پہلے ہی اکاؤنٹ بنا ہوا ہے۔</string>
     <string name="error_server">سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔</string>
     <string name="local_network_needed">سرور تک پہنچنے کے لیے تقسیم کو لوکل نیٹ ورک کی اجازت دیں۔</string>
+    <string name="pick_date">تاریخ چنیں</string>
+    <string name="item_info_stock">فی خاندان %1$d · اسٹاک میں %2$d</string>
+    <string name="item_info_later">فی خاندان %1$d · اسٹاک بعد میں</string>
+    <string name="per_family_label">ہر خاندان کو</string>
+    <string name="in_stock_label">اسٹاک میں</string>
+    <string name="stock_hint">مثلاً 150</string>
+    <string name="save_item">محفوظ کریں</string>
+    <string name="remove_item">یہ چیز ہٹائیں</string>
+    <string name="error_no_items">تقسیم کے لیے کم از کم ایک چیز شامل کریں۔</string>
+    <string name="error_item_exists">یہ چیز پہلے سے فہرست میں ہے۔</string>
+    <string name="share_drive_code">تقسیم پر میری امدادی مہم میں شامل ہوں۔ مہم کا کوڈ: %1$s</string>
 </resources>

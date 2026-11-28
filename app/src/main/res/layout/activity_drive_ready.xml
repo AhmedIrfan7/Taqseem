@@ -83,16 +83,19 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/codeText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:letterSpacing="0.05"
                 android:text="@string/drive_code"
+                android:textDirection="ltr"
                 android:textColor="@color/white"
                 android:textSize="44sp"
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/driveNameText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"

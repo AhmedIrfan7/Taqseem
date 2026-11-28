@@ -16,20 +16,36 @@ class DriveReadyActivity : AppCompatActivity() {
         setContentView(R.layout.activity_drive_ready)
 
         var close = findViewById<ImageView>(R.id.close)
+        var codeText = findViewById<TextView>(R.id.codeText)
+        var driveNameText = findViewById<TextView>(R.id.driveNameText)
         var copyBtn = findViewById<LinearLayout>(R.id.copyBtn)
         var shareBtn = findViewById<LinearLayout>(R.id.shareBtn)
         var dashboardBtn = findViewById<TextView>(R.id.dashboardBtn)
 
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        var code = intent.getStringExtra("code")
+        var name = intent.getStringExtra("name")
+        if (code == null) {
+            code = prefs.getString("driveCode", "").toString()
+        }
+        if (name == null) {
+            name = prefs.getString("driveName", "").toString()
+        }
+
+        var shownCode = showCode(code)
+        codeText.text = shownCode
+        driveNameText.text = name
+
         copyBtn.setOnClickListener {
             var clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-            clipboard.setPrimaryClip(ClipData.newPlainText("code", getString(R.string.drive_code)))
+            clipboard.setPrimaryClip(ClipData.newPlainText("code", shownCode))
             Toast.makeText(this, getString(R.string.code_copied), Toast.LENGTH_SHORT).show()
         }
 
         shareBtn.setOnClickListener {
             var intent = Intent(Intent.ACTION_SEND)
             intent.setType("text/plain")
-            intent.putExtra(Intent.EXTRA_TEXT, getString(R.string.share_code_text))
+            intent.putExtra(Intent.EXTRA_TEXT, getString(R.string.share_drive_code, shownCode))
             startActivity(intent)
         }
 

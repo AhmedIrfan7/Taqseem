@@ -44,6 +44,10 @@
         <activity
             android:name=".NewDriveItemsActivity"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ItemSheetActivity"
+            android:theme="@style/Theme.Taqseem.Sheet"
+            android:windowSoftInputMode="adjustResize" />
         <activity android:name=".DriveReadyActivity" />
         <activity
             android:name=".VolunteerHomeActivity"

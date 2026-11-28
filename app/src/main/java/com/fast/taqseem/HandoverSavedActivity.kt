@@ -2,11 +2,11 @@ package com.fast.taqseem
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.View
 import android.widget.ImageView
-import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 
 class HandoverSavedActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,33 +18,26 @@ class HandoverSavedActivity : AppCompatActivity() {
         var nextFamilyBtn = findViewById<TextView>(R.id.nextFamilyBtn)
         var doneBtn = findViewById<TextView>(R.id.doneBtn)
 
+        var givenList = findViewById<RecyclerView>(R.id.givenList)
+        var photoTime = findViewById<TextView>(R.id.photoTime)
+
         var token = intent.getStringExtra("token")
         var name = intent.getStringExtra("name")
         subtitle.text = getString(R.string.token_and_name, token, name)
 
-        var blocks = arrayOf(
-            findViewById<LinearLayout>(R.id.tentBlock),
-            findViewById<LinearLayout>(R.id.hygieneBlock),
-            findViewById<LinearLayout>(R.id.rationBlock),
-            findViewById<LinearLayout>(R.id.medicineBlock)
-        )
-        var qtys = arrayOf(
-            findViewById<TextView>(R.id.tentQty),
-            findViewById<TextView>(R.id.hygieneQty),
-            findViewById<TextView>(R.id.rationQty),
-            findViewById<TextView>(R.id.medicineQty)
-        )
-        var keys = arrayOf("tent", "hygiene", "ration", "medicine")
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        var db = MyDBHelper(this)
+        var uid = intent.getStringExtra("uid").toString()
+        var given = db.getHandoverItems(uid)
+        var items = db.getItems(prefs.getInt("driveId", 0))
+        var handover = db.getHandover(uid)
+        db.close()
 
-        for (i in 0..3) {
-            var qty = intent.getIntExtra(keys[i], 0)
-            if (qty > 0) {
-                blocks[i].visibility = View.VISIBLE
-                qtys[i].text = getString(R.string.times_qty, qty)
-            } else {
-                blocks[i].visibility = View.GONE
-            }
+        if (handover != null) {
+            photoTime.text = showClock(this, handover.createdAt)
         }
+        givenList.layoutManager = LinearLayoutManager(this)
+        givenList.adapter = GivenItemAdapter(given, items, this)
 
         nextFamilyBtn.setOnClickListener {
             var intent = Intent(this, HandoutActivity::class.java)

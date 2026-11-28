@@ -498,4 +498,9 @@
     <string name="chip_partly_count">Partly served %1$d</string>
     <string name="no_families">No families yet. Tap Register to add the first family.</string>
     <string name="no_match">No families match.</string>
+    <string name="received_warning">Already received on %1$s by %2$s. Give again only if the coordinator approves.</string>
+    <string name="record_when">%1$s · by %2$s</string>
+    <string name="item_info_left">%1$d per family · %2$d left</string>
+    <string name="item_info_plain">%1$d per family</string>
+    <string name="family_not_found">This family is not on this phone yet.</string>
 </resources>

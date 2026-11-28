@@ -13,6 +13,10 @@ import androidx.core.widget.doAfterTextChanged
 
 class HandoutActivity : AppCompatActivity() {
 
+    lateinit var db: MyDBHelper
+    lateinit var cnicInput: EditText
+    lateinit var nameInput: EditText
+    var tab = 0
     var all = ArrayList<Family>()
     var token = ""
     var found: Family? = null
@@ -28,7 +32,8 @@ class HandoutActivity : AppCompatActivity() {
     var itemsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_OK) {
             token = ""
-            showToken()
+            cnicInput.setText("")
+            nameInput.setText("")
         }
     }
 
@@ -42,8 +47,8 @@ class HandoutActivity : AppCompatActivity() {
         var tabName = findViewById<TextView>(R.id.tabName)
         var tokenBox = findViewById<LinearLayout>(R.id.tokenBox)
         var numberPad = findViewById<LinearLayout>(R.id.numberPad)
-        var cnicInput = findViewById<EditText>(R.id.cnicInput)
-        var nameInput = findViewById<EditText>(R.id.nameInput)
+        cnicInput = findViewById(R.id.cnicInput)
+        nameInput = findViewById(R.id.nameInput)
         var keyClear = findViewById<TextView>(R.id.keyClear)
         var keyBack = findViewById<ImageView>(R.id.keyBack)
         tokenDisplay = findViewById(R.id.tokenDisplay)
@@ -55,7 +60,7 @@ class HandoutActivity : AppCompatActivity() {
         notFound = findViewById(R.id.notFound)
         continueBtn = findViewById(R.id.continueBtn)
 
-        all = getSampleFamilies()
+        db = MyDBHelper(this)
 
         var keys = arrayOf(
             findViewById<TextView>(R.id.key0),
@@ -72,7 +77,7 @@ class HandoutActivity : AppCompatActivity() {
 
         for (i in 0..9) {
             keys[i].setOnClickListener {
-                if (token.length < 3) {
+                if (token.length < 4) {
                     token = token + i
                     showToken()
                 }
@@ -94,6 +99,7 @@ class HandoutActivity : AppCompatActivity() {
         var tabs = arrayOf(tabToken, tabCnic, tabName)
         for (i in 0..2) {
             tabs[i].setOnClickListener {
+                tab = i
                 for (j in 0..2) {
                     if (i == j) {
                         tabs[j].setBackgroundResource(R.drawable.bg_round12)
@@ -136,6 +142,7 @@ class HandoutActivity : AppCompatActivity() {
             var family = found
             if (family != null) {
                 var intent = Intent(this, ChooseItemsActivity::class.java)
+                intent.putExtra("uid", family.uid)
                 intent.putExtra("token", family.token)
                 intent.putExtra("name", family.name)
                 itemsLauncher.launch(intent)
@@ -145,6 +152,24 @@ class HandoutActivity : AppCompatActivity() {
         back.setOnClickListener {
             finish()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        all = db.getFamilies(prefs.getInt("driveId", 0))
+        if (tab == 0) {
+            showToken()
+        } else if (tab == 1) {
+            findByCnic(cnicInput.text.toString())
+        } else {
+            findByName(nameInput.text.toString())
+        }
+    }
+
+    override fun onDestroy() {
+        db.close()
+        super.onDestroy()
     }
 
     fun showToken() {
@@ -157,14 +182,15 @@ class HandoutActivity : AppCompatActivity() {
         }
 
         var family: Family? = null
-        if (token.length == 3) {
+        if (token.length >= 3) {
+            var typed = showToken(token.toInt())
             for (f in all) {
-                if (f.token == token) {
+                if (f.token == typed) {
                     family = f
                 }
             }
         }
-        showFamily(family, token.length == 3)
+        showFamily(family, token.length >= 3)
     }
 
     fun findByCnic(text: String) {
@@ -209,7 +235,7 @@ class HandoutActivity : AppCompatActivity() {
             notFound.visibility = View.GONE
             foundToken.text = family.token
             foundName.text = family.name
-            foundInfo.text = getString(R.string.members_area, family.members, areaName(this, family.area))
+            foundInfo.text = getString(R.string.members_area, family.members, family.area)
 
             if (family.status == "served") {
                 foundStatus.text = getString(R.string.fully_served)

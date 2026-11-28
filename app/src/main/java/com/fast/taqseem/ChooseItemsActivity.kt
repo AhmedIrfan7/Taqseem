@@ -1,9 +1,10 @@
 package com.fast.taqseem
 
 import android.content.Intent
+import android.graphics.Bitmap
 import android.os.Bundle
+import android.util.Base64
 import android.view.View
-import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
@@ -11,15 +12,25 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import java.io.ByteArrayOutputStream
 
 class ChooseItemsActivity : AppCompatActivity() {
 
+    lateinit var db: MyDBHelper
     var hasPhoto = false
+    var photoText = ""
+    var familyUid = ""
     var token = ""
     var name = ""
-    var counts = arrayOf(1, 1, 1, 1)
-    lateinit var checks: Array<CheckBox>
-    lateinit var cards: Array<LinearLayout>
+    var items = ArrayList<Item>()
+    var checked = ArrayList<Boolean>()
+    var counts = ArrayList<Int>()
+    var reasons = ArrayList<String>()
+    var warnings = ArrayList<String>()
+    var infos = ArrayList<String>()
+    lateinit var adapter: ChooseItemAdapter
     lateinit var saveBtn: TextView
     lateinit var photoNote: LinearLayout
     lateinit var photo: ImageView
@@ -28,6 +39,9 @@ class ChooseItemsActivity : AppCompatActivity() {
 
     var cameraLauncher = registerForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap ->
         if (bitmap != null) {
+            var stream = ByteArrayOutputStream()
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 80, stream)
+            photoText = Base64.encodeToString(stream.toByteArray(), Base64.NO_WRAP)
             photo.setImageBitmap(bitmap)
             photo.visibility = View.VISIBLE
             retake.visibility = View.VISIBLE
@@ -39,14 +53,13 @@ class ChooseItemsActivity : AppCompatActivity() {
 
     var receivedLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_OK) {
-            var item = it.data?.getStringExtra("item")
-            var i = 2
-            if (item == "medicine") {
-                i = 3
+            var position = it.data?.getIntExtra("position", -1)
+            if (position != null && position >= 0 && position < items.size) {
+                checked[position] = true
+                reasons[position] = it.data?.getStringExtra("reason").toString()
+                adapter.notifyItemChanged(position)
+                updateSave()
             }
-            checks[i].isChecked = true
-            showCard(i)
-            updateSave()
         }
     }
 
@@ -57,89 +70,66 @@ class ChooseItemsActivity : AppCompatActivity() {
         var back = findViewById<ImageView>(R.id.back)
         var subtitle = findViewById<TextView>(R.id.subtitle)
         var photoBox = findViewById<RelativeLayout>(R.id.photoBox)
+        var itemsList = findViewById<RecyclerView>(R.id.itemsList)
         saveBtn = findViewById(R.id.saveBtn)
         photoNote = findViewById(R.id.photoNote)
         photo = findViewById(R.id.photo)
         photoHint = findViewById(R.id.photoHint)
         retake = findViewById(R.id.retake)
 
-        var tokenExtra = intent.getStringExtra("token")
-        var nameExtra = intent.getStringExtra("name")
-        if (tokenExtra != null) {
-            token = tokenExtra
+        db = MyDBHelper(this)
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        var driveId = prefs.getInt("driveId", 0)
+
+        var family: Family? = null
+        var uidExtra = intent.getStringExtra("uid")
+        if (uidExtra != null) {
+            family = db.getFamily(uidExtra)
         } else {
-            token = "041"
+            var tokenExtra = intent.getStringExtra("token")
+            for (f in db.getFamilies(driveId)) {
+                if (f.token == tokenExtra) {
+                    family = f
+                }
+            }
         }
-        if (nameExtra != null) {
-            name = nameExtra
-        } else {
-            name = "Muhammad Aslam"
+        if (family == null) {
+            Toast.makeText(this, getString(R.string.family_not_found), Toast.LENGTH_LONG).show()
+            finish()
+            return
         }
+        familyUid = family.uid
+        token = family.token
+        name = family.name
         subtitle.text = getString(R.string.token_and_name, token, name)
 
-        checks = arrayOf(
-            findViewById<CheckBox>(R.id.tentCheck),
-            findViewById<CheckBox>(R.id.hygieneCheck),
-            findViewById<CheckBox>(R.id.rationCheck),
-            findViewById<CheckBox>(R.id.medicineCheck)
-        )
-        cards = arrayOf(
-            findViewById<LinearLayout>(R.id.tentCard),
-            findViewById<LinearLayout>(R.id.hygieneCard),
-            findViewById<LinearLayout>(R.id.rationCard),
-            findViewById<LinearLayout>(R.id.medicineCard)
-        )
-        var minus = arrayOf(
-            findViewById<ImageView>(R.id.tentMinus),
-            findViewById<ImageView>(R.id.hygieneMinus),
-            findViewById<ImageView>(R.id.rationMinus),
-            findViewById<ImageView>(R.id.medicineMinus)
-        )
-        var plus = arrayOf(
-            findViewById<ImageView>(R.id.tentPlus),
-            findViewById<ImageView>(R.id.hygienePlus),
-            findViewById<ImageView>(R.id.rationPlus),
-            findViewById<ImageView>(R.id.medicinePlus)
-        )
-        var qty = arrayOf(
-            findViewById<TextView>(R.id.tentQty),
-            findViewById<TextView>(R.id.hygieneQty),
-            findViewById<TextView>(R.id.rationQty),
-            findViewById<TextView>(R.id.medicineQty)
-        )
-        for (i in 0..3) {
-            cards[i].setOnClickListener {
-                if (i >= 2 && !checks[i].isChecked) {
-                    var intent = Intent(this, AlreadyReceivedActivity::class.java)
-                    if (i == 2) {
-                        intent.putExtra("item", "ration")
-                    } else {
-                        intent.putExtra("item", "medicine")
-                    }
-                    intent.putExtra("token", token)
-                    intent.putExtra("name", name)
-                    receivedLauncher.launch(intent)
-                } else {
-                    checks[i].isChecked = !checks[i].isChecked
-                    showCard(i)
-                    updateSave()
-                }
+        items = db.getItems(driveId)
+        for (item in items) {
+            checked.add(false)
+            counts.add(item.perFamily)
+            reasons.add("")
+
+            var record = db.lastItemRecord(familyUid, item.id)
+            if (record == null) {
+                warnings.add("")
+            } else {
+                warnings.add(getString(R.string.received_warning, showTime(this, record.createdAt), record.givenByName))
             }
 
-            minus[i].setOnClickListener {
-                if (counts[i] > 1) {
-                    counts[i] = counts[i] - 1
-                    qty[i].text = counts[i].toString()
+            if (item.stock > 0) {
+                var left = item.stock - db.handedOut(driveId, item.id)
+                if (left < 0) {
+                    left = 0
                 }
-            }
-
-            plus[i].setOnClickListener {
-                if (counts[i] < 5) {
-                    counts[i] = counts[i] + 1
-                    qty[i].text = counts[i].toString()
-                }
+                infos.add(getString(R.string.item_info_left, item.perFamily, left))
+            } else {
+                infos.add(getString(R.string.item_info_plain, item.perFamily))
             }
         }
+
+        adapter = ChooseItemAdapter(items, this)
+        itemsList.layoutManager = LinearLayoutManager(this)
+        itemsList.adapter = adapter
 
         photoBox.setOnClickListener {
             cameraLauncher.launch(null)
@@ -155,19 +145,38 @@ class ChooseItemsActivity : AppCompatActivity() {
             } else if (!hasPhoto) {
                 Toast.makeText(this, getString(R.string.add_photo_to_save), Toast.LENGTH_SHORT).show()
             } else {
-                var intent = Intent(this, HandoverSavedActivity::class.java)
-                intent.putExtra("token", token)
-                intent.putExtra("name", name)
-                var keys = arrayOf("tent", "hygiene", "ration", "medicine")
-                for (i in 0..3) {
-                    if (checks[i].isChecked) {
-                        intent.putExtra(keys[i], counts[i])
-                    }
-                }
-                startActivity(intent)
+                saveBtn.isEnabled = false
+                var userId = prefs.getInt("userId", 0)
+                var handover = Handover()
+                handover.uid = userId.toString() + "-" + System.currentTimeMillis()
+                handover.driveId = driveId
+                handover.familyUid = familyUid
+                handover.photo = photoText
+                handover.givenBy = userId
+                handover.givenByName = prefs.getString("name", "").toString()
+                handover.createdAt = System.currentTimeMillis()
+                handover.uploaded = false
 
-                setResult(RESULT_OK)
-                finish()
+                if (db.insertHandover(handover) == -1L) {
+                    saveBtn.isEnabled = true
+                    Toast.makeText(this, getString(R.string.error_save), Toast.LENGTH_LONG).show()
+                } else {
+                    for (i in 0 until items.size) {
+                        if (checked[i]) {
+                            db.insertHandoverItem(HandoverItem(handover.uid, items[i].id, counts[i], reasons[i]))
+                        }
+                    }
+                    syncNow(this)
+
+                    var intent = Intent(this, HandoverSavedActivity::class.java)
+                    intent.putExtra("uid", handover.uid)
+                    intent.putExtra("token", token)
+                    intent.putExtra("name", name)
+                    startActivity(intent)
+
+                    setResult(RESULT_OK)
+                    finish()
+                }
             }
         }
 
@@ -178,26 +187,34 @@ class ChooseItemsActivity : AppCompatActivity() {
         updateSave()
     }
 
-    fun showCard(i: Int) {
-        if (i >= 2) {
-            if (checks[i].isChecked) {
-                cards[i].setBackgroundResource(R.drawable.bg_card_checked)
-            } else {
-                cards[i].setBackgroundResource(R.drawable.bg_card_warning)
-            }
+    override fun onDestroy() {
+        db.close()
+        super.onDestroy()
+    }
+
+    fun toggleItem(position: Int) {
+        if (!checked[position] && warnings[position].isNotEmpty()) {
+            var intent = Intent(this, AlreadyReceivedActivity::class.java)
+            intent.putExtra("position", position)
+            intent.putExtra("itemId", items[position].id)
+            intent.putExtra("familyUid", familyUid)
+            intent.putExtra("token", token)
+            intent.putExtra("name", name)
+            receivedLauncher.launch(intent)
         } else {
-            if (checks[i].isChecked) {
-                cards[i].setBackgroundResource(R.drawable.bg_card_checked)
-            } else {
-                cards[i].setBackgroundResource(R.drawable.bg_card)
+            checked[position] = !checked[position]
+            if (!checked[position]) {
+                reasons[position] = ""
             }
+            adapter.notifyItemChanged(position)
+            updateSave()
         }
     }
 
     fun countChecked(): Int {
         var count = 0
-        for (check in checks) {
-            if (check.isChecked) {
+        for (one in checked) {
+            if (one) {
                 count = count + 1
             }
         }

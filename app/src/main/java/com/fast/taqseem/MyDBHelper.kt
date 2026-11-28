@@ -327,6 +327,7 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
             } while (cursor.moveToNext())
         }
         cursor.close()
+        fillStatus(driveId, families)
         return families
     }
 
@@ -346,6 +347,7 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
             } while (cursor.moveToNext())
         }
         cursor.close()
+        fillStatus(driveId, families)
         return families
     }
 
@@ -363,6 +365,11 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
             family = readFamily(cursor)
         }
         cursor.close()
+        if (family != null) {
+            var list = ArrayList<Family>()
+            list.add(family)
+            fillStatus(family.driveId, list)
+        }
         return family
     }
 
@@ -481,5 +488,273 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
         cv.put(MYDB.DRIVES_TABLE.COLUMN_TOKEN_START, start)
         cv.put(MYDB.DRIVES_TABLE.COLUMN_TOKEN_END, end)
         db.update(MYDB.DRIVES_TABLE.TABLE_NAME, cv, MYDB.DRIVES_TABLE.COLUMN_ID + "=?", arrayOf(driveId.toString()))
+    }
+
+    fun fillStatus(driveId: Int, families: ArrayList<Family>) {
+        var itemCount = getItems(driveId).size
+        var uids = ArrayList<String>()
+        var counts = ArrayList<Int>()
+        var db = readableDatabase
+        var cursor = db.rawQuery("SELECT handovers.family_uid, COUNT(DISTINCT handover_items.item_id) FROM handovers, handover_items"
+                + " WHERE handover_items.handover_uid = handovers.uid AND handovers.drive_id = ? GROUP BY handovers.family_uid",
+            arrayOf(driveId.toString()))
+        while (cursor.moveToNext()) {
+            uids.add(cursor.getString(0))
+            counts.add(cursor.getInt(1))
+        }
+        cursor.close()
+
+        for (family in families) {
+            var got = 0
+            var index = uids.indexOf(family.uid)
+            if (index >= 0) {
+                got = counts[index]
+            }
+            if (got == 0) {
+                family.status = "waiting"
+            } else if (got >= itemCount) {
+                family.status = "served"
+            } else {
+                family.status = "partly"
+            }
+        }
+    }
+
+    fun insertHandover(handover: Handover): Long {
+        var db = writableDatabase
+        var cv = ContentValues()
+        cv.put(MYDB.HANDOVERS_TABLE.COLUMN_UID, handover.uid)
+        cv.put(MYDB.HANDOVERS_TABLE.COLUMN_DRIVE_ID, handover.driveId)
+        cv.put(MYDB.HANDOVERS_TABLE.COLUMN_FAMILY_UID, handover.familyUid)
+        cv.put(MYDB.HANDOVERS_TABLE.COLUMN_PHOTO, handover.photo)
+        cv.put(MYDB.HANDOVERS_TABLE.COLUMN_PHOTO_URL, handover.photoUrl)
+        cv.put(MYDB.HANDOVERS_TABLE.COLUMN_GIVEN_BY, handover.givenBy)
+        cv.put(MYDB.HANDOVERS_TABLE.COLUMN_GIVEN_BY_NAME, handover.givenByName)
+        cv.put(MYDB.HANDOVERS_TABLE.COLUMN_CREATED_AT, handover.createdAt)
+        if (handover.uploaded) {
+            cv.put(MYDB.HANDOVERS_TABLE.COLUMN_SYNCED, 1)
+        } else {
+            cv.put(MYDB.HANDOVERS_TABLE.COLUMN_SYNCED, 0)
+        }
+        return db.insert(MYDB.HANDOVERS_TABLE.TABLE_NAME, null, cv)
+    }
+
+    fun insertHandoverItem(item: HandoverItem) {
+        var db = writableDatabase
+        var cv = ContentValues()
+        cv.put(MYDB.HANDOVER_ITEMS_TABLE.COLUMN_HANDOVER_UID, item.handoverUid)
+        cv.put(MYDB.HANDOVER_ITEMS_TABLE.COLUMN_ITEM_ID, item.itemId)
+        cv.put(MYDB.HANDOVER_ITEMS_TABLE.COLUMN_QTY, item.qty)
+        cv.put(MYDB.HANDOVER_ITEMS_TABLE.COLUMN_REASON, item.reason)
+        db.insert(MYDB.HANDOVER_ITEMS_TABLE.TABLE_NAME, null, cv)
+    }
+
+    fun handoverColumns(): Array<String> {
+        return arrayOf(
+            MYDB.HANDOVERS_TABLE.COLUMN_ID,
+            MYDB.HANDOVERS_TABLE.COLUMN_UID,
+            MYDB.HANDOVERS_TABLE.COLUMN_DRIVE_ID,
+            MYDB.HANDOVERS_TABLE.COLUMN_FAMILY_UID,
+            MYDB.HANDOVERS_TABLE.COLUMN_PHOTO_URL,
+            MYDB.HANDOVERS_TABLE.COLUMN_GIVEN_BY,
+            MYDB.HANDOVERS_TABLE.COLUMN_GIVEN_BY_NAME,
+            MYDB.HANDOVERS_TABLE.COLUMN_CREATED_AT,
+            MYDB.HANDOVERS_TABLE.COLUMN_SYNCED
+        )
+    }
+
+    fun readHandover(cursor: Cursor): Handover {
+        var handover = Handover()
+        handover.id = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.HANDOVERS_TABLE.COLUMN_ID))
+        handover.uid = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.HANDOVERS_TABLE.COLUMN_UID))
+        handover.driveId = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.HANDOVERS_TABLE.COLUMN_DRIVE_ID))
+        handover.familyUid = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.HANDOVERS_TABLE.COLUMN_FAMILY_UID))
+        handover.photoUrl = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.HANDOVERS_TABLE.COLUMN_PHOTO_URL))
+        handover.givenBy = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.HANDOVERS_TABLE.COLUMN_GIVEN_BY))
+        handover.givenByName = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.HANDOVERS_TABLE.COLUMN_GIVEN_BY_NAME))
+        handover.createdAt = cursor.getLong(cursor.getColumnIndexOrThrow(MYDB.HANDOVERS_TABLE.COLUMN_CREATED_AT))
+        handover.uploaded = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.HANDOVERS_TABLE.COLUMN_SYNCED)) == 1
+        var photoIndex = cursor.getColumnIndex(MYDB.HANDOVERS_TABLE.COLUMN_PHOTO)
+        if (photoIndex >= 0 && !cursor.isNull(photoIndex)) {
+            handover.photo = cursor.getString(photoIndex)
+        }
+        return handover
+    }
+
+    fun getHandover(uid: String): Handover? {
+        var db = readableDatabase
+        var cursor = db.query(
+            MYDB.HANDOVERS_TABLE.TABLE_NAME,
+            null,
+            MYDB.HANDOVERS_TABLE.COLUMN_UID + "=?",
+            arrayOf(uid),
+            null, null,
+            null)
+        var handover: Handover? = null
+        if (cursor.moveToFirst()) {
+            handover = readHandover(cursor)
+        }
+        cursor.close()
+        return handover
+    }
+
+    fun getPendingHandover(): Handover? {
+        var db = readableDatabase
+        var cursor = db.query(
+            MYDB.HANDOVERS_TABLE.TABLE_NAME,
+            null,
+            MYDB.HANDOVERS_TABLE.COLUMN_SYNCED + "=?",
+            arrayOf("0"),
+            null, null,
+            MYDB.HANDOVERS_TABLE.COLUMN_ID,
+            "1")
+        var handover: Handover? = null
+        if (cursor.moveToFirst()) {
+            handover = readHandover(cursor)
+        }
+        cursor.close()
+        return handover
+    }
+
+    fun getHandoverItems(handoverUid: String): ArrayList<HandoverItem> {
+        var items = ArrayList<HandoverItem>()
+        var db = readableDatabase
+        var cursor = db.query(
+            MYDB.HANDOVER_ITEMS_TABLE.TABLE_NAME,
+            null,
+            MYDB.HANDOVER_ITEMS_TABLE.COLUMN_HANDOVER_UID + "=?",
+            arrayOf(handoverUid),
+            null, null,
+            MYDB.HANDOVER_ITEMS_TABLE.COLUMN_ID)
+        if (cursor.moveToFirst()) {
+            do {
+                var item = HandoverItem()
+                item.handoverUid = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.HANDOVER_ITEMS_TABLE.COLUMN_HANDOVER_UID))
+                item.itemId = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.HANDOVER_ITEMS_TABLE.COLUMN_ITEM_ID))
+                item.qty = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.HANDOVER_ITEMS_TABLE.COLUMN_QTY))
+                item.reason = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.HANDOVER_ITEMS_TABLE.COLUMN_REASON))
+                items.add(item)
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        return items
+    }
+
+    fun getFamilyHandovers(familyUid: String): ArrayList<Handover> {
+        var handovers = ArrayList<Handover>()
+        var db = readableDatabase
+        var cursor = db.query(
+            MYDB.HANDOVERS_TABLE.TABLE_NAME,
+            handoverColumns(),
+            MYDB.HANDOVERS_TABLE.COLUMN_FAMILY_UID + "=?",
+            arrayOf(familyUid),
+            null, null,
+            MYDB.HANDOVERS_TABLE.COLUMN_CREATED_AT + " DESC")
+        if (cursor.moveToFirst()) {
+            do {
+                handovers.add(readHandover(cursor))
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        return handovers
+    }
+
+    fun lastItemRecord(familyUid: String, itemId: Int): Handover? {
+        var db = readableDatabase
+        var cursor = db.rawQuery("SELECT handovers.uid FROM handovers, handover_items"
+                + " WHERE handover_items.handover_uid = handovers.uid AND handovers.family_uid = ? AND handover_items.item_id = ?"
+                + " ORDER BY handovers.created_at DESC LIMIT 1",
+            arrayOf(familyUid, itemId.toString()))
+        var uid = ""
+        if (cursor.moveToFirst()) {
+            uid = cursor.getString(0)
+        }
+        cursor.close()
+        if (uid.isEmpty()) {
+            return null
+        }
+        return getHandover(uid)
+    }
+
+    fun handedOut(driveId: Int, itemId: Int): Int {
+        var db = readableDatabase
+        var cursor = db.rawQuery("SELECT SUM(handover_items.qty) FROM handovers, handover_items"
+                + " WHERE handover_items.handover_uid = handovers.uid AND handovers.drive_id = ? AND handover_items.item_id = ?",
+            arrayOf(driveId.toString(), itemId.toString()))
+        var total = 0
+        if (cursor.moveToFirst() && !cursor.isNull(0)) {
+            total = cursor.getInt(0)
+        }
+        cursor.close()
+        return total
+    }
+
+    fun markHandoverSynced(uid: String, photoUrl: String) {
+        var db = writableDatabase
+        var cv = ContentValues()
+        cv.put(MYDB.HANDOVERS_TABLE.COLUMN_SYNCED, 1)
+        cv.put(MYDB.HANDOVERS_TABLE.COLUMN_PHOTO_URL, photoUrl)
+        db.update(MYDB.HANDOVERS_TABLE.TABLE_NAME, cv, MYDB.HANDOVERS_TABLE.COLUMN_UID + "=?", arrayOf(uid))
+    }
+
+    fun handoverSynced(uid: String): Int {
+        var db = readableDatabase
+        var cursor = db.rawQuery("SELECT " + MYDB.HANDOVERS_TABLE.COLUMN_SYNCED + " FROM " + MYDB.HANDOVERS_TABLE.TABLE_NAME
+                + " WHERE " + MYDB.HANDOVERS_TABLE.COLUMN_UID + "=?", arrayOf(uid))
+        var synced = -1
+        if (cursor.moveToFirst()) {
+            synced = cursor.getInt(0)
+        }
+        cursor.close()
+        return synced
+    }
+
+    fun saveServerHandovers(driveId: Int, handovers: ArrayList<Handover>, items: ArrayList<HandoverItem>) {
+        var serverUids = ArrayList<String>()
+        var db = writableDatabase
+        db.beginTransaction()
+        try {
+            for (handover in handovers) {
+                serverUids.add(handover.uid)
+                var synced = handoverSynced(handover.uid)
+                if (synced == -1) {
+                    insertHandover(handover)
+                    for (item in items) {
+                        if (item.handoverUid == handover.uid) {
+                            insertHandoverItem(item)
+                        }
+                    }
+                } else if (synced == 1) {
+                    var cv = ContentValues()
+                    cv.put(MYDB.HANDOVERS_TABLE.COLUMN_FAMILY_UID, handover.familyUid)
+                    cv.put(MYDB.HANDOVERS_TABLE.COLUMN_PHOTO_URL, handover.photoUrl)
+                    cv.put(MYDB.HANDOVERS_TABLE.COLUMN_GIVEN_BY_NAME, handover.givenByName)
+                    db.update(MYDB.HANDOVERS_TABLE.TABLE_NAME, cv, MYDB.HANDOVERS_TABLE.COLUMN_UID + "=?", arrayOf(handover.uid))
+                }
+            }
+
+            var cursor = db.query(
+                MYDB.HANDOVERS_TABLE.TABLE_NAME,
+                handoverColumns(),
+                MYDB.HANDOVERS_TABLE.COLUMN_DRIVE_ID + "=? AND " + MYDB.HANDOVERS_TABLE.COLUMN_SYNCED + "=?",
+                arrayOf(driveId.toString(), "1"),
+                null, null,
+                null)
+            var gone = ArrayList<String>()
+            while (cursor.moveToNext()) {
+                var uid = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.HANDOVERS_TABLE.COLUMN_UID))
+                if (!serverUids.contains(uid)) {
+                    gone.add(uid)
+                }
+            }
+            cursor.close()
+            for (uid in gone) {
+                db.delete(MYDB.HANDOVERS_TABLE.TABLE_NAME, MYDB.HANDOVERS_TABLE.COLUMN_UID + "=?", arrayOf(uid))
+                db.delete(MYDB.HANDOVER_ITEMS_TABLE.TABLE_NAME, MYDB.HANDOVER_ITEMS_TABLE.COLUMN_HANDOVER_UID + "=?", arrayOf(uid))
+            }
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
     }
 }

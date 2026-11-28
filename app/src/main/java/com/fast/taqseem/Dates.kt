@@ -53,3 +53,13 @@ fun driveState(drive: Drive): String {
     }
     return "active"
 }
+
+fun showTime(c: Context, millis: Long): String {
+    var format = SimpleDateFormat("d MMM, HH:mm", c.resources.configuration.locales.get(0))
+    return format.format(millis)
+}
+
+fun showClock(c: Context, millis: Long): String {
+    var format = SimpleDateFormat("HH:mm", c.resources.configuration.locales.get(0))
+    return format.format(millis)
+}

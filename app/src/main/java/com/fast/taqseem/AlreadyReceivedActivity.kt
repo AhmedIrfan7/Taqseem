@@ -24,24 +24,36 @@ class AlreadyReceivedActivity : AppCompatActivity() {
         var dontGiveBtn = findViewById<TextView>(R.id.dontGiveBtn)
         var giveAnywayLink = findViewById<TextView>(R.id.giveAnywayLink)
 
-        var item = intent.getStringExtra("item")
+        var position = intent.getIntExtra("position", -1)
+        var itemId = intent.getIntExtra("itemId", 0)
+        var familyUid = intent.getStringExtra("familyUid").toString()
         var token = intent.getStringExtra("token")
         var name = intent.getStringExtra("name")
 
-        var itemName = getString(R.string.ration_bag)
-        var whenText = getString(R.string.ration_when)
-        var record = getString(R.string.ration_record)
-        var by = getString(R.string.name_bilal)
-        if (item == "medicine") {
-            itemName = getString(R.string.medicine_kit)
-            whenText = getString(R.string.medicine_when)
-            record = getString(R.string.medicine_record)
-            by = getString(R.string.name_hamza)
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        var db = MyDBHelper(this)
+        var itemText = ""
+        for (item in db.getItems(prefs.getInt("driveId", 0))) {
+            if (item.id == itemId) {
+                itemText = itemName(this, item.name)
+            }
         }
+        var record = db.lastItemRecord(familyUid, itemId)
+        var qty = 0
+        if (record != null) {
+            for (given in db.getHandoverItems(record.uid)) {
+                if (given.itemId == itemId) {
+                    qty = given.qty
+                }
+            }
+        }
+        db.close()
 
-        body.text = getString(R.string.received_body, name, token, itemName, whenText, by)
-        recordTitle.text = getString(R.string.item_times, itemName, 1)
-        recordWhen.text = record
+        if (record != null) {
+            body.text = getString(R.string.received_body, name, token, itemText, showTime(this, record.createdAt), record.givenByName)
+            recordTitle.text = getString(R.string.item_times, itemText, qty)
+            recordWhen.text = getString(R.string.record_when, showTime(this, record.createdAt), record.givenByName)
+        }
 
         dontGiveBtn.setOnClickListener {
             setResult(RESULT_CANCELED)
@@ -60,7 +72,7 @@ class AlreadyReceivedActivity : AppCompatActivity() {
                 reasonError.visibility = View.VISIBLE
             } else {
                 var intent = Intent()
-                intent.putExtra("item", item)
+                intent.putExtra("position", position)
                 intent.putExtra("reason", text)
                 setResult(RESULT_OK, intent)
                 finish()

@@ -238,4 +238,142 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
         cursor.close()
         return items
     }
+
+    fun insertFamily(family: Family): Long {
+        var db = writableDatabase
+        var cv = ContentValues()
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_UID, family.uid)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_DRIVE_ID, family.driveId)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_TOKEN, family.token.toInt())
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_NAME, family.name)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_CNIC, family.cnic)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_PHONE, family.phone)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_AREA, family.area)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_MEMBERS, family.members)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_NEEDS, family.needs)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_URGENCY, family.urgency)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_PHOTO, family.photo)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_PHOTO_URL, family.photoUrl)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_ADDED_BY, family.addedBy)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_ADDED_BY_NAME, family.addedByName)
+        cv.put(MYDB.FAMILIES_TABLE.COLUMN_CREATED_AT, family.createdAt)
+        if (family.uploaded) {
+            cv.put(MYDB.FAMILIES_TABLE.COLUMN_SYNCED, 1)
+        } else {
+            cv.put(MYDB.FAMILIES_TABLE.COLUMN_SYNCED, 0)
+        }
+        return db.insert(MYDB.FAMILIES_TABLE.TABLE_NAME, null, cv)
+    }
+
+    fun familyColumns(): Array<String> {
+        return arrayOf(
+            MYDB.FAMILIES_TABLE.COLUMN_ID,
+            MYDB.FAMILIES_TABLE.COLUMN_UID,
+            MYDB.FAMILIES_TABLE.COLUMN_DRIVE_ID,
+            MYDB.FAMILIES_TABLE.COLUMN_TOKEN,
+            MYDB.FAMILIES_TABLE.COLUMN_NAME,
+            MYDB.FAMILIES_TABLE.COLUMN_CNIC,
+            MYDB.FAMILIES_TABLE.COLUMN_PHONE,
+            MYDB.FAMILIES_TABLE.COLUMN_AREA,
+            MYDB.FAMILIES_TABLE.COLUMN_MEMBERS,
+            MYDB.FAMILIES_TABLE.COLUMN_NEEDS,
+            MYDB.FAMILIES_TABLE.COLUMN_URGENCY,
+            MYDB.FAMILIES_TABLE.COLUMN_PHOTO_URL,
+            MYDB.FAMILIES_TABLE.COLUMN_ADDED_BY,
+            MYDB.FAMILIES_TABLE.COLUMN_ADDED_BY_NAME,
+            MYDB.FAMILIES_TABLE.COLUMN_CREATED_AT,
+            MYDB.FAMILIES_TABLE.COLUMN_SYNCED
+        )
+    }
+
+    fun readFamily(cursor: Cursor): Family {
+        var family = Family()
+        family.id = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.FAMILIES_TABLE.COLUMN_ID))
+        family.uid = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.FAMILIES_TABLE.COLUMN_UID))
+        family.driveId = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.FAMILIES_TABLE.COLUMN_DRIVE_ID))
+        family.token = showToken(cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.FAMILIES_TABLE.COLUMN_TOKEN)))
+        family.name = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.FAMILIES_TABLE.COLUMN_NAME))
+        family.cnic = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.FAMILIES_TABLE.COLUMN_CNIC))
+        family.phone = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.FAMILIES_TABLE.COLUMN_PHONE))
+        family.area = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.FAMILIES_TABLE.COLUMN_AREA))
+        family.members = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.FAMILIES_TABLE.COLUMN_MEMBERS))
+        family.needs = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.FAMILIES_TABLE.COLUMN_NEEDS))
+        family.urgency = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.FAMILIES_TABLE.COLUMN_URGENCY))
+        family.photoUrl = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.FAMILIES_TABLE.COLUMN_PHOTO_URL))
+        family.addedBy = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.FAMILIES_TABLE.COLUMN_ADDED_BY))
+        family.addedByName = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.FAMILIES_TABLE.COLUMN_ADDED_BY_NAME))
+        family.createdAt = cursor.getLong(cursor.getColumnIndexOrThrow(MYDB.FAMILIES_TABLE.COLUMN_CREATED_AT))
+        family.uploaded = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.FAMILIES_TABLE.COLUMN_SYNCED)) == 1
+        var photoIndex = cursor.getColumnIndex(MYDB.FAMILIES_TABLE.COLUMN_PHOTO)
+        if (photoIndex >= 0 && !cursor.isNull(photoIndex)) {
+            family.photo = cursor.getString(photoIndex)
+        }
+        return family
+    }
+
+    fun getFamilies(driveId: Int): ArrayList<Family> {
+        var families = ArrayList<Family>()
+        var db = readableDatabase
+        var cursor = db.query(
+            MYDB.FAMILIES_TABLE.TABLE_NAME,
+            familyColumns(),
+            MYDB.FAMILIES_TABLE.COLUMN_DRIVE_ID + "=?",
+            arrayOf(driveId.toString()),
+            null, null,
+            MYDB.FAMILIES_TABLE.COLUMN_CREATED_AT + " DESC")
+        if (cursor.moveToFirst()) {
+            do {
+                families.add(readFamily(cursor))
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        return families
+    }
+
+    fun getFamily(uid: String): Family? {
+        var db = readableDatabase
+        var cursor = db.query(
+            MYDB.FAMILIES_TABLE.TABLE_NAME,
+            null,
+            MYDB.FAMILIES_TABLE.COLUMN_UID + "=?",
+            arrayOf(uid),
+            null, null,
+            null)
+        var family: Family? = null
+        if (cursor.moveToFirst()) {
+            family = readFamily(cursor)
+        }
+        cursor.close()
+        return family
+    }
+
+    fun findCnic(driveId: Int, cnic: String): Family? {
+        var db = readableDatabase
+        var cursor = db.query(
+            MYDB.FAMILIES_TABLE.TABLE_NAME,
+            familyColumns(),
+            MYDB.FAMILIES_TABLE.COLUMN_DRIVE_ID + "=? AND " + MYDB.FAMILIES_TABLE.COLUMN_CNIC + "=?",
+            arrayOf(driveId.toString(), cnic),
+            null, null,
+            null)
+        var family: Family? = null
+        if (cursor.moveToFirst()) {
+            family = readFamily(cursor)
+        }
+        cursor.close()
+        return family
+    }
+
+    fun nextToken(driveId: Int, start: Int, end: Int): Int {
+        var db = readableDatabase
+        var cursor = db.rawQuery("SELECT MAX(" + MYDB.FAMILIES_TABLE.COLUMN_TOKEN + ") FROM " + MYDB.FAMILIES_TABLE.TABLE_NAME
+                + " WHERE " + MYDB.FAMILIES_TABLE.COLUMN_DRIVE_ID + "=? AND " + MYDB.FAMILIES_TABLE.COLUMN_TOKEN + ">=? AND " + MYDB.FAMILIES_TABLE.COLUMN_TOKEN + "<=?",
+            arrayOf(driveId.toString(), start.toString(), end.toString()))
+        var next = start
+        if (cursor.moveToFirst() && !cursor.isNull(0)) {
+            next = cursor.getInt(0) + 1
+        }
+        cursor.close()
+        return next
+    }
 }

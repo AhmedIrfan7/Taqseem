@@ -12,7 +12,7 @@ import androidx.core.widget.doAfterTextChanged
 
 class RegisterFamilyActivity : AppCompatActivity() {
 
-    var all = ArrayList<Family>()
+    lateinit var db: MyDBHelper
     var members = 1
     var cnicValid = false
 
@@ -41,7 +41,9 @@ class RegisterFamilyActivity : AppCompatActivity() {
         var membersCount = findViewById<TextView>(R.id.membersCount)
         var nextBtn = findViewById<TextView>(R.id.nextBtn)
 
-        all = getSampleFamilies()
+        db = MyDBHelper(this)
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        var driveId = prefs.getInt("driveId", 0)
 
         cnic.doAfterTextChanged {
             var digits = cnic.text.toString().replace("-", "")
@@ -50,20 +52,15 @@ class RegisterFamilyActivity : AppCompatActivity() {
             cnicOk.visibility = View.GONE
             cnicError.visibility = View.GONE
 
-            if (digits.length == 13) {
-                var sameToken = ""
-                for (family in all) {
-                    if (family.cnic.replace("-", "") == digits) {
-                        sameToken = family.token
-                    }
-                }
+            if (digits.length == 13 && onlyDigits(digits)) {
+                var same = db.findCnic(driveId, showCnic(digits))
 
-                if (sameToken.isEmpty()) {
+                if (same == null) {
                     cnicValid = true
                     cnicCheck.visibility = View.VISIBLE
                     cnicOk.visibility = View.VISIBLE
                 } else {
-                    cnicError.text = getString(R.string.cnic_duplicate, sameToken)
+                    cnicError.text = getString(R.string.cnic_duplicate, same.token)
                     cnicError.visibility = View.VISIBLE
                 }
             }
@@ -95,7 +92,7 @@ class RegisterFamilyActivity : AppCompatActivity() {
                 nameError.visibility = View.GONE
             }
 
-            if (digits.length != 13) {
+            if (digits.length != 13 || !onlyDigits(digits)) {
                 cnicError.text = getString(R.string.error_cnic)
                 cnicError.visibility = View.VISIBLE
                 ok = false
@@ -104,11 +101,18 @@ class RegisterFamilyActivity : AppCompatActivity() {
             }
 
             if (ok) {
-                var cnicText = digits.substring(0, 5) + "-" + digits.substring(5, 12) + "-" + digits.substring(12)
+                var phoneText = phone.text.toString().replace(" ", "").replace("-", "")
+                if (phoneText.startsWith("0")) {
+                    phoneText = phoneText.substring(1)
+                }
+                if (phoneText.isNotEmpty()) {
+                    phoneText = "+92" + phoneText
+                }
+
                 var intent = Intent(this, RegisterNeedsActivity::class.java)
                 intent.putExtra("name", name)
-                intent.putExtra("cnic", cnicText)
-                intent.putExtra("phone", phone.text.toString().trim())
+                intent.putExtra("cnic", showCnic(digits))
+                intent.putExtra("phone", phoneText)
                 intent.putExtra("members", members)
                 launcher.launch(intent)
             }
@@ -117,5 +121,23 @@ class RegisterFamilyActivity : AppCompatActivity() {
         close.setOnClickListener {
             finish()
         }
+    }
+
+    override fun onDestroy() {
+        db.close()
+        super.onDestroy()
+    }
+
+    fun onlyDigits(text: String): Boolean {
+        for (ch in text) {
+            if (ch < '0' || ch > '9') {
+                return false
+            }
+        }
+        return true
+    }
+
+    fun showCnic(digits: String): String {
+        return digits.substring(0, 5) + "-" + digits.substring(5, 12) + "-" + digits.substring(12)
     }
 }

@@ -17,9 +17,11 @@ class TokenIssuedActivity : AppCompatActivity() {
         var name = findViewById<TextView>(R.id.name)
         var info = findViewById<TextView>(R.id.info)
         var urgencyTag = findViewById<TextView>(R.id.urgencyTag)
+        var driveNameText = findViewById<TextView>(R.id.driveNameText)
         var nextBtn = findViewById<TextView>(R.id.nextBtn)
         var viewBtn = findViewById<TextView>(R.id.viewBtn)
 
+        var uid = intent.getStringExtra("uid")
         var newToken = intent.getStringExtra("token")
         var newName = intent.getStringExtra("name")
         var cnic = intent.getStringExtra("cnic")
@@ -27,6 +29,8 @@ class TokenIssuedActivity : AppCompatActivity() {
         var urgency = intent.getStringExtra("urgency")
         var members = intent.getIntExtra("members", 1)
 
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        driveNameText.text = prefs.getString("driveName", "")
         token.text = newToken
         name.text = newName
         info.text = getString(R.string.area_members, area, members)
@@ -51,6 +55,7 @@ class TokenIssuedActivity : AppCompatActivity() {
 
         viewBtn.setOnClickListener {
             var intent = Intent(this, FamilyDetailActivity::class.java)
+            intent.putExtra("uid", uid)
             intent.putExtra("token", newToken)
             intent.putExtra("name", newName)
             intent.putExtra("cnic", cnic)

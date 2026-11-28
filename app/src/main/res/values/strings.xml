@@ -489,4 +489,6 @@
     <string name="no_drives">No drives yet. Tap New drive to start your first one.</string>
     <string name="list_separator">, </string>
     <string name="date_range">%1$s to %2$s</string>
+    <string name="error_tokens_used">All token numbers given to your phone are used. Connect to the internet to get more.</string>
+    <string name="error_save">Could not save on this phone. Please try again.</string>
 </resources>

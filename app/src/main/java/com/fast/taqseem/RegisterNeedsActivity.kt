@@ -1,20 +1,25 @@
 package com.fast.taqseem
 
 import android.content.Intent
+import android.graphics.Bitmap
 import android.os.Bundle
+import android.util.Base64
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import java.io.ByteArrayOutputStream
 
 class RegisterNeedsActivity : AppCompatActivity() {
 
     var urgency = "normal"
     var hasPhoto = false
+    var photoText = ""
     lateinit var photo: ImageView
     lateinit var photoHint: LinearLayout
     lateinit var photoSaved: LinearLayout
@@ -23,6 +28,9 @@ class RegisterNeedsActivity : AppCompatActivity() {
 
     var cameraLauncher = registerForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap ->
         if (bitmap != null) {
+            var stream = ByteArrayOutputStream()
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 80, stream)
+            photoText = Base64.encodeToString(stream.toByteArray(), Base64.NO_WRAP)
             photo.setImageBitmap(bitmap)
             photo.visibility = View.VISIBLE
             photoSaved.visibility = View.VISIBLE
@@ -56,8 +64,12 @@ class RegisterNeedsActivity : AppCompatActivity() {
             findViewById<TextView>(R.id.needWater),
             findViewById<TextView>(R.id.needBaby)
         )
+        var needKeys = arrayOf("food", "shelter", "medicine", "clothes", "water", "baby")
         needs[0].isSelected = true
         needs[1].isSelected = true
+
+        var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+        area.setText(prefs.getString("lastArea", ""))
 
         for (chip in needs) {
             chip.setOnClickListener {
@@ -128,17 +140,72 @@ class RegisterNeedsActivity : AppCompatActivity() {
             }
 
             if (ok) {
-                var next = Intent(this, TokenIssuedActivity::class.java)
-                next.putExtra("token", "043")
-                next.putExtra("name", intent.getStringExtra("name"))
-                next.putExtra("cnic", intent.getStringExtra("cnic"))
-                next.putExtra("members", intent.getIntExtra("members", 1))
-                next.putExtra("area", area.text.toString().trim())
-                next.putExtra("urgency", urgency)
-                startActivity(next)
+                saveBtn.isEnabled = false
+                var db = MyDBHelper(this)
+                var driveId = prefs.getInt("driveId", 0)
+                var drive = db.getDrive(driveId)
+                var token = 0
+                if (drive != null) {
+                    token = db.nextToken(driveId, drive.tokenStart, drive.tokenEnd)
+                }
 
-                setResult(RESULT_OK)
-                finish()
+                if (drive == null || drive.tokenStart == 0 || token > drive.tokenEnd) {
+                    db.close()
+                    saveBtn.isEnabled = true
+                    Toast.makeText(this, getString(R.string.error_tokens_used), Toast.LENGTH_LONG).show()
+                } else {
+                    var chosen = ""
+                    for (i in 0..5) {
+                        if (needs[i].isSelected) {
+                            if (chosen.isNotEmpty()) {
+                                chosen = chosen + ","
+                            }
+                            chosen = chosen + needKeys[i]
+                        }
+                    }
+
+                    var userId = prefs.getInt("userId", 0)
+                    var family = Family()
+                    family.uid = userId.toString() + "-" + System.currentTimeMillis()
+                    family.driveId = driveId
+                    family.token = showToken(token)
+                    family.name = intent.getStringExtra("name").toString()
+                    family.cnic = intent.getStringExtra("cnic").toString()
+                    family.phone = intent.getStringExtra("phone").toString()
+                    family.area = area.text.toString().trim()
+                    family.members = intent.getIntExtra("members", 1)
+                    family.needs = chosen
+                    family.urgency = urgency
+                    family.photo = photoText
+                    family.addedBy = userId
+                    family.addedByName = prefs.getString("name", "").toString()
+                    family.createdAt = System.currentTimeMillis()
+                    family.uploaded = false
+                    var saved = db.insertFamily(family)
+                    db.close()
+
+                    if (saved == -1L) {
+                        saveBtn.isEnabled = true
+                        Toast.makeText(this, getString(R.string.error_save), Toast.LENGTH_LONG).show()
+                    } else {
+                        var editor = prefs.edit()
+                        editor.putString("lastArea", family.area)
+                        editor.commit()
+
+                        var next = Intent(this, TokenIssuedActivity::class.java)
+                        next.putExtra("uid", family.uid)
+                        next.putExtra("token", family.token)
+                        next.putExtra("name", family.name)
+                        next.putExtra("cnic", family.cnic)
+                        next.putExtra("members", family.members)
+                        next.putExtra("area", family.area)
+                        next.putExtra("urgency", family.urgency)
+                        startActivity(next)
+
+                        setResult(RESULT_OK)
+                        finish()
+                    }
+                }
             }
         }
 

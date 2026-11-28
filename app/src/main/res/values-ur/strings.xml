@@ -432,4 +432,6 @@
     <string name="no_drives">ابھی کوئی مہم نہیں۔ پہلی مہم شروع کرنے کے لیے نئی مہم دبائیں۔</string>
     <string name="list_separator">، </string>
     <string name="date_range">%1$s سے %2$s</string>
+    <string name="error_tokens_used">آپ کے فون کو دیے گئے تمام ٹوکن نمبر استعمال ہو چکے ہیں۔ مزید کے لیے انٹرنیٹ سے جڑیں۔</string>
+    <string name="error_save">اس فون پر محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
 </resources>

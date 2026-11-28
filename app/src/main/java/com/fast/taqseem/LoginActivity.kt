@@ -1,20 +1,42 @@
 package com.fast.taqseem
 
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.text.method.PasswordTransformationMethod
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
+import com.android.volley.Request
+import com.android.volley.Response
+import com.android.volley.toolbox.StringRequest
+import org.json.JSONObject
 
 class LoginActivity : AppCompatActivity() {
+
+    var permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean ->
+        if (!isGranted) {
+            Toast.makeText(this, getString(R.string.local_network_needed), Toast.LENGTH_LONG).show()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
+
+        if (Build.VERSION.SDK_INT >= 37) {
+            if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED) {
+                permissionLauncher.launch(android.Manifest.permission.ACCESS_LOCAL_NETWORK)
+            }
+        }
 
         var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
         var lang = getString(R.string.current_lang)
@@ -76,6 +98,7 @@ class LoginActivity : AppCompatActivity() {
             }
 
             if (passwordText.isEmpty()) {
+                passwordError.text = getString(R.string.error_password_empty)
                 passwordError.visibility = View.VISIBLE
                 ok = false
             } else {
@@ -83,26 +106,60 @@ class LoginActivity : AppCompatActivity() {
             }
 
             if (ok) {
-                var editor = prefs.edit()
-                editor.putString("email", emailText)
-                editor.commit()
+                loginBtn.isEnabled = false
+                loginBtn.text = getString(R.string.please_wait)
 
-                var role = prefs.getString("role", "volunteer")
-                var driveJoined = prefs.getBoolean("driveJoined", false)
-                if (role == "volunteer" && !driveJoined) {
-                    var intent = Intent(this, JoinDriveActivity::class.java)
-                    startActivity(intent)
-                } else {
-                    editor.putBoolean("loggedIn", true)
-                    editor.commit()
+                var request = object : StringRequest(
+                    Request.Method.POST,
+                    serverUrl(this, "login.php"),
+                    Response.Listener { response ->
+                        loginBtn.isEnabled = true
+                        loginBtn.text = getString(R.string.log_in)
+                        try {
+                            var obj = JSONObject(response)
+                            if (obj.getInt("status") == 1) {
+                                var role = obj.getString("role")
+                                var editor = prefs.edit()
+                                editor.putInt("userId", obj.getInt("id"))
+                                editor.putString("name", obj.getString("name"))
+                                editor.putString("email", obj.getString("email"))
+                                editor.putString("role", role)
+                                editor.putBoolean("driveJoined", false)
+                                editor.commit()
 
-                    var intent = Intent(this, VolunteerHomeActivity::class.java)
-                    if (role == "coordinator") {
-                        intent = Intent(this, MyDrivesActivity::class.java)
+                                if (role == "volunteer") {
+                                    var intent = Intent(this, JoinDriveActivity::class.java)
+                                    startActivity(intent)
+                                } else {
+                                    editor.putBoolean("loggedIn", true)
+                                    editor.commit()
+
+                                    var intent = Intent(this, MyDrivesActivity::class.java)
+                                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                                    startActivity(intent)
+                                }
+                            } else {
+                                passwordError.text = getString(R.string.error_login)
+                                passwordError.visibility = View.VISIBLE
+                            }
+                        } catch (e: Exception) {
+                            Toast.makeText(this, getString(R.string.error_server), Toast.LENGTH_LONG).show()
+                        }
+                    },
+                    Response.ErrorListener { error ->
+                        loginBtn.isEnabled = true
+                        loginBtn.text = getString(R.string.log_in)
+                        Toast.makeText(this, getString(R.string.error_server), Toast.LENGTH_LONG).show()
                     }
-                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    startActivity(intent)
+                ) {
+                    override fun getParams(): MutableMap<String, String> {
+                        var params = HashMap<String, String>()
+                        params["email"] = emailText
+                        params["password"] = passwordText
+                        return params
+                    }
                 }
+                sendRequest(this, request)
             }
         }
 

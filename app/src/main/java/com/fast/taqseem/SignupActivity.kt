@@ -9,8 +9,13 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
+import com.android.volley.Request
+import com.android.volley.Response
+import com.android.volley.toolbox.StringRequest
+import org.json.JSONObject
 
 class SignupActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -111,6 +116,7 @@ class SignupActivity : AppCompatActivity() {
             }
 
             if (!emailText.contains("@") || !emailText.contains(".")) {
+                emailError.text = getString(R.string.error_email)
                 emailError.visibility = View.VISIBLE
                 ok = false
             } else {
@@ -124,26 +130,67 @@ class SignupActivity : AppCompatActivity() {
             }
 
             if (ok) {
-                var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
-                var editor = prefs.edit()
-                editor.putString("name", nameText)
-                editor.putString("email", emailText)
-                editor.putString("role", role)
-                editor.putBoolean("driveJoined", false)
-                editor.commit()
+                createBtn.isEnabled = false
+                createBtn.text = getString(R.string.please_wait)
 
-                if (role == "coordinator") {
-                    editor.putBoolean("loggedIn", true)
-                    editor.commit()
+                var request = object : StringRequest(
+                    Request.Method.POST,
+                    serverUrl(this, "signup.php"),
+                    Response.Listener { response ->
+                        createBtn.isEnabled = true
+                        createBtn.text = getString(R.string.create_account)
+                        try {
+                            var obj = JSONObject(response)
+                            var status = obj.getInt("status")
+                            if (status == 1) {
+                                var prefs = getSharedPreferences("taqseem", MODE_PRIVATE)
+                                var editor = prefs.edit()
+                                editor.putInt("userId", obj.getInt("id"))
+                                editor.putString("name", obj.getString("name"))
+                                editor.putString("email", obj.getString("email"))
+                                editor.putString("role", obj.getString("role"))
+                                editor.putBoolean("driveJoined", false)
+                                editor.commit()
 
-                    var intent = Intent(this, MyDrivesActivity::class.java)
-                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    startActivity(intent)
-                } else {
-                    var intent = Intent(this, JoinDriveActivity::class.java)
-                    startActivity(intent)
-                    finish()
+                                if (obj.getString("role") == "coordinator") {
+                                    editor.putBoolean("loggedIn", true)
+                                    editor.commit()
+
+                                    var intent = Intent(this, MyDrivesActivity::class.java)
+                                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                                    startActivity(intent)
+                                } else {
+                                    var intent = Intent(this, JoinDriveActivity::class.java)
+                                    startActivity(intent)
+                                    finish()
+                                }
+                            } else if (status == 2) {
+                                emailCheck.visibility = View.GONE
+                                emailError.text = getString(R.string.error_email_taken)
+                                emailError.visibility = View.VISIBLE
+                            } else {
+                                Toast.makeText(this, getString(R.string.error_server), Toast.LENGTH_LONG).show()
+                            }
+                        } catch (e: Exception) {
+                            Toast.makeText(this, getString(R.string.error_server), Toast.LENGTH_LONG).show()
+                        }
+                    },
+                    Response.ErrorListener { error ->
+                        createBtn.isEnabled = true
+                        createBtn.text = getString(R.string.create_account)
+                        Toast.makeText(this, getString(R.string.error_server), Toast.LENGTH_LONG).show()
+                    }
+                ) {
+                    override fun getParams(): MutableMap<String, String> {
+                        var params = HashMap<String, String>()
+                        params["name"] = nameText
+                        params["email"] = emailText
+                        params["password"] = passwordText
+                        params["role"] = role
+                        return params
+                    }
                 }
+                sendRequest(this, request)
             }
         }
 

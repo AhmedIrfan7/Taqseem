@@ -473,4 +473,10 @@
     <string name="time_0915" translatable="false">09:15</string>
     <string name="time_1802" translatable="false">18:02</string>
     <string name="marked_read">All notifications marked as read</string>
+    <string name="server_ip" translatable="false">10.140.213.203</string>
+    <string name="please_wait">Please wait…</string>
+    <string name="error_login">Wrong email or password.</string>
+    <string name="error_email_taken">This email already has an account.</string>
+    <string name="error_server">Can\'t reach the server. Check your internet and try again.</string>
+    <string name="local_network_needed">Allow local network access so Taqseem can reach the server.</string>
 </resources>

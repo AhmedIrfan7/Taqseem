@@ -417,4 +417,9 @@
     <string name="notif_sync_title">ہم آہنگی مکمل</string>
     <string name="notif_sync_body">بلال نے 18 ریکارڈ اور 21 تصاویر اپ لوڈ کیں۔</string>
     <string name="marked_read">تمام اطلاعات پڑھی ہوئی نشان زد کر دی گئیں</string>
+    <string name="please_wait">انتظار کریں…</string>
+    <string name="error_login">ای میل یا پاس ورڈ غلط ہے۔</string>
+    <string name="error_email_taken">اس ای میل سے پہلے ہی اکاؤنٹ بنا ہوا ہے۔</string>
+    <string name="error_server">سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔</string>
+    <string name="local_network_needed">سرور تک پہنچنے کے لیے تقسیم کو لوکل نیٹ ورک کی اجازت دیں۔</string>
 </resources>

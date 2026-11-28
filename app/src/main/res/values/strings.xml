@@ -386,7 +386,6 @@
     <string name="kept_toast">Both families are kept as separate records</string>
     <string name="new_announcement">New announcement</string>
     <string name="to_all_volunteers">To all 12 volunteers</string>
-    <string name="to_pending_volunteers">To 2 volunteers with records not uploaded</string>
     <string name="message">Message</string>
     <string name="message_hint">Write a short message for your volunteers</string>
     <string name="char_count">%1$d / 300</string>
@@ -403,28 +402,17 @@
     <string name="taqseem_now">Taqseem · now</string>
     <string name="announcement_title">Announcement · Monsoon Flood Relief</string>
     <string name="send_to_12">Send to 12 volunteers</string>
-    <string name="send_to_2">Send to 2 volunteers</string>
     <string name="error_message">Write a message first.</string>
-    <string name="sent_toast">Announcement sent</string>
     <string name="send_announcement">Send announcement</string>
     <string name="send_announcement_sub">Push a message to every volunteer</string>
     <string name="today">Today</string>
-    <string name="yesterday">Yesterday</string>
     <string name="chip_all_plain">All</string>
     <string name="duplicates">Duplicates</string>
     <string name="announcements">Announcements</string>
     <string name="notif_dup_title">Possible duplicate</string>
-    <string name="notif_dup_body">CNIC 35302-•••••••-1 is on tokens 041 and 077. Review before the next handover.</string>
     <string name="notif_urgent_title">Urgent case registered</string>
-    <string name="notif_urgent_body">Zubaida Bibi, 7 members, no shelter. Registered by Hamza in Basti Malana.</string>
     <string name="notif_ann_title">Announcement sent</string>
-    <string name="notif_ann_body">Distribution at the Government Boys School, 10 am tomorrow.</string>
     <string name="notif_sync_title">Sync complete</string>
-    <string name="notif_sync_body">Bilal uploaded 18 records and 21 photos.</string>
-    <string name="time_1046" translatable="false">10:46</string>
-    <string name="time_1031" translatable="false">10:31</string>
-    <string name="time_0915" translatable="false">09:15</string>
-    <string name="time_1802" translatable="false">18:02</string>
     <string name="marked_read">All notifications marked as read</string>
     <string name="server_ip" translatable="false">10.140.213.203</string>
     <string name="please_wait">Please wait…</string>
@@ -522,4 +510,14 @@
     <string name="chip_active_n">Active today %1$d</string>
     <string name="chip_pending_n">Not uploaded %1$d</string>
     <string name="never_synced">Not synced yet</string>
+    <string name="earlier">Earlier</string>
+    <string name="ann_from">Announcement from %1$s</string>
+    <string name="no_notices">No notifications yet.</string>
+    <string name="announcement_for">Announcement · %1$s</string>
+    <string name="to_all_n">To all %1$d volunteers</string>
+    <string name="to_pending_n">To %1$d volunteers with records not uploaded</string>
+    <string name="send_to_n">Send to %1$d volunteers</string>
+    <string name="send_to_one">Send to 1 volunteer</string>
+    <string name="sent_count">Announcement sent to %1$d volunteers</string>
+    <string name="no_recipients">There are no volunteers to send this to yet.</string>
 </resources>

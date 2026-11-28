@@ -341,7 +341,6 @@
     <string name="kept_toast">دونوں خاندان الگ ریکارڈ کے طور پر رکھے گئے</string>
     <string name="new_announcement">نیا اعلان</string>
     <string name="to_all_volunteers">تمام 12 رضاکاروں کو</string>
-    <string name="to_pending_volunteers">اپ لوڈ باقی والے 2 رضاکاروں کو</string>
     <string name="message">پیغام</string>
     <string name="message_hint">اپنے رضاکاروں کے لیے مختصر پیغام لکھیں</string>
     <string name="char_count">%1$d / 300</string>
@@ -358,24 +357,17 @@
     <string name="taqseem_now">تقسیم · ابھی</string>
     <string name="announcement_title">اعلان · مون سون سیلاب ریلیف</string>
     <string name="send_to_12">12 رضاکاروں کو بھیجیں</string>
-    <string name="send_to_2">2 رضاکاروں کو بھیجیں</string>
     <string name="error_message">پہلے پیغام لکھیں۔</string>
-    <string name="sent_toast">اعلان بھیج دیا گیا</string>
     <string name="send_announcement">اعلان بھیجیں</string>
     <string name="send_announcement_sub">ہر رضاکار کو پیغام بھیجیں</string>
     <string name="today">آج</string>
-    <string name="yesterday">کل</string>
     <string name="chip_all_plain">سب</string>
     <string name="duplicates">دوہرے اندراج</string>
     <string name="announcements">اعلانات</string>
     <string name="notif_dup_title">ممکنہ دوہرا اندراج</string>
-    <string name="notif_dup_body">شناختی کارڈ \u206635302-•••••••-1\u2069 ٹوکن 041 اور 077 دونوں پر ہے۔ اگلی حوالگی سے پہلے دیکھیں۔</string>
     <string name="notif_urgent_title">فوری کیس رجسٹر ہوا</string>
-    <string name="notif_urgent_body">زبیدہ بی بی، 7 افراد، رہائش نہیں۔ حمزہ نے بستی ملانہ میں رجسٹر کیا۔</string>
     <string name="notif_ann_title">اعلان بھیج دیا گیا</string>
-    <string name="notif_ann_body">کل صبح 10 بجے گورنمنٹ بوائز اسکول میں تقسیم۔</string>
     <string name="notif_sync_title">ہم آہنگی مکمل</string>
-    <string name="notif_sync_body">بلال نے 18 ریکارڈ اور 21 تصاویر اپ لوڈ کیں۔</string>
     <string name="marked_read">تمام اطلاعات پڑھی ہوئی نشان زد کر دی گئیں</string>
     <string name="please_wait">انتظار کریں…</string>
     <string name="error_login">ای میل یا پاس ورڈ غلط ہے۔</string>
@@ -472,4 +464,14 @@
     <string name="chip_active_n">آج فعال %1$d</string>
     <string name="chip_pending_n">اپ لوڈ باقی %1$d</string>
     <string name="never_synced">ابھی ہم آہنگ نہیں ہوا</string>
+    <string name="earlier">پہلے کی</string>
+    <string name="ann_from">%1$s کی طرف سے اعلان</string>
+    <string name="no_notices">ابھی کوئی اطلاع نہیں۔</string>
+    <string name="announcement_for">اعلان · %1$s</string>
+    <string name="to_all_n">تمام %1$d رضاکاروں کو</string>
+    <string name="to_pending_n">اپ لوڈ باقی ریکارڈ والے %1$d رضاکاروں کو</string>
+    <string name="send_to_n">%1$d رضاکاروں کو بھیجیں</string>
+    <string name="send_to_one">1 رضاکار کو بھیجیں</string>
+    <string name="sent_count">اعلان %1$d رضاکاروں کو بھیج دیا گیا</string>
+    <string name="no_recipients">ابھی بھیجنے کے لیے کوئی رضاکار نہیں۔</string>
 </resources>

@@ -406,6 +406,43 @@ fun downloadMembers(c: Context) {
                 var db = MyDBHelper(c)
                 db.saveMembers(driveId, members)
                 db.close()
+                downloadNotices(c)
+            } catch (e: Exception) {
+                stopSync(true)
+            }
+        },
+        Response.ErrorListener { error ->
+            stopSync(false)
+        }
+    ) {
+        override fun getParams(): MutableMap<String, String> {
+            var params = HashMap<String, String>()
+            params["drive_id"] = driveId.toString()
+            return params
+        }
+    }
+    sendRequest(c, request)
+}
+
+fun downloadNotices(c: Context) {
+    var prefs = c.getSharedPreferences("taqseem", Context.MODE_PRIVATE)
+    var driveId = prefs.getInt("driveId", 0)
+
+    var request = object : StringRequest(
+        Request.Method.POST,
+        serverUrl(c, "get_notifications.php"),
+        Response.Listener { response ->
+            try {
+                var obj = JSONObject(response)
+                var list = obj.getJSONArray("notifications")
+                var notices = ArrayList<Notice>()
+                for (i in 0 until list.length()) {
+                    var one = list.getJSONObject(i)
+                    notices.add(Notice(one.getInt("id"), driveId, one.getString("type"), one.getString("ref"), one.getString("text"), one.getString("from_name"), one.getLong("created_at"), false))
+                }
+                var db = MyDBHelper(c)
+                db.saveNotices(driveId, notices)
+                db.close()
                 checkTokens(c)
             } catch (e: Exception) {
                 stopSync(true)
@@ -418,6 +455,7 @@ fun downloadMembers(c: Context) {
         override fun getParams(): MutableMap<String, String> {
             var params = HashMap<String, String>()
             params["drive_id"] = driveId.toString()
+            params["user_id"] = prefs.getInt("userId", 0).toString()
             return params
         }
     }

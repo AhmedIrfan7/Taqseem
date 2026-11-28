@@ -133,6 +133,7 @@
                         android:textSize="17sp" />
 
                     <TextView
+                        android:id="@+id/annDriveName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
@@ -337,6 +338,7 @@
                 </LinearLayout>
 
                 <TextView
+                    android:id="@+id/previewTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"

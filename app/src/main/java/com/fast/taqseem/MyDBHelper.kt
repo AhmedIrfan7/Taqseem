@@ -983,4 +983,74 @@ class MyDBHelper(context: Context) : SQLiteOpenHelper(context, MYDB.DATABASE_NAM
         cursor.close()
         return members
     }
+
+    fun saveNotices(driveId: Int, notices: ArrayList<Notice>) {
+        var db = writableDatabase
+        db.beginTransaction()
+        try {
+            for (notice in notices) {
+                var cursor = db.rawQuery("SELECT " + MYDB.NOTIFICATIONS_TABLE.COLUMN_ID + " FROM " + MYDB.NOTIFICATIONS_TABLE.TABLE_NAME
+                        + " WHERE " + MYDB.NOTIFICATIONS_TABLE.COLUMN_ID + "=?", arrayOf(notice.id.toString()))
+                var found = cursor.moveToFirst()
+                cursor.close()
+                if (!found) {
+                    var cv = ContentValues()
+                    cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_ID, notice.id)
+                    cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_DRIVE_ID, driveId)
+                    cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_TYPE, notice.type)
+                    cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_REF, notice.ref)
+                    cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_TEXT, notice.text)
+                    cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_FROM_NAME, notice.fromName)
+                    cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_CREATED_AT, notice.createdAt)
+                    cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_SEEN, 0)
+                    db.insert(MYDB.NOTIFICATIONS_TABLE.TABLE_NAME, null, cv)
+                }
+            }
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    fun getNotices(driveId: Int): ArrayList<Notice> {
+        var notices = ArrayList<Notice>()
+        var db = readableDatabase
+        var cursor = db.query(
+            MYDB.NOTIFICATIONS_TABLE.TABLE_NAME,
+            null,
+            MYDB.NOTIFICATIONS_TABLE.COLUMN_DRIVE_ID + "=?",
+            arrayOf(driveId.toString()),
+            null, null,
+            MYDB.NOTIFICATIONS_TABLE.COLUMN_CREATED_AT + " DESC")
+        if (cursor.moveToFirst()) {
+            do {
+                var notice = Notice()
+                notice.id = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.NOTIFICATIONS_TABLE.COLUMN_ID))
+                notice.driveId = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.NOTIFICATIONS_TABLE.COLUMN_DRIVE_ID))
+                notice.type = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.NOTIFICATIONS_TABLE.COLUMN_TYPE))
+                notice.ref = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.NOTIFICATIONS_TABLE.COLUMN_REF))
+                notice.text = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.NOTIFICATIONS_TABLE.COLUMN_TEXT))
+                notice.fromName = cursor.getString(cursor.getColumnIndexOrThrow(MYDB.NOTIFICATIONS_TABLE.COLUMN_FROM_NAME))
+                notice.createdAt = cursor.getLong(cursor.getColumnIndexOrThrow(MYDB.NOTIFICATIONS_TABLE.COLUMN_CREATED_AT))
+                notice.seen = cursor.getInt(cursor.getColumnIndexOrThrow(MYDB.NOTIFICATIONS_TABLE.COLUMN_SEEN)) == 1
+                notices.add(notice)
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        return notices
+    }
+
+    fun markNoticeSeen(id: Int) {
+        var db = writableDatabase
+        var cv = ContentValues()
+        cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_SEEN, 1)
+        db.update(MYDB.NOTIFICATIONS_TABLE.TABLE_NAME, cv, MYDB.NOTIFICATIONS_TABLE.COLUMN_ID + "=?", arrayOf(id.toString()))
+    }
+
+    fun markAllNoticesSeen(driveId: Int) {
+        var db = writableDatabase
+        var cv = ContentValues()
+        cv.put(MYDB.NOTIFICATIONS_TABLE.COLUMN_SEEN, 1)
+        db.update(MYDB.NOTIFICATIONS_TABLE.TABLE_NAME, cv, MYDB.NOTIFICATIONS_TABLE.COLUMN_DRIVE_ID + "=?", arrayOf(driveId.toString()))
+    }
 }
